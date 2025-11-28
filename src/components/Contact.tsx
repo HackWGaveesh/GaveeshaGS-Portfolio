@@ -205,7 +205,7 @@ const Contact: React.FC<ContactProps> = ({ darkMode }) => {
                 Get a comprehensive overview of my experience, skills, and achievements
               </p>
               <a
-                href="https://drive.google.com/file/d/1_kb2IQytCdau1RGTEbuqyB_tPlKucgXx/view?usp=sharing"
+                href="https://drive.google.com/file/d/1A8vmPnswheHxkf_shFk2fepqCG3VKc9y/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center space-x-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
