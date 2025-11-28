@@ -148,7 +148,7 @@ const Footer: React.FC<FooterProps> = ({ darkMode }) => {
             {/* Resume Link */}
             <div className="mt-4">
               <a
-                href="https://drive.google.com/file/d/1_kb2IQytCdau1RGTEbuqyB_tPlKucgXx/view?usp=sharing"
+                href="https://drive.google.com/file/d/1A8vmPnswheHxkf_shFk2fepqCG3VKc9y/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center space-x-2 text-sm font-medium transition-colors ${
