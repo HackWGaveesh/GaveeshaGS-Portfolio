@@ -15,7 +15,6 @@ const Skills: React.FC<SkillsProps> = ({ darkMode }) => {
         { name: 'Python', level: 95, description: 'Primary language for data science and ML' },
         { name: 'SQL/MySQL', level: 90, description: 'Database querying and management' },
         { name: 'R', level: 85, description: 'Statistical analysis and data visualization' },
-        { name: 'JavaScript', level: 80, description: 'Web development and data visualization' },
         { name: 'Java', level: 75, description: 'Object-oriented programming' },
         { name: 'C/C++', level: 70, description: 'System programming and algorithms' },
         { name: 'HTML/CSS', level: 85, description: 'Web development and styling' }
