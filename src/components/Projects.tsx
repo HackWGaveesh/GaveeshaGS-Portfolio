@@ -11,8 +11,61 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
 
   const projects = [
     {
+      title: "FinSentiment Pro - AI Stock Sentiment Analysis",
+      duration: "Sep 2024 – Nov 2024",
+      category: "AI/ML",
+      technologies: ["FinBERT", "Flask", "React", "TypeScript", "Transformers", "yfinance", "News API", "NLP"],
+      github: "https://github.com/HackWGaveesh/FinSentiment-Pro",
+      description: "Real-time AI-powered sentiment analysis platform for stock market using FinBERT NLP with advanced interactive visualizations and multi-dimensional analysis.",
+      achievements: [
+        "Built web scraping system that extracts financial data from 247+ sources including news sites and financial APIs",
+        "Used BeautifulSoup and Scrapy for scraping, handling different site structures and anti-scraping measures",
+        "Implemented data validation checks to ensure accuracy and reliability of scraped content",
+        "Stored data in SQL database with proper indexing, used Redis for caching frequently accessed data",
+        "Built API integrations (News API, Yahoo Finance) to pull real-time data alongside scraped content"
+      ],
+      features: [
+        "Multi-model AI with FinBERT sentiment analysis and emotion detection",
+        "Real-time data from News API and Yahoo Finance with live stock prices",
+        "Interactive dashboards with sentiment gauges, timeline charts, and radar visualizations",
+        "Voice input for stock tickers using Web Speech API",
+        "Dark/light theme with localStorage persistence"
+      ],
+      impact: "Provides real-time AI-powered insights for stock market sentiment analysis, helping traders make informed decisions based on news sentiment and market correlation.",
+      highlight: true,
+      stats: { sources: "247+", models: "3", features: "8+" }
+    },
+    {
+      title: "MSP Intelligence Network Prototype",
+      duration: "Sep 2024 – Dec 2024",
+      category: "Full Stack",
+      technologies: ["FastAPI", "React", "TypeScript", "Docker", "WebSocket", "Prometheus", "Grafana", "PyTorch"],
+      github: "https://github.com/HackWGaveesh/MSP-Intelligence-Network-Prototype",
+      description: "Multi-agent AI system for MSP operations featuring threat intelligence, market analysis, client health prediction, and compliance monitoring with real-time updates.",
+      achievements: [
+        "Developed FastAPI backend with real AI model integrations for threat detection and analysis",
+        "Built React/TypeScript dashboard with live WebSocket updates for real-time monitoring",
+        "Implemented Docker stack with Grafana and Prometheus for comprehensive monitoring",
+        "Created 8 specialized AI agents for threat intelligence, market analysis, and compliance",
+        "Designed scalable architecture supporting multiple concurrent WebSocket connections"
+      ],
+      features: [
+        "Threat intelligence analysis with ransomware and malware detection",
+        "Market intelligence for MSP pricing trends and industry insights",
+        "Client health prediction based on ticket volume and satisfaction metrics",
+        "Anomaly detection for network metrics and security events",
+        "Compliance checking for SOC2, GDPR, and other frameworks",
+        "Revenue forecasting with predictive analytics",
+        "Real-time collaboration matching for MSP expertise",
+        "Interactive monitoring dashboards with Grafana integration"
+      ],
+      impact: "Comprehensive intelligence platform that helps MSPs proactively manage threats, optimize operations, ensure compliance, and improve client relationships through AI-powered insights.",
+      highlight: true,
+      stats: { agents: "8", APIs: "10+", monitoring: "24/7" }
+    },
+    {
       title: "Emotion Recognition, Generation, and Future Prediction",
-      duration: "Feb 2025 – May 2025",
+      duration: "Feb 2024 – May 2024",
       category: "AI/ML",
       technologies: ["Transformers", "GAN", "StyleGAN", "LSTM", "Python", "PyTorch"],
       github: ["https://github.com/HackWGaveesh/Neural-Style-Transfer-Studio", "https://github.com/HackWGaveesh/emotion-ai-app"],
@@ -35,7 +88,7 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
     },
     {
       title: "Airline Fare Prediction using Machine Learning",
-      duration: "Oct 2024 – Dec 2024",
+      duration: "Oct 2023 – Dec 2023",
       category: "Data Science",
       technologies: ["Python", "Scikit-learn", "XGBoost", "Pandas", "NumPy", "Matplotlib"],
       description: "Comprehensive machine learning solution for predicting airline ticket prices with high accuracy.",
@@ -56,7 +109,7 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
     },
     {
       title: "Employee Management System",
-      duration: "Jan 2024 – May 2024",
+      duration: "Jan 2023 – May 2023",
       category: "Database",
       technologies: ["MySQL", "SQL", "Database Design", "Normalization"],
       description: "Robust database management system for comprehensive employee data management.",
@@ -77,7 +130,7 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
     },
     {
       title: "Google Play Store Data Analysis",
-      duration: "Aug 2023 – Dec 2023",
+      duration: "Aug 2022 – Dec 2022",
       category: "Data Analysis",
       technologies: ["Python", "Pandas", "NumPy", "Seaborn", "Matplotlib", "Jupyter"],
       description: "Comprehensive exploratory data analysis of Google Play Store applications and user behavior.",
@@ -98,7 +151,7 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
     },
     {
       title: "Payment System Analysis in India",
-      duration: "Jan 2023 – May 2023",
+      duration: "Jan 2022 – May 2022",
       category: "Analytics",
       technologies: ["Microsoft Excel", "Tableau", "Data Visualization", "Statistical Analysis"],
       description: "Comprehensive analysis of UPI and digital payment systems adoption and performance in India.",
@@ -119,7 +172,7 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
     }
   ];
 
-  const categories = ['All', 'AI/ML', 'Data Science', 'Database', 'Data Analysis', 'Analytics'];
+  const categories = ['All', 'AI/ML', 'Data Science', 'Full Stack', 'Database', 'Data Analysis', 'Analytics'];
 
   const filteredProjects = selectedFilter === 'All' 
     ? projects 
@@ -129,6 +182,7 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
     const colors = {
       'AI/ML': 'from-purple-500 to-pink-500',
       'Data Science': 'from-blue-500 to-cyan-500',
+      'Full Stack': 'from-emerald-500 to-teal-500',
       'Database': 'from-green-500 to-teal-500',
       'Data Analysis': 'from-orange-500 to-red-500',
       'Analytics': 'from-indigo-500 to-purple-500'
