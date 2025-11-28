@@ -11,6 +11,34 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
 
   const projects = [
     {
+      title: "MSP Intelligence Network Prototype",
+      duration: "Sep 2024 – Dec 2024",
+      category: "Full Stack",
+      technologies: ["FastAPI", "React", "TypeScript", "Docker", "WebSocket", "Prometheus", "Grafana", "PyTorch"],
+      github: "https://github.com/HackWGaveesh/MSP-Intelligence-Network-Prototype",
+      description: "Multi-agent AI system for MSP operations featuring threat intelligence, market analysis, client health prediction, and compliance monitoring with real-time updates.",
+      achievements: [
+        "Developed FastAPI backend with real AI model integrations for threat detection and analysis",
+        "Built React/TypeScript dashboard with live WebSocket updates for real-time monitoring",
+        "Implemented Docker stack with Grafana and Prometheus for comprehensive monitoring",
+        "Created 10 specialized AI agents for threat intelligence, market analysis, and compliance",
+        "Designed scalable architecture supporting multiple concurrent WebSocket connections"
+      ],
+      features: [
+        "Threat intelligence analysis with ransomware and malware detection",
+        "Market intelligence for MSP pricing trends and industry insights",
+        "Client health prediction based on ticket volume and satisfaction metrics",
+        "Anomaly detection for network metrics and security events",
+        "Compliance checking for SOC2, GDPR, and other frameworks",
+        "Revenue forecasting with predictive analytics",
+        "Real-time collaboration matching for MSP expertise",
+        "Interactive monitoring dashboards with Grafana integration"
+      ],
+      impact: "Comprehensive intelligence platform that helps MSPs proactively manage threats, optimize operations, ensure compliance, and improve client relationships through AI-powered insights.",
+      highlight: false,
+      stats: { agents: "10", APIs: "10+", monitoring: "24/7" }
+    },
+    {
       title: "FinSentiment Pro - AI Stock Sentiment Analysis",
       duration: "Sep 2024 – Nov 2024",
       category: "AI/ML",
@@ -32,36 +60,8 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
         "Dark/light theme with localStorage persistence"
       ],
       impact: "Provides real-time AI-powered insights for stock market sentiment analysis, helping traders make informed decisions based on news sentiment and market correlation.",
-      highlight: true,
+      highlight: false,
       stats: { sources: "247+", models: "3", features: "8+" }
-    },
-    {
-      title: "MSP Intelligence Network Prototype",
-      duration: "Sep 2024 – Dec 2024",
-      category: "Full Stack",
-      technologies: ["FastAPI", "React", "TypeScript", "Docker", "WebSocket", "Prometheus", "Grafana", "PyTorch"],
-      github: "https://github.com/HackWGaveesh/MSP-Intelligence-Network-Prototype",
-      description: "Multi-agent AI system for MSP operations featuring threat intelligence, market analysis, client health prediction, and compliance monitoring with real-time updates.",
-      achievements: [
-        "Developed FastAPI backend with real AI model integrations for threat detection and analysis",
-        "Built React/TypeScript dashboard with live WebSocket updates for real-time monitoring",
-        "Implemented Docker stack with Grafana and Prometheus for comprehensive monitoring",
-        "Created 8 specialized AI agents for threat intelligence, market analysis, and compliance",
-        "Designed scalable architecture supporting multiple concurrent WebSocket connections"
-      ],
-      features: [
-        "Threat intelligence analysis with ransomware and malware detection",
-        "Market intelligence for MSP pricing trends and industry insights",
-        "Client health prediction based on ticket volume and satisfaction metrics",
-        "Anomaly detection for network metrics and security events",
-        "Compliance checking for SOC2, GDPR, and other frameworks",
-        "Revenue forecasting with predictive analytics",
-        "Real-time collaboration matching for MSP expertise",
-        "Interactive monitoring dashboards with Grafana integration"
-      ],
-      impact: "Comprehensive intelligence platform that helps MSPs proactively manage threats, optimize operations, ensure compliance, and improve client relationships through AI-powered insights.",
-      highlight: true,
-      stats: { agents: "8", APIs: "10+", monitoring: "24/7" }
     },
     {
       title: "Emotion Recognition, Generation, and Future Prediction",
