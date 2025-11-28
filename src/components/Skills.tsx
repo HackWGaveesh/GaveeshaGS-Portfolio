@@ -25,7 +25,7 @@ const Skills: React.FC<SkillsProps> = ({ darkMode }) => {
       skills: [
         { name: 'Jupyter Notebook', level: 95, description: 'Interactive data analysis and prototyping' },
         { name: 'Visual Studio Code', level: 90, description: 'Primary code editor' },
-        { name: 'Cursor', level: 88, description: 'AI-powered code editor' },
+        { name: 'Cursor', level: 75, description: 'AI-powered code editor' },
         { name: 'Power BI', level: 88, description: 'Business intelligence and dashboards' },
         { name: 'Tableau', level: 85, description: 'Data visualization and analytics' },
         { name: 'PyCharm', level: 80, description: 'Python development environment' },
@@ -44,7 +44,7 @@ const Skills: React.FC<SkillsProps> = ({ darkMode }) => {
         { name: 'NLP', level: 82, description: 'Text processing and language models' },
         { name: 'GitHub', level: 85, description: 'Version control and collaboration' },
         { name: 'Google Cloud', level: 75, description: 'Cloud computing and ML services' },
-        { name: 'AWS Cloud', level: 75, description: 'Amazon Web Services and cloud infrastructure' }
+        { name: 'AWS Cloud', level: 68, description: 'Amazon Web Services and cloud infrastructure' }
       ]
     },
     'Core Competencies': {
