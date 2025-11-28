@@ -27,9 +27,8 @@ const Skills: React.FC<SkillsProps> = ({ darkMode }) => {
         { name: 'Visual Studio Code', level: 90, description: 'Primary code editor' },
         { name: 'Tableau', level: 85, description: 'Data visualization and analytics' },
         { name: 'Power BI', level: 88, description: 'Business intelligence and dashboards' },
+        { name: 'Cursor', level: 75, description: 'AI-powered code editor' },
         { name: 'Tableau', level: 85, description: 'Data visualization and analytics' },
-                { name: 'Cursor', level: 75, description: 'AI-powered code editor' },
-
         { name: 'PyCharm', level: 80, description: 'Python development environment' },
         { name: 'Power Apps', level: 75, description: 'Low-code application development' },
         { name: 'Power Automate', level: 75, description: 'Workflow automation' },
