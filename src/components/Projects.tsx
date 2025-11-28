@@ -35,7 +35,7 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
         "Interactive monitoring dashboards with Grafana integration"
       ],
       impact: "Comprehensive intelligence platform that helps MSPs proactively manage threats, optimize operations, ensure compliance, and improve client relationships through AI-powered insights.",
-      highlight: false,
+      highlight: true,
       stats: { agents: "10", APIs: "10+", monitoring: "24/7" }
     },
     {
