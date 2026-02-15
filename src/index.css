@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Hide volume controls for videos with no audio */
+video.no-audio::-webkit-media-controls-volume-slider,
+video.no-audio::-webkit-media-controls-mute-button,
+video.no-audio::-webkit-media-controls-volume-control-container {
+  display: none !important;
+}

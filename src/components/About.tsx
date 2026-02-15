@@ -1,5 +1,5 @@
 import React from 'react';
-import { User, Target, Heart, Lightbulb } from 'lucide-react';
+import { User, Target, Heart, Lightbulb, GraduationCap, Briefcase, Trophy } from 'lucide-react';
 
 interface AboutProps {
   darkMode: boolean;
@@ -44,7 +44,7 @@ const About: React.FC<AboutProps> = ({ darkMode }) => {
           <p className={`text-xl max-w-3xl mx-auto ${
             darkMode ? 'text-gray-300' : 'text-gray-600'
           }`}>
-            Transforming complex data into actionable insights through innovative machine learning solutions
+            Data science undergrad with real industry experience, a global hackathon win, and published research
           </p>
         </div>
 
@@ -59,29 +59,102 @@ const About: React.FC<AboutProps> = ({ darkMode }) => {
               }`}>
                 My Journey
               </h3>
-              <div className="space-y-6">
-                <p className={`text-lg leading-relaxed ${
-                  darkMode ? 'text-gray-300' : 'text-gray-600'
+              <div className="flex flex-col gap-4 h-[calc(100%-3.5rem)]">
+                {/* Paragraph 1 — Education */}
+                <div className={`group flex-1 flex gap-4 p-4 rounded-xl transition-all duration-300 cursor-default ${
+                  darkMode 
+                    ? 'hover:bg-gray-800/60 border border-transparent hover:border-gray-700/50' 
+                    : 'hover:bg-blue-50/50 border border-transparent hover:border-blue-100'
                 }`}>
-                  Currently pursuing my B.Tech in Computer Science Engineering with a specialization in Data Science 
-                  at Vidyashilp University, I've maintained a strong academic record with a CGPA of 8.02. My journey 
-                  began at Jawahar Navodaya Vidyalaya, where I developed a solid foundation in science and mathematics.
-                </p>
-                <p className={`text-lg leading-relaxed ${
-                  darkMode ? 'text-gray-300' : 'text-gray-600'
+                  <div className="flex-shrink-0 pt-0.5">
+                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-300 ${
+                      darkMode 
+                        ? 'bg-blue-500/10 text-blue-400 group-hover:bg-blue-500/20' 
+                        : 'bg-blue-100 text-blue-600 group-hover:bg-blue-200'
+                    }`}>
+                      <GraduationCap size={18} />
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className={`text-xs font-semibold uppercase tracking-wider mb-1.5 transition-colors duration-300 ${
+                      darkMode ? 'text-blue-400/70 group-hover:text-blue-400' : 'text-blue-500/70 group-hover:text-blue-600'
+                    }`}>
+                      Academics
+                    </h4>
+                    <p className={`text-[15px] leading-[1.75] ${
+                      darkMode ? 'text-gray-400 group-hover:text-gray-300' : 'text-gray-500 group-hover:text-gray-600'
+                    } transition-colors duration-300`}>
+                      I'm a final-year B.Tech student specializing in Data Science at Vidyashilp University, 
+                      with a CGPA of 8.13. My journey started at Jawahar Navodaya Vidyalaya, where I built 
+                      a strong foundation in science and mathematics before diving into the world of AI.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Paragraph 2 — Experience */}
+                <div className={`group flex-1 flex gap-4 p-4 rounded-xl transition-all duration-300 cursor-default ${
+                  darkMode 
+                    ? 'hover:bg-gray-800/60 border border-transparent hover:border-gray-700/50' 
+                    : 'hover:bg-purple-50/50 border border-transparent hover:border-purple-100'
                 }`}>
-                  What drives me is the incredible potential of data science to solve real-world problems. Through my 
-                  internships at Trent Limited, Hitachi Energy, and Jalaposhan Foundation, I've gained hands-on experience 
-                  in applying machine learning techniques to diverse challenges - from anomaly detection in retail data 
-                  to NLP-based workflow automation and community research.
-                </p>
-                <p className={`text-lg leading-relaxed ${
-                  darkMode ? 'text-gray-300' : 'text-gray-600'
+                  <div className="flex-shrink-0 pt-0.5">
+                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-300 ${
+                      darkMode 
+                        ? 'bg-purple-500/10 text-purple-400 group-hover:bg-purple-500/20' 
+                        : 'bg-purple-100 text-purple-600 group-hover:bg-purple-200'
+                    }`}>
+                      <Briefcase size={18} />
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className={`text-xs font-semibold uppercase tracking-wider mb-1.5 transition-colors duration-300 ${
+                      darkMode ? 'text-purple-400/70 group-hover:text-purple-400' : 'text-purple-500/70 group-hover:text-purple-600'
+                    }`}>
+                      Industry Experience
+                    </h4>
+                    <p className={`text-[15px] leading-[1.75] ${
+                      darkMode ? 'text-gray-400 group-hover:text-gray-300' : 'text-gray-500 group-hover:text-gray-600'
+                    } transition-colors duration-300`}>
+                      I've interned at Hitachi Energy (anomaly detection, time-series forecasting) and 
+                      Tata's Trent Limited (retail analytics, ML pipelines) — two experiences that taught me 
+                      how ML actually works in production, not just in notebooks. At Jalaposhan Foundation, 
+                      I applied NLP-based workflow automation to community research challenges.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Paragraph 3 — Achievements */}
+                <div className={`group flex-1 flex gap-4 p-4 rounded-xl transition-all duration-300 cursor-default ${
+                  darkMode 
+                    ? 'hover:bg-gray-800/60 border border-transparent hover:border-gray-700/50' 
+                    : 'hover:bg-amber-50/50 border border-transparent hover:border-amber-100'
                 }`}>
-                  I believe in continuous learning and have earned multiple Google certifications in data analytics, 
-                  AI essentials, and project management. My goal is to contribute to the advancement of AI and data 
-                  science while making a positive impact on society.
-                </p>
+                  <div className="flex-shrink-0 pt-0.5">
+                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-300 ${
+                      darkMode 
+                        ? 'bg-amber-500/10 text-amber-400 group-hover:bg-amber-500/20' 
+                        : 'bg-amber-100 text-amber-600 group-hover:bg-amber-200'
+                    }`}>
+                      <Trophy size={18} />
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className={`text-xs font-semibold uppercase tracking-wider mb-1.5 transition-colors duration-300 ${
+                      darkMode ? 'text-amber-400/70 group-hover:text-amber-400' : 'text-amber-500/70 group-hover:text-amber-600'
+                    }`}>
+                      Achievements & Research
+                    </h4>
+                    <p className={`text-[15px] leading-[1.75] ${
+                      darkMode ? 'text-gray-400 group-hover:text-gray-300' : 'text-gray-500 group-hover:text-gray-600'
+                    } transition-colors duration-300`}>
+                      My team placed as Global Runner-Up at SuperHack 2025 (by SuperOps & AWS), beating 10,430+ teams in a 
+                      $100,000 prize pool hackathon. We built a multi-agent AI system for MSP operations 
+                      that the jury couldn't ignore. I've also published research on multi-modal learning 
+                      and reinforcement learning, and hold multiple Google certifications in data analytics, 
+                      AI essentials, and project management.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -153,15 +226,15 @@ const About: React.FC<AboutProps> = ({ darkMode }) => {
               <h4 className="text-xl font-semibold mb-6">Quick Stats</h4>
               <div className="grid grid-cols-2 gap-6">
                 <div className="text-center">
-                  <div className="text-3xl font-bold mb-2">8.02</div>
-                  <div className="text-sm opacity-90">CGPA</div>
+                  <div className="flex justify-center mb-2"><Trophy size={28} className="text-amber-300" /></div>
+                  <div className="text-sm opacity-90">Global Runner-Up</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold mb-2">3+</div>
                   <div className="text-sm opacity-90">Internships</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold mb-2">5+</div>
+                  <div className="text-3xl font-bold mb-2">9+</div>
                   <div className="text-sm opacity-90">Projects</div>
                 </div>
                 <div className="text-center">

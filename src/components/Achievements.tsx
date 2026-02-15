@@ -8,6 +8,17 @@ interface AchievementsProps {
 const Achievements: React.FC<AchievementsProps> = ({ darkMode }) => {
   const achievements = [
     {
+      title: "SuperHack 2025 — Global Runner-Up",
+      organization: "SuperOps · AWS · Hack2skill",
+      year: "2025",
+      type: "Global Hackathon · $100,000 Prize Pool",
+      description: "Placed as Global Runner-Up in Theme 1: Growth & Financial Improvement at SuperHack 2025, the largest AI hackathon for IT management. Our team (Lossless) built a multi-agent AI system for MSP operations out of 10,430+ competing teams worldwide. The journey: 10,430 teams → 476 ideas selected → 187 prototypes → 39 finalists → Global Runner-Up.",
+      icon: <Trophy className="w-8 h-8" />,
+      color: "from-pink-500 to-rose-500",
+      impact: "Competed against 10,430+ teams globally and built a production-ready AI system that impressed the jury panel",
+      category: "Hackathon"
+    },
+    {
       title: "Karta Catalyst Scholarship",
       organization: "Karta Initiative",
       year: "2020-2026",
@@ -44,6 +55,12 @@ const Achievements: React.FC<AchievementsProps> = ({ darkMode }) => {
 
   const stats = [
     {
+      number: "",
+      icon: <Trophy className="w-9 h-9" />,
+      label: "Global Runner-Up",
+      description: "SuperHack 2025 · 10,430+ teams"
+    },
+    {
       number: "3",
       label: "Major Scholarships",
       description: "Prestigious awards for academic excellence"
@@ -54,14 +71,9 @@ const Achievements: React.FC<AchievementsProps> = ({ darkMode }) => {
       description: "Continuous scholarship support"
     },
     {
-      number: "100%",
-      label: "Merit-Based",
-      description: "All awards based on academic performance"
-    },
-    {
-      number: "₹50L+",
-      label: "Total Value",
-      description: "Estimated scholarship value received"
+      number: "$100K",
+      label: "Prize Pool",
+      description: "SuperHack 2025 global competition"
     }
   ];
 
@@ -85,7 +97,7 @@ const Achievements: React.FC<AchievementsProps> = ({ darkMode }) => {
           <p className={`text-lg max-w-3xl mx-auto ${
             darkMode ? 'text-gray-300' : 'text-gray-600'
           }`}>
-            Academic excellence recognized through prestigious scholarships and awards
+            From competing against 10,430+ teams globally to earning prestigious academic scholarships
           </p>
         </div>
 
@@ -181,13 +193,13 @@ const Achievements: React.FC<AchievementsProps> = ({ darkMode }) => {
           <div className="grid md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className={`text-4xl font-bold mb-2 ${
+                <div className={`text-4xl font-bold mb-2 flex justify-center ${
                   index === 0 ? (darkMode ? 'text-yellow-400' : 'text-yellow-600') :
                   index === 1 ? (darkMode ? 'text-blue-400' : 'text-blue-600') :
                   index === 2 ? (darkMode ? 'text-green-400' : 'text-green-600') :
                   (darkMode ? 'text-purple-400' : 'text-purple-600')
                 }`}>
-                  {stat.number}
+                  {stat.icon || stat.number}
                 </div>
                 <div className={`text-lg font-semibold mb-1 ${
                   darkMode ? 'text-white' : 'text-gray-900'
@@ -270,8 +282,8 @@ const Achievements: React.FC<AchievementsProps> = ({ darkMode }) => {
           <p className={`${
             darkMode ? 'text-gray-300' : 'text-gray-600'
           }`}>
-            These achievements motivate me to continue pursuing excellence in data science and AI, 
-            with goals to contribute meaningfully to research and innovation in the field.
+            From global hackathon stages to scholarship recognitions — each milestone fuels the drive 
+            to keep building, keep learning, and keep pushing what's possible.
           </p>
         </div>
       </div>

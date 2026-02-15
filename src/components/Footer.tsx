@@ -148,9 +148,8 @@ const Footer: React.FC<FooterProps> = ({ darkMode }) => {
             {/* Resume Link */}
             <div className="mt-4">
               <a
-                href="https://drive.google.com/file/d/1A8vmPnswheHxkf_shFk2fepqCG3VKc9y/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/GaveeshaGS_Resume.pdf"
+                download
                 className={`inline-flex items-center space-x-2 text-sm font-medium transition-colors ${
                   darkMode ? 'text-blue-400 hover:text-blue-300' : 'text-blue-600 hover:text-blue-700'
                 }`}

@@ -205,14 +205,12 @@ const Contact: React.FC<ContactProps> = ({ darkMode }) => {
                 Get a comprehensive overview of my experience, skills, and achievements
               </p>
               <a
-                href="https://drive.google.com/file/d/1A8vmPnswheHxkf_shFk2fepqCG3VKc9y/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/GaveeshaGS_Resume.pdf"
+                download
                 className="inline-flex items-center space-x-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
               >
                 <Download size={18} />
                 <span>Download Resume</span>
-                <ExternalLink size={14} />
               </a>
             </div>
           </div>

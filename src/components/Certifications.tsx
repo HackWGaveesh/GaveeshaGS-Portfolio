@@ -15,7 +15,7 @@ const Certifications: React.FC<CertificationsProps> = ({ darkMode }) => {
       credentialUrl: "https://www.credly.com/badges/f8b29530-c733-4e5b-8763-9f5474abe542/public_url",
       skills: ["Data Analysis", "SQL", "Tableau", "R Programming", "Data Visualization"],
       description: "Comprehensive program covering data analysis fundamentals, SQL querying, data visualization, and statistical analysis.",
-      badge: "🎯",
+      logo: "/Certificate_Logos/Google Data Analytics Professional Certificate.png",
       verified: true,
       featured: false
     },
@@ -27,7 +27,7 @@ const Certifications: React.FC<CertificationsProps> = ({ darkMode }) => {
       credentialUrl: "https://www.credly.com/badges/12854353-3379-4f21-84e5-96042bdc4b53/public_url",
       skills: ["Machine Learning", "Python", "Statistical Analysis", "Predictive Modeling", "Advanced Analytics"],
       description: "Advanced program focusing on machine learning, predictive analytics, and statistical modeling using Python.",
-      badge: "🚀",
+      logo: "/Certificate_Logos/Google Advanced Data Analytics Professional Certificate.png",
       verified: true,
       featured: false
     },
@@ -39,7 +39,7 @@ const Certifications: React.FC<CertificationsProps> = ({ darkMode }) => {
       credentialUrl: "https://www.credly.com/badges/d81754b5-e99f-46fe-9d1e-426b5fdfaa46/public_url",
       skills: ["Artificial Intelligence", "Machine Learning", "AI Ethics", "AI Applications", "Responsible AI"],
       description: "Foundational course covering AI concepts, applications, and ethical considerations in AI development.",
-      badge: "🤖",
+      logo: "/Certificate_Logos/Google AI Essentials.png",
       verified: true,
       featured: false
     },
@@ -51,7 +51,7 @@ const Certifications: React.FC<CertificationsProps> = ({ darkMode }) => {
       credentialUrl: "https://www.credly.com/badges/7743ca6c-fb18-4862-bde2-c84cd54a3ea2/public_url",
       skills: ["Project Management", "Agile", "Scrum", "Leadership", "Risk Management"],
       description: "Comprehensive project management program covering Agile methodologies, leadership, and project execution.",
-      badge: "📊",
+      logo: "/Certificate_Logos/Google Project Management Professional Certificate.png",
       verified: true,
       featured: false
     },
@@ -63,7 +63,7 @@ const Certifications: React.FC<CertificationsProps> = ({ darkMode }) => {
       credentialUrl: "https://www.coursera.org/account/accomplishments/specialization/1X5M02F4TW2P",
       skills: ["Power BI", "Data Modeling", "DAX", "Business Intelligence", "Dashboard Design"],
       description: "Specialized program focusing on Power BI for business intelligence, data modeling, and dashboard creation.",
-      badge: "📈",
+      logo: "/Certificate_Logos/Microsoft Power BI Data Analyst.png",
       verified: true,
       featured: false
     }
@@ -125,8 +125,12 @@ const Certifications: React.FC<CertificationsProps> = ({ darkMode }) => {
 
               {/* Header */}
               <div className="flex items-start justify-between mb-4 relative z-10">
-                <div className="text-4xl group-hover:scale-110 transition-transform duration-300">
-                  {cert.badge}
+                <div className="w-14 h-14 rounded-xl overflow-hidden p-1 group-hover:scale-110 transition-transform duration-300 flex items-center justify-center">
+                  <img
+                    src={cert.logo}
+                    alt={`${cert.issuer} logo`}
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 {cert.verified && (
                   <div className={`flex items-center space-x-1 px-2 py-1 rounded-full text-xs font-medium animate-pulse ${

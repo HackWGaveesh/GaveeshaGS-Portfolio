@@ -81,7 +81,7 @@ const Header: React.FC<HeaderProps> = ({ darkMode, toggleDarkMode }) => {
           <div className="flex items-center space-x-4">
             <button
               onClick={toggleDarkMode}
-              className={`p-2 rounded-lg transition-colors ${
+              className={`p-2 rounded-full transition-colors ${
                 darkMode ? 'bg-gray-800 text-yellow-400 hover:bg-gray-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
             >
@@ -89,10 +89,9 @@ const Header: React.FC<HeaderProps> = ({ darkMode, toggleDarkMode }) => {
             </button>
             
             <a
-              href="https://drive.google.com/file/d/1A8vmPnswheHxkf_shFk2fepqCG3VKc9y/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+              href="/GaveeshaGS_Resume.pdf"
+              download
+              className="hidden sm:flex items-center space-x-2 bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition-colors font-medium"
             >
               <Download size={16} />
               <span>Resume</span>
@@ -128,9 +127,8 @@ const Header: React.FC<HeaderProps> = ({ darkMode, toggleDarkMode }) => {
                 </button>
               ))}
               <a
-                href="https://drive.google.com/file/d/1A8vmPnswheHxkf_shFk2fepqCG3VKc9y/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/GaveeshaGS_Resume.pdf"
+                download
                 className="flex items-center space-x-2 bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors mt-2"
               >
                 <Download size={16} />

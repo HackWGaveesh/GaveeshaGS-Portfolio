@@ -12,8 +12,8 @@ const Education: React.FC<EducationProps> = ({ darkMode }) => {
       degree: "B.Tech in Computer Science Engineering (Data Science)",
       duration: "Aug 2022 – Jun 2026",
       location: "Bangalore, Karnataka",
-      grade: "CGPA: 8.02",
-      certificate: "https://drive.google.com/file/d/1f5bQDNdrdyKFKRyBaA5VPzGH9BWKooKO/view?usp=sharing",
+      grade: "CGPA: 8.13",
+      certificate: "https://drive.google.com/file/d/1-db7voF_O1STYTijGVd-xurl8asl1Nou/view?usp=sharing",
       highlights: [
         "Specialization in Data Science and AI",
         "Strong foundation in Machine Learning algorithms",
@@ -28,7 +28,7 @@ const Education: React.FC<EducationProps> = ({ darkMode }) => {
       duration: "May 2021 – Jun 2022",
       location: "Shimoga, Karnataka",
       grade: "Percentage: 86.8%",
-      certificate: "https://drive.google.com/file/d/19gDY6UygHnDA2NTxB0wWvlQGNmWw-DqG/view?usp=drive_link",
+      certificate: "https://drive.google.com/file/d/1l2_nuMH4q4byB7-DaKh8-wRpNTiBBUPH/view?usp=drive_link",
       highlights: [
         "Science stream with Mathematics",
         "Strong performance in Physics and Mathematics",
@@ -42,7 +42,7 @@ const Education: React.FC<EducationProps> = ({ darkMode }) => {
       duration: "2020 – 2021",
       location: "Shimoga, Karnataka",
       grade: "Percentage: 94.2%",
-      certificate: "https://drive.google.com/file/d/136REb4zkpZ6ZC-kzapQZJ3jNPU9JdkrF/view?usp=drive_link",
+      certificate: "https://drive.google.com/file/d/17niGNPM6W91Wf6-Ix6euPZ3WXCSIJHm0/view?usp=drive_link",
       highlights: [
         "Excellent academic performance",
         "Strong foundation in Science and Mathematics",
