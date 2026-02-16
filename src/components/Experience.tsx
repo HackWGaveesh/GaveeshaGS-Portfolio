@@ -310,7 +310,7 @@ const Experience: React.FC<ExperienceProps> = ({ darkMode }) => {
       </div>
 
       {/* CSS animations */}
-      <style jsx>{`
+      <style>{`
         @keyframes fadeInUp {
           from {
             opacity: 0;

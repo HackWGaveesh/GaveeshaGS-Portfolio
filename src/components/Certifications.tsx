@@ -315,7 +315,7 @@ const Certifications: React.FC<CertificationsProps> = ({ darkMode }) => {
       </div>
 
       {/* CSS for animations */}
-      <style jsx>{`
+      <style>{`
         @keyframes fadeInUp {
           from {
             opacity: 0;
