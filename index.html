@@ -14,12 +14,15 @@
 
     <link rel="canonical" href="https://gaveeshags-portfolio.netlify.app/" />
 
+    <meta name="theme-color" content="#0f172a" />
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Gaveesha G S | Data Science Portfolio" />
     <meta property="og:description" content="Machine Learning, NLP and Full-Stack projects by Gaveesha G S." />
     <meta property="og:url" content="https://gaveeshags-portfolio.netlify.app/" />
     <meta property="og:image" content="https://gaveeshags-portfolio.netlify.app/og-image.jpg" />
+    <meta property="og:image:alt" content="Gaveesha G S Portfolio Preview" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,10 +33,10 @@
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRRB0S82B5"></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-BRRB0S82B5', { anonymize_ip: true });
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-BRRB0S82B5', { anonymize_ip: true });
     </script>
 
     <!-- Structured Data -->
@@ -68,18 +71,27 @@
         top: auto;
       }
       .skip-link:focus {
-        left: 10px;
-        top: 10px;
+        left: 12px;
+        top: 12px;
         background: #000;
         color: #fff;
-        padding: 8px;
+        padding: 10px;
         z-index: 1000;
+        border-radius: 6px;
       }
     </style>
   </head>
+
   <body>
+    <!-- Accessibility -->
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <div id="root"></div>
+
+    <!-- Main content wrapper (important for SEO & accessibility) -->
+    <main id="main-content">
+      <div id="root"></div>
+    </main>
+
+    <!-- React App -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
