@@ -33,7 +33,7 @@ function App() {
       darkMode ? 'bg-gray-900' : 'bg-white'
     }`}>
       <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-      <main>
+      <main id="main-content">
         <Hero darkMode={darkMode} />
         <About darkMode={darkMode} />
         <Education darkMode={darkMode} />
