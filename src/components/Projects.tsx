@@ -5,7 +5,15 @@ interface ProjectsProps {
   darkMode: boolean;
 }
 
-const projects = [
+const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
+  const [selectedFilter, setSelectedFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState<any>(null);
+  const [showAll, setShowAll] = useState(false);
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const projects = [
     {
       title: "MSP Intelligence Network Prototype",
       duration: "Sep 2024 – Dec 2024",
@@ -217,14 +225,6 @@ const projects = [
       driveLink: "https://drive.google.com/drive/folders/15ANwF3vkKhq35wpyg6uoWbkXahMTLfKq?usp=drive_link"
     }
   ];
-
-const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
-  const [selectedFilter, setSelectedFilter] = useState('All');
-  const [selectedProject, setSelectedProject] = useState<any>(null);
-  const [showAll, setShowAll] = useState(false);
-  const [videoUrl, setVideoUrl] = useState<string | null>(null);
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const sectionRef = useRef<HTMLElement>(null);
 
   // Listen for external project open requests (e.g. from Hero badge)
   useEffect(() => {
@@ -837,10 +837,7 @@ const Projects: React.FC<ProjectsProps> = ({ darkMode }) => {
         {/* PDF Viewer Modal */}
         {pdfUrl && (
           <div className="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center" onClick={() => setPdfUrl(null)}>
-            <div 
-              className="relative bg-gray-900 rounded-xl overflow-hidden shadow-2xl flex flex-col w-[95vw] md:w-[75vw] lg:w-[55vw] h-[90vh] md:h-[95vh]" 
-              onClick={(e) => e.stopPropagation()}
-            >
+            <div className="relative bg-gray-900 rounded-xl overflow-hidden shadow-2xl flex flex-col" style={{ width: '55vw', height: '95vh' }} onClick={(e) => e.stopPropagation()}>
               {/* Top bar */}
               <div className="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
                 <div className="flex items-center space-x-2 text-white/80">
