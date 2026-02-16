@@ -54,11 +54,9 @@ const Header: React.FC<HeaderProps> = ({ darkMode, toggleDarkMode }) => {
     } backdrop-blur-sm border-b ${darkMode ? 'border-gray-700' : 'border-gray-200'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
-          <div className="flex items-center">
-            <h1 className={`text-xl font-bold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-              Gaveesha G S
-            </h1>
-          </div>
+          <h1 className={`text-xl font-bold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+            Gaveesha G S
+          </h1>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-8">
