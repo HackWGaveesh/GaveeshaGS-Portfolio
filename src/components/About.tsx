@@ -1,0 +1,174 @@
+import { Briefcase, GraduationCap, Heart, Lightbulb, Target, Trophy, User } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import AnimatedSection from './AnimatedSection';
+import CountUpValue from './CountUpValue';
+import SectionHeading from './SectionHeading';
+
+const journey = [
+  {
+    icon: GraduationCap,
+    label: 'Academics',
+    tone: 'from-accent to-accent-soft',
+    text:
+      "I'm a final-year B.Tech student specializing in Data Science at Vidyashilp University, with a CGPA of 8.13. My journey started at Jawahar Navodaya Vidyalaya, where I built a strong foundation in science and mathematics before diving into the world of AI.",
+  },
+  {
+    icon: Briefcase,
+    label: 'Industry Experience',
+    tone: 'from-accent-secondary to-accent-soft',
+    text:
+      "I've interned at Hitachi Energy (anomaly detection, time-series forecasting) and Tata's Trent Limited (retail analytics, ML pipelines) - two experiences that taught me how ML actually works in production, not just in notebooks. At Jalaposhan Foundation, I applied NLP-based workflow automation to community research challenges.",
+  },
+  {
+    icon: Trophy,
+    label: 'Achievements & Research',
+    tone: 'from-warning to-accent',
+    text:
+      "My team placed as Global Runner-Up at SuperHack 2025 (by SuperOps & AWS), beating 10,430+ teams in a $100,000 prize pool hackathon. We built a multi-agent AI system for MSP operations that the jury couldn't ignore. I've also published research on multi-modal learning and reinforcement learning, and hold multiple Google certifications in data analytics, AI essentials, and project management.",
+  },
+];
+
+const highlights = [
+  {
+    icon: Target,
+    title: 'Mission-Driven',
+    description:
+      'Passionate about leveraging data science to solve real-world problems and create meaningful impact.',
+    span: 'lg:col-span-2',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Innovation Focused',
+    description:
+      'Always exploring cutting-edge technologies in AI, ML, and data analytics to stay ahead of the curve.',
+    span: 'lg:col-span-1',
+  },
+  {
+    icon: Heart,
+    title: 'Community Impact',
+    description:
+      'Committed to using technology for social good, as demonstrated through research work with communities.',
+    span: 'lg:col-span-1',
+  },
+];
+
+const focusAreas = [
+  'Advanced Machine Learning & Deep Learning',
+  'Computer Vision & Natural Language Processing',
+  'AI Ethics & Responsible AI Development',
+  'Data Engineering & MLOps',
+];
+
+export default function About() {
+  const { isDark } = useTheme();
+
+  return (
+    <section id="about" className="section-shell overflow-hidden bg-bg-elevated">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(98,126,255,0.12),transparent_28%)]" />
+      <div className="section-inner">
+        <SectionHeading
+          icon={<User size={14} />}
+          label="About"
+          title={
+            <>
+              A young AI builder shaped by
+              <span className="headline-gradient"> research, internships, and global competition.</span>
+            </>
+          }
+          description="Data science undergrad with real industry experience, a global hackathon win, and published research."
+        />
+
+        <div className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
+          <AnimatedSection className="panel-strong p-6 sm:p-8" variant="fadeUp">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">My Journey</p>
+                <h3 className="mt-3 text-3xl font-bold text-foreground">Built through classrooms, production systems, and global stages.</h3>
+              </div>
+            </div>
+
+            <div className="relative mt-8 space-y-6 pl-6">
+              <div className="absolute bottom-0 left-3 top-2 w-px bg-[linear-gradient(180deg,rgba(98,126,255,0.9),rgba(0,214,255,0.4),transparent)]" />
+              {journey.map((item) => (
+                <div key={item.label} className="relative rounded-[1.7rem] border border-border/60 bg-surface/75 p-5 shadow-soft">
+                  <span className="absolute left-[-1.55rem] top-6 flex h-7 w-7 items-center justify-center rounded-full border border-border bg-surface">
+                    <span className={`h-3 w-3 rounded-full bg-gradient-to-br ${item.tone}`} />
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <div className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br ${item.tone} text-white shadow-soft`}>
+                      <item.icon size={19} />
+                    </div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">{item.label}</p>
+                  </div>
+                  <p className="mt-4 text-base leading-8 text-muted">{item.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className={`mt-8 rounded-[1.7rem] border border-border/70 p-6 ${isDark ? 'bg-surface/80' : 'bg-white/90'}`}>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Current Focus</p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {focusAreas.map((item) => (
+                  <div key={item} className="flex items-start gap-3 rounded-2xl bg-bg/40 px-4 py-4">
+                    <span className="mt-2 h-2.5 w-2.5 rounded-full bg-accent-soft" />
+                    <span className="text-sm leading-7 text-muted-strong">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </AnimatedSection>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {highlights.map((highlight, index) => (
+              <AnimatedSection
+                key={highlight.title}
+                className={`${highlight.span} panel glass-outline overflow-hidden p-6`}
+                variant={index === 1 ? 'slideRight' : 'scaleIn'}
+              >
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(126,246,255,0.12),transparent_40%)] opacity-80" />
+                <div className="relative">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-accent to-accent-soft text-white shadow-soft">
+                    <highlight.icon size={22} />
+                  </div>
+                  <h3 className="mt-6 text-2xl font-bold text-foreground">{highlight.title}</h3>
+                  <p className="mt-4 text-base leading-8 text-muted">{highlight.description}</p>
+                </div>
+              </AnimatedSection>
+            ))}
+
+            <AnimatedSection className="lg:col-span-2" variant="fadeUp">
+              <div className="glass-outline overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-accent/90 via-accent-soft/90 to-accent-secondary/85 p-7 text-white shadow-glow">
+                <div className="grid gap-6 sm:grid-cols-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/75">Quick Stats</p>
+                    <p className="mt-3 max-w-[12rem] text-sm leading-7 text-white/80">
+                      A snapshot of the milestones shaping the next chapter.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-3xl font-bold">
+                      <CountUpValue value={3} suffix="+" />
+                    </p>
+                    <p className="mt-2 text-sm text-white/80">Internships</p>
+                  </div>
+                  <div>
+                    <p className="text-3xl font-bold">
+                      <CountUpValue value={9} suffix="+" />
+                    </p>
+                    <p className="mt-2 text-sm text-white/80">Projects</p>
+                  </div>
+                  <div>
+                    <p className="text-3xl font-bold">
+                      <CountUpValue value={5} />
+                    </p>
+                    <p className="mt-2 text-sm text-white/80">Certifications</p>
+                  </div>
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
