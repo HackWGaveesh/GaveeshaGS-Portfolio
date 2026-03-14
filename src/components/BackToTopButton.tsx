@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { scrollToPosition } from '../hooks/useLenis';
 
 interface BackToTopButtonProps {
   show: boolean;
@@ -21,7 +22,7 @@ export default function BackToTopButton({ show }: BackToTopButtonProps) {
           transition={{ duration: reduceMotion ? 0 : 0.32, ease: 'easeOut' }}
           whileHover={reduceMotion ? undefined : { y: -4, scale: 1.05 }}
           whileTap={reduceMotion ? undefined : { scale: 0.96 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => scrollToPosition(0)}
         >
           <ArrowUp size={20} />
         </motion.button>

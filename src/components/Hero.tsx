@@ -22,14 +22,20 @@ import {
   Sparkles,
   Trophy,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import SplitType from 'split-type';
+import { useTheme } from '../context/ThemeContext';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useTheme } from '../context/ThemeContext';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { scrollToSection } from '../hooks/useLenis';
+import { ensureGsapPlugins, gsap } from '../lib/gsap';
 import CountUpValue from './CountUpValue';
 import MagneticButton from './MagneticButton';
 import ModalShell from './ModalShell';
 import TypewriterText from './TypewriterText';
+
+const LazyHeroBackground = lazy(() => import('./HeroBackground'));
 
 const rolePhrases = ['Data Science & AI', 'ML Engineer', 'AI Builder', 'Full-Stack ML'];
 
@@ -59,11 +65,16 @@ export default function Hero() {
   const { isDark } = useTheme();
   const reduceMotion = useReducedMotion();
   const isMobile = useMobileBreakpoint();
+  const showDesktopScene = useMediaQuery('(min-width: 1440px) and (hover: hover) and (pointer: fine)');
   const [showAchievement, setShowAchievement] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
+  const [canRenderScene, setCanRenderScene] = useState(false);
   const badgeButtonRef = useRef<HTMLButtonElement | null>(null);
   const desktopPopoverRef = useFocusTrap<HTMLDivElement>(showAchievement && !isMobile);
   const mobileDrawerRef = useFocusTrap<HTMLDivElement>(showAchievement && isMobile);
+  const heroPrimaryRef = useRef<HTMLSpanElement | null>(null);
+  const heroSecondaryStrokeRef = useRef<HTMLSpanElement | null>(null);
+  const heroSecondaryFillRef = useRef<HTMLSpanElement | null>(null);
   const floatSignal = useMotionValue(0);
   const iconOneY = useSpring(useTransform(floatSignal, [-1, 1], [-14, 12]), { stiffness: 120, damping: 18 });
   const iconTwoY = useSpring(useTransform(floatSignal, [-1, 1], [10, -16]), { stiffness: 120, damping: 18 });
@@ -77,6 +88,103 @@ export default function Hero() {
       floatSignal.set(Math.sin(time / 900));
     }
   });
+
+  useEffect(() => {
+    if (!showDesktopScene || reduceMotion) {
+      setCanRenderScene(false);
+      return;
+    }
+
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
+    const cores = navigator.hardwareConcurrency ?? 4;
+    const canvas = document.createElement('canvas');
+    const supportsWebGl = Boolean(
+      canvas.getContext('webgl2') ||
+        canvas.getContext('webgl') ||
+        canvas.getContext('experimental-webgl'),
+    );
+
+    setCanRenderScene(supportsWebGl && memory >= 8 && cores >= 8);
+  }, [reduceMotion, showDesktopScene]);
+
+  useLayoutEffect(() => {
+    const primary = heroPrimaryRef.current;
+    const secondaryStroke = heroSecondaryStrokeRef.current;
+    const secondaryFill = heroSecondaryFillRef.current;
+
+    if (!primary || !secondaryStroke || !secondaryFill) {
+      return undefined;
+    }
+
+    ensureGsapPlugins();
+
+    if (reduceMotion) {
+      gsap.set([primary, secondaryStroke, secondaryFill], { clearProps: 'all', opacity: 1 });
+      return undefined;
+    }
+
+    const primarySplit = new SplitType(primary, { types: 'chars', tagName: 'span' });
+    const secondarySplit = new SplitType(secondaryStroke, { types: 'chars', tagName: 'span' });
+    const primaryChars = primarySplit.chars ?? [];
+    const secondaryChars = secondarySplit.chars ?? [];
+
+    gsap.set(primary, { perspective: 1100 });
+    gsap.set(secondaryStroke, { perspective: 1100 });
+    gsap.set(primaryChars, {
+      opacity: 0,
+      y: (_index: number) => (_index % 2 === 0 ? -74 : 66),
+      rotateX: (_index: number) => (_index % 2 === 0 ? -58 : 58),
+      rotateZ: (_index: number) => (_index % 3 === 0 ? -9 : 7),
+      transformOrigin: '50% 100%',
+    });
+    gsap.set(secondaryChars, {
+      opacity: 0,
+      y: 78,
+      rotateX: -70,
+      transformOrigin: '50% 100%',
+    });
+    gsap.set(secondaryFill, { clipPath: 'inset(0 100% 0 0)' });
+
+    const timeline = gsap.timeline({ delay: 0.16 });
+    timeline
+      .to(primaryChars, {
+        opacity: 1,
+        y: 0,
+        rotateX: 0,
+        rotateZ: 0,
+        duration: 0.95,
+        stagger: 0.05,
+        ease: 'back.out(1.45)',
+      })
+      .to(
+        secondaryChars,
+        {
+          opacity: 1,
+          y: 0,
+          rotateX: 0,
+          duration: 0.78,
+          stagger: 0.06,
+          ease: 'back.out(1.85)',
+        },
+        '-=0.38',
+      )
+      .to(
+        secondaryFill,
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          duration: 0.6,
+          ease: 'power3.out',
+        },
+        '-=0.28',
+      );
+
+    return () => {
+      timeline.kill();
+      primarySplit.revert();
+      secondarySplit.revert();
+      gsap.set([primary, secondaryStroke, secondaryFill], { clearProps: 'all' });
+    };
+  }, [reduceMotion]);
 
   useEffect(() => {
     if (!showAchievement) {
@@ -112,14 +220,14 @@ export default function Hero() {
 
   const openProject = () => {
     setShowAchievement(false);
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('projects');
     window.setTimeout(() => {
       window.dispatchEvent(
         new CustomEvent('openProject', {
           detail: 'MSP Intelligence Network Prototype',
         }),
       );
-    }, 650);
+    }, 480);
   };
 
   return (
@@ -128,6 +236,11 @@ export default function Hero() {
       className="relative flex min-h-screen items-center overflow-hidden px-4 pb-16 pt-32 sm:px-6 lg:px-8"
     >
       <div className="aurora-layer opacity-95" />
+      <Suspense fallback={null}>
+        {showDesktopScene && canRenderScene && !reduceMotion ? (
+          <LazyHeroBackground isDark={isDark} />
+        ) : null}
+      </Suspense>
       <motion.div
         className="absolute inset-y-[10%] left-[-18%] hidden w-[32rem] rounded-full bg-accent/30 blur-3xl lg:block"
         animate={reduceMotion ? undefined : { x: [0, 40, -20, 0], y: [0, -20, 20, 0] }}
@@ -175,7 +288,7 @@ export default function Hero() {
             >
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
               <Trophy size={14} className="relative z-10" />
-              <span className="relative z-10">Global Runner-Up · SuperHack 2025</span>
+              <span className="relative z-10">Global Runner-Up | SuperHack 2025</span>
             </motion.button>
           </motion.div>
 
@@ -188,38 +301,22 @@ export default function Hero() {
               visible: { transition: reduceMotion ? { duration: 0 } : { staggerChildren: 0.12 } },
             }}
           >
-            <motion.h1
-              className="max-w-4xl text-balance text-5xl font-extrabold leading-[0.95] tracking-tight text-foreground sm:text-6xl xl:text-7xl"
-              variants={{
-                hidden: { opacity: 0, y: reduceMotion ? 0 : 24 },
-                visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.9, ease: 'easeOut' } },
-              }}
-            >
-              {'Gaveesha G S'.split(' ').map((word, wordIndex) => (
-                <span key={word} className="mr-4 inline-flex overflow-hidden">
-                  {word.split('').map((character, index) => (
-                    <motion.span
-                      key={`${word}-${character}-${index}`}
-                      className={wordIndex === 1 ? 'headline-gradient' : undefined}
-                      variants={{
-                        hidden: { opacity: 0, y: reduceMotion ? 0 : 36 },
-                        visible: {
-                          opacity: 1,
-                          y: 0,
-                          transition: {
-                            duration: reduceMotion ? 0 : 0.7,
-                            ease: 'easeOut',
-                            delay: reduceMotion ? 0 : wordIndex * 0.08 + index * 0.03,
-                          },
-                        },
-                      }}
-                    >
-                      {character}
-                    </motion.span>
-                  ))}
+            <h1 className="max-w-4xl text-balance text-5xl font-extrabold leading-[0.95] tracking-tight text-foreground sm:text-6xl xl:text-7xl">
+              <span ref={heroPrimaryRef} className="inline-block pr-3 sm:pr-4">
+                Gaveesha
+              </span>
+              <span className="relative inline-flex align-baseline">
+                <span ref={heroSecondaryStrokeRef} className="hero-name-stroke inline-block">
+                  G S
                 </span>
-              ))}
-            </motion.h1>
+                <span
+                  ref={heroSecondaryFillRef}
+                  className="hero-name-fill pointer-events-none absolute inset-0 inline-block"
+                >
+                  G S
+                </span>
+              </span>
+            </h1>
 
             <motion.div
               className="flex flex-wrap items-center gap-3 text-lg sm:text-xl"
@@ -273,14 +370,16 @@ export default function Hero() {
             transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.35 }}
           >
             <MagneticButton
+              as="button"
               type="button"
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => scrollToSection('contact')}
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-7 py-4 text-sm font-semibold text-white shadow-glow"
             >
               <span>Start a conversation</span>
               <ArrowRight size={16} />
             </MagneticButton>
             <MagneticButton
+              as="button"
               type="button"
               onClick={openProject}
               className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-surface/80 px-7 py-4 text-sm font-semibold text-foreground shadow-soft backdrop-blur-xl"
@@ -331,43 +430,53 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.85, delay: reduceMotion ? 0 : 0.2 }}
         >
-          <div className="relative">
+          <div className="group relative">
             <motion.div
-              className="absolute -inset-8 rounded-[2.5rem] bg-gradient-to-br from-accent/35 via-accent-soft/18 to-accent-secondary/18 blur-3xl"
+              className="absolute -inset-10 rounded-full bg-gradient-to-br from-accent/35 via-accent-soft/18 to-accent-secondary/18 blur-[80px]"
               animate={reduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.7, 1, 0.7] }}
               transition={reduceMotion ? undefined : { duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             />
-            <div className="glass-outline panel relative overflow-hidden rounded-[2rem] p-4">
-              <motion.div
-                className="absolute inset-0 rounded-[1.8rem] bg-gradient-to-br from-accent via-accent-soft to-accent-secondary opacity-60"
-                animate={reduceMotion ? undefined : { rotate: 360 }}
-                transition={reduceMotion ? undefined : { duration: 18, repeat: Infinity, ease: 'linear' }}
-                style={{ transformOrigin: 'center center' }}
-              />
-              <div className="relative overflow-hidden rounded-[1.6rem] border border-white/15 bg-bg-elevated">
-                <img
-                  src="/Gaveesh_Photo.jpg"
-                  alt="Portrait of Gaveesha G S"
-                  className="h-[26rem] w-[20rem] object-cover sm:h-[31rem] sm:w-[23rem]"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/45 to-transparent p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent-soft">Final-Year Builder</p>
-                  <p className="mt-2 text-lg font-semibold text-white">Data Science student shipping real AI systems</p>
+            <motion.div
+              className="absolute -inset-[6px] rounded-[2.65rem] opacity-90"
+              style={{
+                background:
+                  'conic-gradient(from 0deg, rgb(var(--accent)), rgb(var(--accent-soft)), rgb(var(--accent-secondary)), rgb(var(--accent)))',
+                filter: 'blur(3px)',
+              }}
+              animate={reduceMotion ? undefined : { rotate: 360 }}
+              transition={reduceMotion ? undefined : { duration: 18, repeat: Infinity, ease: 'linear' }}
+            />
+            <div className="relative rounded-[2.45rem] border border-white/10 bg-surface/12 p-2 backdrop-blur-2xl">
+              <div className="rounded-[2.15rem] border border-border/60 bg-bg-elevated/85 p-2">
+                <div className="relative overflow-hidden rounded-[1.85rem]">
+                  <img
+                    src="/Gaveesh_Photo.jpg"
+                    alt="Portrait of Gaveesha G S"
+                    className={`h-[26rem] w-[20rem] object-cover transition duration-700 ${
+                      isDark ? 'saturate-[0.86]' : 'saturate-100'
+                    } group-hover:saturate-100 sm:h-[31rem] sm:w-[23rem]`}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/45 to-transparent p-6">
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent-soft">Final-Year Builder</p>
+                    <p className="mt-2 text-lg font-semibold text-white">Data Science student shipping real AI systems</p>
+                  </div>
                 </div>
               </div>
             </div>
 
             <motion.div
-              className={`absolute -right-5 top-8 flex h-16 w-16 items-center justify-center rounded-2xl border border-border/70 bg-surface/88 text-foreground shadow-glow backdrop-blur-xl ${isDark ? '' : 'shadow-soft'}`}
+              className={`absolute -right-5 top-10 hidden items-center gap-2 rounded-full border border-border/70 bg-surface/82 px-4 py-3 text-sm font-semibold text-foreground shadow-glow backdrop-blur-xl sm:inline-flex ${isDark ? '' : 'shadow-soft'}`}
               style={{ y: iconOneY, rotate: iconOneRotate }}
             >
-              <GraduationCap size={24} />
+              <GraduationCap size={18} />
+              <span>Research</span>
             </motion.div>
             <motion.div
-              className="absolute -left-5 bottom-12 flex h-14 w-14 items-center justify-center rounded-2xl border border-border/70 bg-surface/88 text-foreground shadow-soft backdrop-blur-xl"
+              className="absolute -left-5 bottom-14 hidden items-center gap-2 rounded-full border border-border/70 bg-surface/82 px-4 py-3 text-sm font-semibold text-foreground shadow-soft backdrop-blur-xl sm:inline-flex"
               style={{ y: iconTwoY, rotate: iconTwoRotate }}
             >
-              <Code2 size={20} />
+              <Code2 size={17} />
+              <span>Builder</span>
             </motion.div>
           </div>
         </motion.div>
@@ -376,13 +485,19 @@ export default function Hero() {
       <motion.button
         type="button"
         aria-label="Scroll to about section"
-        onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+        onClick={() => scrollToSection('about')}
         className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-full border border-border/70 bg-surface/70 p-3 text-muted shadow-soft backdrop-blur-xl transition hover:text-foreground"
         animate={reduceMotion ? undefined : { y: [0, 10, 0] }}
         transition={reduceMotion ? undefined : { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
       >
         <ChevronDown size={22} />
       </motion.button>
+
+      <div aria-hidden="true" className="section-bridge text-bg-elevated">
+        <svg viewBox="0 0 1440 120" fill="currentColor" preserveAspectRatio="none">
+          <path d="M0 24L80 34.7C160 45 320 67 480 72C640 77 800 67 960 53.3C1120 40 1280 24 1360 16L1440 8V120H1360C1280 120 1120 120 960 120C800 120 640 120 480 120C320 120 160 120 80 120H0Z" />
+        </svg>
+      </div>
 
       <AnimatePresence>
         {showAchievement && !isMobile ? (
@@ -532,3 +647,4 @@ export default function Hero() {
     </section>
   );
 }
+

@@ -69,6 +69,8 @@
       linear-gradient(180deg, rgb(var(--bg-elevated) / 1), rgb(var(--bg) / 1));
     color: rgb(var(--foreground));
     font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-optical-sizing: auto;
+    font-feature-settings: 'liga' 1, 'calt' 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 300ms ease, color 300ms ease;
@@ -127,7 +129,8 @@
 
 @layer components {
   .section-shell {
-    @apply relative py-24 sm:py-28;
+    @apply relative py-20 sm:py-24;
+    scroll-margin-top: 1.25rem;
   }
 
   .section-shell::before {
@@ -140,7 +143,7 @@
       linear-gradient(90deg, rgb(var(--border) / 0.12) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: linear-gradient(180deg, transparent, black 18%, black 82%, transparent);
-    opacity: 0.35;
+    opacity: 0.22;
   }
 
   .section-inner {
@@ -153,6 +156,7 @@
 
   .headline-gradient {
     @apply bg-gradient-to-r from-accent via-accent-soft to-accent-secondary bg-clip-text text-transparent;
+    background-size: 200% 100%;
   }
 
   .panel {
@@ -190,25 +194,25 @@
     position: relative;
   }
 
-  .glass-outline::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      120deg,
-      rgb(var(--accent-secondary) / 0.4),
-      rgb(var(--accent) / 0.2),
-      rgba(255, 255, 255, 0.35)
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
+.glass-outline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgb(var(--accent-soft) / 0.55),
+    rgb(var(--accent) / 0.25) 40%,
+    rgb(var(--border) / 0.4)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
 
   .world-grid {
     background-image:
@@ -233,6 +237,97 @@
   .hide-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  .section-heading {
+    position: relative;
+  }
+
+  .section-number {
+    position: absolute;
+    top: -1.4rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: clamp(4.25rem, 10vw, 7.5rem);
+    line-height: 0.8;
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    color: rgb(var(--foreground) / 0.045);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .section-number-center {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .section-number-left {
+    left: 0;
+  }
+
+  .line,
+  .word,
+  .char,
+  .split-line,
+  .split-word,
+  .split-char {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+
+  .hero-name-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.4px rgb(var(--foreground) / 0.6);
+  }
+
+  .hero-name-fill {
+    color: transparent;
+    background-image: linear-gradient(
+      120deg,
+      rgb(var(--accent)),
+      rgb(var(--accent-soft)),
+      rgb(var(--accent-secondary))
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: gradientShift 8s ease-in-out infinite alternate;
+  }
+
+  .about-emphasis {
+    background-image: linear-gradient(
+      120deg,
+      rgb(var(--accent)),
+      rgb(var(--accent-soft)),
+      rgb(var(--accent-secondary))
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+
+  .section-bridge {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+    transform: translateY(98%);
+  }
+
+  .section-bridge svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 767px) {
+    .section-number {
+      display: none;
+    }
   }
 }
 

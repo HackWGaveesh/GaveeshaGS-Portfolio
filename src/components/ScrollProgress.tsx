@@ -1,13 +1,26 @@
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { useEffect } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { subscribeToLenisScroll } from '../hooks/useLenis';
 
 export default function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
   const reduceMotion = useReducedMotion();
-  const scaleX = useSpring(scrollYProgress, reduceMotion ? { damping: 100, stiffness: 1000 } : {
-    stiffness: 130,
-    damping: 28,
-    mass: 0.2,
-  });
+  const progress = useMotionValue(0);
+  const scaleX = useSpring(
+    progress,
+    reduceMotion
+      ? { damping: 100, stiffness: 1000 }
+      : {
+          stiffness: 130,
+          damping: 28,
+          mass: 0.2,
+        },
+  );
+
+  useEffect(() => {
+    return subscribeToLenisScroll((state) => {
+      progress.set(state.progress);
+    });
+  }, [progress]);
 
   return (
     <motion.div

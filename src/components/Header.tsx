@@ -1,10 +1,12 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { scrollToSection, subscribeToLenisScroll } from '../hooks/useLenis';
 import { navItems } from '../lib/navigation';
-import { useTheme } from '../context/ThemeContext';
+import MagneticButton from './MagneticButton';
 
 export default function Header() {
   const { isDark, toggleTheme } = useTheme();
@@ -18,9 +20,9 @@ export default function Header() {
   const navOffsets = useMemo(() => navItems.map((item) => item.id), []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 160;
-      setIsScrolled(window.scrollY > 18);
+    const handleScroll = (scrollValue: number) => {
+      const scrollPosition = scrollValue + 160;
+      setIsScrolled(scrollValue > 18);
 
       for (let index = navOffsets.length - 1; index >= 0; index -= 1) {
         const section = document.getElementById(navOffsets[index]);
@@ -31,10 +33,9 @@ export default function Header() {
       }
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    return () => window.removeEventListener('scroll', handleScroll);
+    return subscribeToLenisScroll((state) => {
+      handleScroll(state.scroll);
+    });
   }, [navOffsets]);
 
   useEffect(() => {
@@ -52,9 +53,16 @@ export default function Header() {
     return () => document.removeEventListener('keydown', handleEscape);
   }, [isMenuOpen]);
 
-  const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    setIsMenuOpen(false);
+  const handleScrollToSection = (sectionId: string) => {
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+      window.setTimeout(() => {
+        scrollToSection(sectionId);
+      }, 40);
+      return;
+    }
+
+    scrollToSection(sectionId);
   };
 
   return (
@@ -79,16 +87,16 @@ export default function Header() {
             <div className={`flex items-center justify-between transition-[height] duration-300 ${isScrolled ? 'h-14' : 'h-16'}`}>
               <button
                 type="button"
-                onClick={() => scrollToSection('home')}
-                className="group inline-flex items-center gap-3 text-left"
+                onClick={() => handleScrollToSection('home')}
+                className="group inline-flex shrink-0 items-center gap-3 text-left"
                 aria-label="Scroll to top"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-soft text-sm font-bold text-white shadow-soft">
                   GS
                 </span>
-                <span className="hidden sm:flex flex-col">
-                  <span className="text-sm font-semibold uppercase tracking-[0.25em] text-muted">Portfolio</span>
-                  <span className="bg-gradient-to-r from-foreground via-accent to-accent-soft bg-clip-text text-lg font-bold text-transparent transition-all duration-300 group-hover:via-accent-soft">
+                <span className="hidden lg:flex shrink-0 flex-col whitespace-nowrap">
+                  <span className="text-sm font-semibold uppercase tracking-[0.25em] leading-none text-muted">Portfolio</span>
+                  <span className="bg-gradient-to-r from-foreground via-accent to-accent-soft bg-clip-text text-lg font-bold leading-[1.15] text-transparent transition-all duration-300 group-hover:via-accent-soft">
                     Gaveesha G S
                   </span>
                 </span>
@@ -99,7 +107,7 @@ export default function Header() {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => scrollToSection(item.id)}
+                    onClick={() => handleScrollToSection(item.id)}
                     className={`relative rounded-full px-4 py-2 text-sm font-medium transition ${
                       activeSection === item.id ? 'text-white' : 'text-muted hover:text-foreground'
                     }`}
@@ -125,14 +133,15 @@ export default function Header() {
                 >
                   {isDark ? <Sun size={18} /> : <Moon size={18} />}
                 </button>
-                <a
+                <MagneticButton
+                  as="a"
                   href="/GaveeshaGS_Resume.pdf"
                   download
                   className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:translate-y-[-1px] hover:shadow-glow sm:inline-flex"
                 >
                   <Download size={16} />
                   <span>Resume</span>
-                </a>
+                </MagneticButton>
                 <button
                   type="button"
                   onClick={() => setIsMenuOpen(true)}
@@ -194,7 +203,7 @@ export default function Header() {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => scrollToSection(item.id)}
+                    onClick={() => handleScrollToSection(item.id)}
                     className={`rounded-[1.35rem] border px-4 py-4 text-left text-base font-medium transition ${
                       activeSection === item.id
                         ? 'border-accent/50 bg-gradient-to-r from-accent to-accent-soft text-white shadow-soft'
@@ -210,14 +219,15 @@ export default function Header() {
                 <p className="text-sm leading-7 text-muted">
                   Award-winning AI, research, internships, and production-focused projects.
                 </p>
-                <a
+                <MagneticButton
+                  as="a"
                   href="/GaveeshaGS_Resume.pdf"
                   download
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-5 py-3 text-sm font-semibold text-white shadow-soft"
                 >
                   <Download size={16} />
                   <span>Download Resume</span>
-                </a>
+                </MagneticButton>
               </div>
             </motion.aside>
           </>

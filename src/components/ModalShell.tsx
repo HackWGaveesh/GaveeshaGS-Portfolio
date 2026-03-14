@@ -31,7 +31,7 @@ export default function ModalShell({
     <AnimatePresence>
       {open ? (
         <motion.div
-          className={`fixed inset-0 z-[100] flex items-center justify-center bg-black/65 px-4 py-6 backdrop-blur-md ${className ?? ''}`}
+          className={`fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/65 px-4 py-4 backdrop-blur-md sm:py-8 ${className ?? ''}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -44,7 +44,7 @@ export default function ModalShell({
             aria-modal="true"
             aria-labelledby={labelledBy}
             tabIndex={-1}
-            className={`relative max-h-[90vh] w-full overflow-hidden rounded-[2rem] border border-border/70 bg-surface/95 shadow-glow backdrop-blur-2xl ${panelClassName ?? 'max-w-4xl'}`}
+            className={`relative max-h-[calc(100vh-2rem)] w-full overflow-y-auto overscroll-contain rounded-[2rem] border border-border/70 bg-surface/95 shadow-glow backdrop-blur-2xl ${panelClassName ?? 'max-w-4xl'}`}
             initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.96, y: reduceMotion ? 0 : 22 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.96, y: reduceMotion ? 0 : 22 }}

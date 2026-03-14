@@ -1,6 +1,8 @@
 import { Briefcase, CalendarDays, ChevronDown, ExternalLink, MapPin, Sparkles, TrendingUp } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
+import { ensureGsapPlugins, gsap } from '../lib/gsap';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
 
@@ -77,14 +79,107 @@ const accentClasses = {
 
 export default function Experience() {
   const { isDark } = useTheme();
+  const reduceMotion = useReducedMotion() ?? false;
   const [expanded, setExpanded] = useState<number | null>(0);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const lineRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const metricRefs = useRef<Array<HTMLParagraphElement | null>>([]);
+
+  useLayoutEffect(() => {
+    ensureGsapPlugins();
+
+    if (reduceMotion || !sectionRef.current || !lineRef.current) {
+      return undefined;
+    }
+
+    const cards = cardRefs.current.filter(
+      (card): card is HTMLDivElement => card instanceof HTMLDivElement,
+    );
+    const metrics = metricRefs.current.filter(
+      (metric): metric is HTMLParagraphElement => metric instanceof HTMLParagraphElement,
+    );
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0, transformOrigin: 'top center' },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 72%',
+            end: 'bottom 72%',
+            scrub: true,
+          },
+        },
+      );
+
+      cards.forEach((card, index) => {
+        const fromRight = index % 2 === 0;
+
+        gsap.fromTo(
+          card,
+          {
+            opacity: 0,
+            x: fromRight ? -76 : 76,
+            rotateY: fromRight ? -15 : 15,
+            transformOrigin: fromRight ? 'left center' : 'right center',
+          },
+          {
+            opacity: 1,
+            x: 0,
+            rotateY: 0,
+            duration: 0.92,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 82%',
+              once: true,
+            },
+          },
+        );
+      });
+
+      metrics.forEach((metric) => {
+        const rawValue = metric.dataset.value ?? metric.textContent ?? '';
+        const match = rawValue.match(/([\d.]+)(.*)/);
+
+        if (!match) {
+          return;
+        }
+
+        const targetValue = Number(match[1]);
+        const suffix = match[2] ?? '';
+        const counter = { value: 0 };
+
+        gsap.to(counter, {
+          value: targetValue,
+          duration: 1.5,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: metric,
+            start: 'top 88%',
+            once: true,
+          },
+          onUpdate: () => {
+            metric.textContent = `${Math.round(counter.value)}${suffix}`;
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reduceMotion]);
 
   return (
-    <section id="experience" className="section-shell bg-bg-elevated">
+    <section ref={sectionRef} id="experience" className="section-shell overflow-hidden bg-bg-elevated">
       <div className="section-inner">
         <SectionHeading
           icon={<Briefcase size={14} />}
           label="Experience"
+          sectionNumber="03"
           title={
             <>
               Production-minded experience across
@@ -95,7 +190,7 @@ export default function Experience() {
         />
 
         <div className="relative">
-          <div className="absolute left-5 top-0 h-full w-px bg-[linear-gradient(180deg,rgba(74,222,128,0.9),rgba(108,132,255,0.45),transparent)] md:left-1/2" />
+          <div ref={lineRef} className="absolute left-5 top-0 h-full w-px bg-[linear-gradient(180deg,rgba(74,222,128,0.9),rgba(108,132,255,0.45),transparent)] md:left-1/2" />
           <div className="space-y-10">
             {experiences.map((experience, index) => {
               const accent = accentClasses[experience.accent];
@@ -112,7 +207,12 @@ export default function Experience() {
                     className={`relative ml-12 md:ml-0 ${alignRight ? 'md:pr-10' : 'md:pl-10'}`}
                     variant={alignRight ? 'slideLeft' : 'slideRight'}
                   >
-                    <div className="panel glass-outline p-6 sm:p-7">
+                    <div
+                      ref={(node) => {
+                        cardRefs.current[index] = node;
+                      }}
+                      className="panel glass-outline p-6 sm:p-7"
+                    >
                       <div className="absolute left-[-2.65rem] top-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface shadow-soft md:left-auto md:right-[-2.95rem] md:top-12">
                         <span className={`h-4 w-4 rounded-full bg-gradient-to-br ${experience.accent === 'green' ? 'from-emerald-400 to-accent-soft' : experience.accent === 'violet' ? 'from-fuchsia-400 to-accent' : 'from-accent to-accent-soft'}`} />
                       </div>
@@ -127,9 +227,17 @@ export default function Experience() {
                           <p className="mt-2 text-lg font-medium text-accent">{experience.position}</p>
                         </div>
                         <div className="grid grid-cols-2 gap-3">
-                          {experience.metrics.map((metric) => (
+                          {experience.metrics.map((metric, metricIndex) => (
                             <div key={metric.label} className="rounded-[1.3rem] border border-border/70 bg-surface-strong/60 px-4 py-4 text-center">
-                              <p className="text-2xl font-bold text-foreground">{metric.value}</p>
+                              <p
+                                ref={(node) => {
+                                  metricRefs.current[index * 3 + metricIndex] = node;
+                                }}
+                                data-value={metric.value}
+                                className="text-2xl font-bold text-foreground"
+                              >
+                                {metric.value}
+                              </p>
                               <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">{metric.label}</p>
                             </div>
                           ))}
@@ -205,14 +313,29 @@ export default function Experience() {
               ['3+', 'Internships completed'],
               ['400+', 'People impacted'],
               ['99%', 'Model accuracy achieved'],
-            ].map(([value, label]) => (
+            ].map(([value, label], index) => (
               <div key={label} className="rounded-[1.5rem] bg-bg/40 px-5 py-5 text-center">
-                <p className="text-3xl font-bold text-foreground">{value}</p>
+                <p
+                  ref={(node) => {
+                    metricRefs.current[experiences.length * 3 + index] = node;
+                  }}
+                  data-value={value}
+                  className="text-3xl font-bold text-foreground"
+                >
+                  {value}
+                </p>
                 <p className="mt-2 text-sm text-muted">{label}</p>
               </div>
             ))}
           </div>
         </AnimatedSection>
+
+      </div>
+
+      <div aria-hidden="true" className="section-bridge text-bg">
+        <svg viewBox="0 0 1440 120" fill="currentColor" preserveAspectRatio="none">
+          <path d="M0 52L1440 0V120H0Z" />
+        </svg>
       </div>
     </section>
   );

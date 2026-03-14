@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { scrollToSection } from '../hooks/useLenis';
 import { navItems } from '../lib/navigation';
 
 const footerLinks = navItems.filter((item) =>
@@ -11,12 +12,8 @@ export default function Footer() {
   const { isDark } = useTheme();
   const currentYear = new Date().getFullYear();
 
-  const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <footer className="relative border-t border-border/70 bg-bg-elevated">
+    <footer className="relative overflow-hidden border-t border-border/70 bg-bg-elevated">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
       <div className="section-inner py-12">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.7fr_0.8fr]">
@@ -86,10 +83,11 @@ export default function Footer() {
 
         <div className="mt-10 divider-gradient" />
         <div className="mt-6 flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {currentYear} Gaveesha G S. Built with React, TypeScript, Tailwind CSS, and framer-motion.</p>
+          <p>(c) {currentYear} Gaveesha G S. Built with React, TypeScript, Tailwind CSS, and framer-motion.</p>
           <p>Designed to feel intentional in both dark and light mode.</p>
         </div>
       </div>
     </footer>
   );
 }
+

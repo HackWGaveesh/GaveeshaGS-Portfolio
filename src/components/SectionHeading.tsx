@@ -6,6 +6,7 @@ interface SectionHeadingProps {
   label: string;
   title: ReactNode;
   description: string;
+  sectionNumber: string;
   align?: 'left' | 'center';
 }
 
@@ -14,22 +15,33 @@ export default function SectionHeading({
   label,
   title,
   description,
+  sectionNumber,
   align = 'center',
 }: SectionHeadingProps) {
   return (
     <AnimatedSection
-      className={align === 'center' ? 'mx-auto mb-16 max-w-4xl text-center' : 'mb-14 max-w-3xl'}
+      className={align === 'center' ? 'mx-auto mb-14 max-w-5xl text-center' : 'mb-12 max-w-4xl'}
     >
-      <div className={`flex ${align === 'center' ? 'justify-center' : 'justify-start'}`}>
-        <span className="eyebrow">
-          {icon}
-          <span>{label}</span>
+      <div className={`section-heading ${align === 'center' ? '' : 'pt-6'}`}>
+        <span
+          aria-hidden="true"
+          className={`section-number ${align === 'center' ? 'section-number-center' : 'section-number-left'}`}
+        >
+          {sectionNumber}
         </span>
+        <div className={`relative z-10 flex ${align === 'center' ? 'justify-center' : 'justify-start'}`}>
+          <span className="eyebrow">
+            {icon}
+            <span>{label}</span>
+          </span>
+        </div>
+        <h2
+          className="relative z-10 mt-5 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+        >
+          {title}
+        </h2>
+        <p className="relative z-10 mt-4 text-lg leading-8 text-muted sm:text-xl">{description}</p>
       </div>
-      <h2 className="mt-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-        {title}
-      </h2>
-      <p className="mt-5 text-lg leading-8 text-muted sm:text-xl">{description}</p>
     </AnimatedSection>
   );
 }

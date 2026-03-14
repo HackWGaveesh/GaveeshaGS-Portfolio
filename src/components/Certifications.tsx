@@ -1,8 +1,8 @@
 import { Award, ExternalLink, ShieldCheck } from 'lucide-react';
-import { useState, type MouseEvent, type ReactNode } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
+import TiltCard from './TiltCard';
 
 const certifications = [
   {
@@ -60,17 +60,18 @@ const certifications = [
       'Specialized program focusing on Power BI for business intelligence, data modeling, and dashboard creation.',
     logo: '/Certificate_Logos/Microsoft Power BI Data Analyst.png',
   },
-];
+] as const;
 
 export default function Certifications() {
   const { isDark } = useTheme();
 
   return (
-    <section id="certifications" className="section-shell bg-bg">
+    <section id="certifications" className="section-shell overflow-hidden bg-bg">
       <div className="section-inner">
         <SectionHeading
           icon={<Award size={14} />}
           label="Certifications"
+          sectionNumber="06"
           title={
             <>
               Industry-recognized learning with a
@@ -80,11 +81,11 @@ export default function Certifications() {
           description="Professional certifications demonstrating expertise in data science, AI, and project management."
         />
 
-        <AnimatedSection className="hide-scrollbar overflow-x-auto">
-          <div className="flex gap-6 pb-4">
-            {certifications.map((certification) => (
-              <TiltCard key={certification.title}>
-                <div className="flex h-full min-h-[30rem] w-[20rem] flex-col rounded-[2rem] border border-border/70 bg-surface/75 p-6 shadow-panel backdrop-blur-xl sm:w-[24rem]">
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {certifications.map((certification) => (
+            <AnimatedSection key={certification.title}>
+              <TiltCard className="h-full">
+                <div className="flex h-full flex-col rounded-[2rem] border border-border/70 bg-surface/75 p-6 shadow-panel backdrop-blur-xl">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-white/90 p-3 shadow-soft">
                       <img
@@ -101,7 +102,7 @@ export default function Certifications() {
 
                   <div className="mt-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
-                      {certification.issuer} · {certification.platform}
+                      {certification.issuer} | {certification.platform}
                     </p>
                     <h3 className="mt-3 text-2xl font-bold text-foreground">{certification.title}</h3>
                     <p className="mt-3 text-sm leading-7 text-muted">{certification.description}</p>
@@ -135,9 +136,9 @@ export default function Certifications() {
                   </div>
                 </div>
               </TiltCard>
-            ))}
-          </div>
-        </AnimatedSection>
+            </AnimatedSection>
+          ))}
+        </div>
 
         <AnimatedSection className="mt-10">
           <div className="grid gap-4 rounded-[2rem] border border-border/70 bg-surface/70 p-7 shadow-panel backdrop-blur-xl sm:grid-cols-3">
@@ -154,28 +155,13 @@ export default function Certifications() {
           </div>
         </AnimatedSection>
       </div>
+
+      <div aria-hidden="true" className="section-bridge text-bg-elevated">
+        <svg viewBox="0 0 1440 120" fill="currentColor" preserveAspectRatio="none">
+          <path d="M0 20L120 32C240 44 480 68 720 72C960 76 1200 60 1320 52L1440 44V120H1320C1200 120 960 120 720 120C480 120 240 120 120 120H0Z" />
+        </svg>
+      </div>
     </section>
   );
 }
 
-function TiltCard({ children }: { children: ReactNode }) {
-  const [transform, setTransform] = useState('perspective(1200px) rotateX(0deg) rotateY(0deg)');
-
-  const handleMove = (event: MouseEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const rotateX = ((event.clientY - rect.top) / rect.height - 0.5) * -10;
-    const rotateY = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
-    setTransform(`perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`);
-  };
-
-  return (
-    <div
-      className="shrink-0 transition-transform duration-200"
-      onMouseMove={handleMove}
-      onMouseLeave={() => setTransform('perspective(1200px) rotateX(0deg) rotateY(0deg)')}
-      style={{ transform }}
-    >
-      {children}
-    </div>
-  );
-}

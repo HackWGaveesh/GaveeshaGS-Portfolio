@@ -21,12 +21,14 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 const STORAGE_KEY = 'theme';
 
 export function ThemeProvider({ children }: PropsWithChildren) {
-  const [theme, setThemeState] = useState<Theme>('dark');
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem(STORAGE_KEY);
-    setThemeState(savedTheme === 'light' ? 'light' : 'dark');
-  }, []);
+  const [theme, setThemeState] = useState<Theme>(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      return saved === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
