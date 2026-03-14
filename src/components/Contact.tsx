@@ -308,6 +308,12 @@ export default function Contact() {
           </AnimatedSection>
         </div>
       </div>
+
+      <div aria-hidden="true" className="section-bridge text-bg-elevated">
+        <svg viewBox="0 0 1440 90" fill="currentColor" preserveAspectRatio="none">
+          <path d="M0 72L120 64C240 56 480 40 720 36C960 32 1200 40 1320 44L1440 48V90H1320C1200 90 960 90 720 90C480 90 240 90 120 90H0Z" />
+        </svg>
+      </div>
     </section>
   );
 }

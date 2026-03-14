@@ -188,6 +188,12 @@ export default function About() {
           </div>
         </div>
       </div>
+
+      <div aria-hidden="true" className="section-bridge text-bg">
+        <svg viewBox="0 0 1440 90" fill="currentColor" preserveAspectRatio="none">
+          <path d="M0 45L60 38C120 31 240 17 360 14C480 11 600 17 720 24C840 31 960 38 1080 38C1200 38 1320 31 1380 27L1440 24V90H1380C1320 90 1200 90 1080 90C960 90 840 90 720 90C600 90 480 90 360 90C240 90 120 90 60 90H0Z" />
+        </svg>
+      </div>
     </section>
   );
 }

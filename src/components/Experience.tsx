@@ -190,7 +190,10 @@ export default function Experience() {
         />
 
         <div className="relative">
-          <div ref={lineRef} className="absolute left-5 top-0 h-full w-px bg-[linear-gradient(180deg,rgba(74,222,128,0.9),rgba(108,132,255,0.45),transparent)] md:left-1/2" />
+          <div
+            ref={lineRef}
+            className="absolute left-5 top-0 h-full w-[2px] bg-[linear-gradient(180deg,rgba(74,222,128,1),rgba(108,132,255,0.72),rgba(74,222,128,0.18))] shadow-[0_0_18px_rgba(108,132,255,0.28)] md:left-1/2 md:-translate-x-1/2"
+          />
           <div className="space-y-10">
             {experiences.map((experience, index) => {
               const accent = accentClasses[experience.accent];
@@ -213,8 +216,25 @@ export default function Experience() {
                       }}
                       className="panel glass-outline p-6 sm:p-7"
                     >
-                      <div className="absolute left-[-2.65rem] top-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface shadow-soft md:left-auto md:right-[-2.95rem] md:top-12">
-                        <span className={`h-4 w-4 rounded-full bg-gradient-to-br ${experience.accent === 'green' ? 'from-emerald-400 to-accent-soft' : experience.accent === 'violet' ? 'from-fuchsia-400 to-accent' : 'from-accent to-accent-soft'}`} />
+                      <div
+                        className={`absolute top-[3.15rem] hidden h-px w-10 bg-gradient-to-r from-accent-soft/85 to-transparent md:block ${
+                          alignRight ? 'left-[-2.55rem]' : 'right-[-2.55rem] rotate-180'
+                        }`}
+                      />
+                      <div
+                        className={`absolute left-[-2.65rem] top-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface shadow-soft md:top-12 ${
+                          alignRight ? 'md:left-[-2.95rem] md:right-auto' : 'md:left-auto md:right-[-2.95rem]'
+                        }`}
+                      >
+                        <span
+                          className={`h-4 w-4 rounded-full bg-gradient-to-br shadow-[0_0_16px_rgba(126,246,255,0.65)] ${
+                            experience.accent === 'green'
+                              ? 'from-emerald-400 to-accent-soft'
+                              : experience.accent === 'violet'
+                              ? 'from-fuchsia-400 to-accent'
+                              : 'from-accent to-accent-soft'
+                          }`}
+                        />
                       </div>
 
                       <div className="flex flex-wrap items-start justify-between gap-4">

@@ -379,6 +379,12 @@ export default function Projects() {
           </div>
         </div>
       </ModalShell>
+
+      <div aria-hidden="true" className="section-bridge text-bg-elevated">
+        <svg viewBox="0 0 1440 90" fill="currentColor" preserveAspectRatio="none">
+          <path d="M0 36L80 44C160 52 320 68 480 72C640 76 800 68 960 56C1120 44 1280 28 1360 20L1440 12V90H1360C1280 90 1120 90 960 90C800 90 640 90 480 90C320 90 160 90 80 90H0Z" />
+        </svg>
+      </div>
     </section>
   );
 }

@@ -52,6 +52,7 @@ export default function ModalShell({
             onClick={(event) => event.stopPropagation()}
           >
             <button
+              autoFocus
               type="button"
               onClick={onClose}
               className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-surface/85 text-muted transition hover:text-foreground"

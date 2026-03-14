@@ -236,14 +236,13 @@ export default function Skills() {
                       key={skill.name}
                       className={`group rounded-[1.55rem] border shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-glow ${scaleClass} ${opacityClass} ${chipClass}`}
                     >
-                      <div className="flex items-start justify-between gap-4">
+                      <div>
                         <div>
                           <p className="font-semibold">{skill.name}</p>
                           <p className={`mt-2 max-w-xs text-xs leading-6 ${isDark ? 'text-slate-200/75' : 'text-slate-600/80'}`}>
                             {skill.description}
                           </p>
                         </div>
-                        <span className="mono-chip border-white/10 bg-white/10 text-current">{skill.level}</span>
                       </div>
                     </div>
                   );
@@ -252,6 +251,12 @@ export default function Skills() {
             </div>
           </AnimatedSection>
         </div>
+      </div>
+
+      <div aria-hidden="true" className="section-bridge text-bg">
+        <svg viewBox="0 0 1440 90" fill="currentColor" preserveAspectRatio="none">
+          <path d="M0 24L120 32C240 40 480 56 720 60C960 64 1200 56 1320 52L1440 48V90H1320C1200 90 960 90 720 90C480 90 240 90 120 90H0Z" />
+        </svg>
       </div>
     </section>
   );

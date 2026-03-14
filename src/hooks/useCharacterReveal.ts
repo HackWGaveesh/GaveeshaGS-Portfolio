@@ -41,7 +41,7 @@ export function useCharacterReveal(
       return undefined;
     }
 
-    const split = new SplitType(element, { types: 'chars,words', tagName: 'span' });
+    const split = new SplitType(element, { types: 'chars', tagName: 'span' });
     const chars = split.chars ?? [];
 
     if (chars.length === 0) {

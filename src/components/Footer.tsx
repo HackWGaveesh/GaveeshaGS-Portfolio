@@ -83,7 +83,7 @@ export default function Footer() {
 
         <div className="mt-10 divider-gradient" />
         <div className="mt-6 flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>(c) {currentYear} Gaveesha G S. Built with React, TypeScript, Tailwind CSS, and framer-motion.</p>
+          <p>© {currentYear} Gaveesha G S · Built with React, TypeScript & Tailwind CSS</p>
           <p>Designed to feel intentional in both dark and light mode.</p>
         </div>
       </div>

@@ -189,6 +189,7 @@ export default function Header() {
                   <h2 className="mt-2 text-2xl font-bold text-foreground">Explore the work</h2>
                 </div>
                 <button
+                  autoFocus
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-surface/85 text-muted transition hover:text-foreground"

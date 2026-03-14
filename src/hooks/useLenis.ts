@@ -97,11 +97,60 @@ function normalizeScrollState(payload?: {
   };
 }
 
-export function initLenis() {
+export function initLenis(): () => void {
+  if (typeof window === 'undefined' || lenisInstance) {
+    return () => {};
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  lenisInstance = new Lenis({
+    duration: reduceMotion ? 0.001 : 1.15,
+    easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1.0,
+    touchMultiplier: 1.8,
+    infinite: false,
+  });
+
+  lenisInstance.on(
+    'scroll',
+    (lenisPayload: {
+      scroll: number;
+      limit: number;
+      velocity: number;
+      direction: number;
+      progress: number;
+    }) => {
+      currentState = {
+        scroll: lenisPayload.scroll,
+        limit: lenisPayload.limit,
+        velocity: lenisPayload.velocity,
+        direction: lenisPayload.direction,
+        progress: lenisPayload.progress,
+      };
+      emitScrollState();
+    },
+  );
+
   currentState = normalizeScrollState();
-  syncNativeScrollListener();
+  nativeCleanup?.();
+  nativeCleanup = null;
+
+  let rafId = 0;
+
+  function rafLoop(time: number) {
+    lenisInstance?.raf(time);
+    rafId = requestAnimationFrame(rafLoop);
+  }
+
+  rafId = requestAnimationFrame(rafLoop);
   emitScrollState();
-  return null;
+
+  return () => {
+    cancelAnimationFrame(rafId);
+    destroyLenis();
+  };
 }
 
 export function destroyLenis() {

@@ -159,6 +159,12 @@ export default function Achievements() {
           </div>
         </AnimatedSection>
       </div>
+
+      <div aria-hidden="true" className="section-bridge text-bg">
+        <svg viewBox="0 0 1440 90" fill="currentColor" preserveAspectRatio="none">
+          <path d="M0 48L60 56C120 64 240 80 360 84C480 88 600 80 720 68C840 56 960 40 1080 32C1200 24 1320 24 1380 24L1440 24V90H1380C1320 90 1200 90 1080 90C960 90 840 90 720 90C600 90 480 90 360 90C240 90 120 90 60 90H0Z" />
+        </svg>
+      </div>
     </section>
   );
 }

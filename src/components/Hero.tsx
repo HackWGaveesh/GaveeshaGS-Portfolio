@@ -19,7 +19,6 @@ import {
   MapPin,
   Phone,
   Play,
-  Sparkles,
   Trophy,
 } from 'lucide-react';
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -65,7 +64,7 @@ export default function Hero() {
   const { isDark } = useTheme();
   const reduceMotion = useReducedMotion();
   const isMobile = useMobileBreakpoint();
-  const showDesktopScene = useMediaQuery('(min-width: 1440px) and (hover: hover) and (pointer: fine)');
+  const showDesktopScene = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
   const [showAchievement, setShowAchievement] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
   const [canRenderScene, setCanRenderScene] = useState(false);
@@ -104,7 +103,7 @@ export default function Hero() {
         canvas.getContext('experimental-webgl'),
     );
 
-    setCanRenderScene(supportsWebGl && memory >= 8 && cores >= 8);
+    setCanRenderScene(supportsWebGl && memory >= 4 && cores >= 4);
   }, [reduceMotion, showDesktopScene]);
 
   useLayoutEffect(() => {
@@ -233,7 +232,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-16 pt-32 sm:px-6 lg:px-8"
+      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-16 pt-24 sm:px-6 lg:px-8"
     >
       <div className="aurora-layer opacity-95" />
       <Suspense fallback={null}>
@@ -270,8 +269,11 @@ export default function Hero() {
                 visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.45 } },
               }}
             >
-              <Sparkles size={14} />
-              <span>Precision Futurism</span>
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-success opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+              </span>
+              <span>Available · Jun 2026 · Bangalore</span>
             </motion.span>
 
             <motion.button
@@ -342,15 +344,15 @@ export default function Hero() {
             </motion.p>
 
             <motion.div
-              className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted"
+              className="flex flex-col gap-2 text-sm text-muted sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3"
               variants={{
                 hidden: { opacity: 0, y: reduceMotion ? 0 : 18 },
                 visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.55 } },
               }}
             >
-              <a href="mailto:gaveeshags2004@gmail.com" className="inline-flex items-center gap-2 transition hover:text-foreground">
-                <Mail size={16} />
-                <span>gaveeshags2004@gmail.com</span>
+              <a href="mailto:gaveeshags2004@gmail.com" className="inline-flex min-w-0 items-center gap-2 transition hover:text-foreground">
+                <Mail size={16} className="shrink-0" />
+                <span className="truncate">gaveeshags2004@gmail.com</span>
               </a>
               <a href="tel:+918431672149" className="inline-flex items-center gap-2 transition hover:text-foreground">
                 <Phone size={16} />
@@ -408,17 +410,22 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-12 grid gap-4 sm:grid-cols-3"
+            className="mt-10 flex flex-wrap items-center gap-6 border-t border-border/50 pt-8"
             initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.45 }}
+            transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.5 }}
           >
-            {spotlightStats.map((stat) => (
-              <div key={stat.label} className="panel glass-outline overflow-hidden px-5 py-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">{stat.label}</p>
-                <p className="mt-3 text-3xl font-bold text-foreground">
+            {spotlightStats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`flex items-baseline gap-2 ${index !== 0 ? 'border-l border-border/50 pl-6' : ''}`}
+              >
+                <span className="text-2xl font-bold text-foreground">
                   <CountUpValue value={stat.value} suffix={stat.suffix} />
-                </p>
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
+                  {stat.label}
+                </span>
               </div>
             ))}
           </motion.div>
@@ -457,8 +464,8 @@ export default function Hero() {
                     } group-hover:saturate-100 sm:h-[31rem] sm:w-[23rem]`}
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/45 to-transparent p-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent-soft">Final-Year Builder</p>
-                    <p className="mt-2 text-lg font-semibold text-white">Data Science student shipping real AI systems</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent-soft">SuperHack 2025 · Global Runner-Up</p>
+                    <p className="mt-2 text-lg font-semibold text-white">Building AI systems that actually ship</p>
                   </div>
                 </div>
               </div>
@@ -552,6 +559,7 @@ export default function Hero() {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <button
+                autoFocus
                 type="button"
                 onClick={openProject}
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-5 py-3 text-sm font-semibold text-white shadow-soft"
@@ -603,6 +611,7 @@ export default function Hero() {
               </p>
               <div className="mt-6 flex flex-col gap-3">
                 <button
+                  autoFocus
                   type="button"
                   onClick={openProject}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-5 py-3 text-sm font-semibold text-white shadow-soft"

@@ -15,11 +15,24 @@ import LoadingScreen from './components/LoadingScreen';
 import Projects from './components/Projects';
 import ScrollProgress from './components/ScrollProgress';
 import Skills from './components/Skills';
-import { subscribeToLenisScroll } from './hooks/useLenis';
+import { initLenis, subscribeToLenisScroll } from './hooks/useLenis';
+import { refreshScrollTriggerOnLenis } from './lib/gsap';
 
 function App() {
   const [showLoader, setShowLoader] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const cleanup = initLenis();
+    const timer = window.setTimeout(() => {
+      refreshScrollTriggerOnLenis();
+    }, 60);
+
+    return () => {
+      window.clearTimeout(timer);
+      cleanup();
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {

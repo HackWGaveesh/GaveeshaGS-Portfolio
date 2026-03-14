@@ -58,7 +58,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
@@ -157,6 +157,17 @@
   .headline-gradient {
     @apply bg-gradient-to-r from-accent via-accent-soft to-accent-secondary bg-clip-text text-transparent;
     background-size: 200% 100%;
+  }
+
+  .headline-gradient .char,
+  .headline-gradient .word {
+    background-image: inherit;
+    background-size: inherit;
+    background-position: inherit;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .panel {
