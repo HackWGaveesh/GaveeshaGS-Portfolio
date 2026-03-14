@@ -5,6 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import { ensureGsapPlugins, gsap } from '../lib/gsap';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
+import TiltCard from './TiltCard';
 
 const educationData = [
   {
@@ -153,12 +154,13 @@ export default function Education() {
                     className={`relative ml-12 md:ml-0 ${alignRight ? 'md:pr-10' : 'md:pl-10'}`}
                     variant={alignRight ? 'slideLeft' : 'slideRight'}
                   >
-                    <div
-                      ref={(node) => {
-                        cardRefs.current[index] = node;
-                      }}
-                      className="panel glass-outline relative p-6 sm:p-7 backdrop-blur-none"
-                    >
+                    <TiltCard>
+                      <div
+                        ref={(node) => {
+                          cardRefs.current[index] = node;
+                        }}
+                        className="panel glass-outline relative p-6 sm:p-7 backdrop-blur-none"
+                      >
                       <div
                         className={`absolute top-[3.15rem] hidden h-px w-10 bg-gradient-to-r from-accent-soft/85 to-transparent md:block ${
                           alignRight ? 'left-[-2.55rem]' : 'right-[-2.55rem] rotate-180'
@@ -218,16 +220,17 @@ export default function Education() {
                         ))}
                       </div>
 
-                      <a
-                        href={item.certificate}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:text-accent-soft"
-                      >
-                        <span>View certificate</span>
-                        <ExternalLink size={14} />
-                      </a>
-                    </div>
+                        <a
+                          href={item.certificate}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:text-accent-soft"
+                        >
+                          <span>View certificate</span>
+                          <ExternalLink size={14} />
+                        </a>
+                      </div>
+                    </TiltCard>
                   </AnimatedSection>
                 </div>
               );
@@ -236,14 +239,16 @@ export default function Education() {
         </div>
 
         <AnimatedSection className="mt-12">
-          <div className="panel-strong p-7 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Academic Excellence</p>
-            <h3 className="mt-4 text-3xl font-bold text-foreground">Scholarship-backed consistency across every stage.</h3>
-            <p className="mx-auto mt-4 max-w-3xl text-base leading-8 text-muted">
-              Consistent high performance throughout my academic journey, with multiple scholarships and recognition
-              for excellence in science and mathematics.
-            </p>
-          </div>
+          <TiltCard>
+            <div className="panel-strong p-7 text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Academic Excellence</p>
+              <h3 className="mt-4 text-3xl font-bold text-foreground">Scholarship-backed consistency across every stage.</h3>
+              <p className="mx-auto mt-4 max-w-3xl text-base leading-8 text-muted">
+                Consistent high performance throughout my academic journey, with multiple scholarships and recognition
+                for excellence in science and mathematics.
+              </p>
+            </div>
+          </TiltCard>
         </AnimatedSection>
       </div>
 

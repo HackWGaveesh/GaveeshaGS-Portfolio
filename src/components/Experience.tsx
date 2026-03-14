@@ -5,6 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import { ensureGsapPlugins, gsap } from '../lib/gsap';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
+import TiltCard from './TiltCard';
 
 const experiences = [
   {
@@ -210,12 +211,13 @@ export default function Experience() {
                     className={`relative ml-12 md:ml-0 ${alignRight ? 'md:pr-10' : 'md:pl-10'}`}
                     variant={alignRight ? 'slideLeft' : 'slideRight'}
                   >
-                    <div
-                      ref={(node) => {
-                        cardRefs.current[index] = node;
-                      }}
-                      className="panel glass-outline p-6 sm:p-7 backdrop-blur-none"
-                    >
+                    <TiltCard>
+                      <div
+                        ref={(node) => {
+                          cardRefs.current[index] = node;
+                        }}
+                        className="panel glass-outline p-6 sm:p-7 backdrop-blur-none"
+                      >
                       <div
                         className={`absolute top-[3.15rem] hidden h-px w-10 bg-gradient-to-r from-accent-soft/85 to-transparent md:block ${
                           alignRight ? 'left-[-2.55rem]' : 'right-[-2.55rem] rotate-180'
@@ -310,16 +312,17 @@ export default function Experience() {
                         ))}
                       </div>
 
-                      <a
-                        href={experience.certificate}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold ${isDark ? 'text-white' : 'text-foreground'}`}
-                      >
-                        <span>View certificate</span>
-                        <ExternalLink size={14} />
-                      </a>
-                    </div>
+                        <a
+                          href={experience.certificate}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold ${isDark ? 'text-white' : 'text-foreground'}`}
+                        >
+                          <span>View certificate</span>
+                          <ExternalLink size={14} />
+                        </a>
+                      </div>
+                    </TiltCard>
                   </AnimatedSection>
                 </div>
               );
@@ -328,7 +331,7 @@ export default function Experience() {
         </div>
 
         <AnimatedSection className="mt-12">
-          <div className="grid gap-4 rounded-[2rem] border border-border/70 bg-surface/70 p-7 shadow-panel backdrop-blur-xl sm:grid-cols-3">
+          <div className="grid gap-4 rounded-[2rem] border border-border/70 bg-surface/70 p-7 shadow-panel sm:grid-cols-3">
             {[
               ['3+', 'Internships completed'],
               ['400+', 'People impacted'],

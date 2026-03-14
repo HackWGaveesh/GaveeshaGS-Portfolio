@@ -94,7 +94,8 @@ export default function About() {
         />
 
         <div className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
-          <AnimatedSection className="panel-strong p-6 sm:p-8 backdrop-blur-none" variant="fadeUp">
+          <TiltCard>
+            <AnimatedSection className="panel-strong h-full p-6 sm:p-8 backdrop-blur-none" variant="fadeUp">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">My Journey</p>
@@ -131,7 +132,8 @@ export default function About() {
                 ))}
               </div>
             </div>
-          </AnimatedSection>
+            </AnimatedSection>
+          </TiltCard>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
             {highlights.map((highlight, index) => (

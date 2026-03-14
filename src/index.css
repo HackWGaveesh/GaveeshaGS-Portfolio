@@ -171,11 +171,11 @@
   }
 
   .panel {
-    @apply rounded-3xl border border-border/70 bg-surface/70 shadow-panel backdrop-blur-xl;
+    @apply rounded-3xl border border-border/70 bg-surface/80 shadow-panel;
   }
 
   .panel-strong {
-    @apply rounded-[2rem] border border-border/80 bg-surface-strong/80 shadow-panel backdrop-blur-xl;
+    @apply rounded-[2rem] border border-border/80 bg-surface-strong/90 shadow-panel;
   }
 
   .divider-gradient {

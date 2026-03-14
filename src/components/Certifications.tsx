@@ -141,7 +141,7 @@ export default function Certifications() {
         </div>
 
         <AnimatedSection className="mt-10">
-          <div className="grid gap-4 rounded-[2rem] border border-border/70 bg-surface/70 p-7 shadow-panel backdrop-blur-xl sm:grid-cols-3">
+          <div className="grid gap-4 rounded-[2rem] border border-border/70 bg-surface/70 p-7 shadow-panel sm:grid-cols-3">
             {[
               ['5', 'Total certifications'],
               ['100%', 'Verification-ready credentials'],

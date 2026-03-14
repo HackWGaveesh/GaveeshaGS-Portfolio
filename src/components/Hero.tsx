@@ -332,14 +332,14 @@ export default function Hero() {
                 visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.65 } },
               }}
             >
-              My team just beat 10,430+ teams at a $100K global hackathon - while I was also
+              My team just beat 10,430+ teams at a $100K global hackathon {'\u2014'} while also
               shipping anomaly detection at Tata Trent and NLP automation at Hitachi Energy.
-              Final-year Data Science student at Vidyashilp University. Graduating June 2026 and
-              looking for what&apos;s next.
+              I&apos;m a final-year Data Science student at Vidyashilp University, graduating June
+              2026 and actively looking for what&apos;s next.
             </motion.p>
 
             <motion.div
-              className="flex flex-col gap-2 text-sm text-muted sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3"
+              className="hidden flex-col gap-2 text-sm text-muted sm:flex sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3"
               variants={{
                 hidden: { opacity: 0, y: reduceMotion ? 0 : 18 },
                 visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.55 } },
@@ -405,7 +405,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-8 flex flex-wrap items-center gap-6 border-t border-border/50 pt-6"
+            className="mt-6 flex flex-wrap items-center gap-5 border-t border-border/50 pt-5"
             initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.5 }}
@@ -427,7 +427,7 @@ export default function Hero() {
         </div>
 
         <motion.div
-          className="relative z-10 flex justify-center lg:justify-end"
+          className="order-first relative z-10 flex justify-center lg:order-last lg:justify-end"
           initial={{ opacity: 0, y: reduceMotion ? 0 : 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.85, delay: reduceMotion ? 0 : 0.2 }}
