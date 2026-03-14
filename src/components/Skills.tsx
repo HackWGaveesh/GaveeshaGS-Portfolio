@@ -154,11 +154,11 @@ export default function Skills() {
           sectionNumber="05"
           title={
             <>
-              A skill system tuned for
-              <span className="headline-gradient"> shipping AI products, research, and analytics.</span>
+              Python, SQL, PyTorch —
+              <span className="headline-gradient"> and the judgment to use each one right.</span>
             </>
           }
-          description="Comprehensive skill set in data science, machine learning, and software development."
+          description="Built through real codebases at Hitachi and Tata, not just coursework."
         />
 
         <div className="grid gap-8 xl:grid-cols-[0.92fr_1.08fr]">
@@ -185,7 +185,7 @@ export default function Skills() {
             </div>
           </AnimatedSection>
 
-          <AnimatedSection className="panel glass-outline p-6 sm:p-8">
+          <AnimatedSection className="panel glass-outline p-6 sm:p-8 backdrop-blur-none">
             <div className="hide-scrollbar flex gap-3 overflow-x-auto pb-2">
               {categoryOrder.map((category) => {
                 const Icon = skillCategories[category].icon;

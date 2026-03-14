@@ -147,12 +147,6 @@ function ParticleField({
           opacity={isDark ? 0.66 : 0.32}
         />
       </instancedMesh>
-
-      <gridHelper
-        args={[18, 28, isDark ? '#6c84ff' : '#94a3b8', isDark ? '#27406f' : '#cbd5e1']}
-        position={[0, -3.8, -3.6]}
-        rotation={[0.08, 0, 0]}
-      />
     </group>
   );
 }

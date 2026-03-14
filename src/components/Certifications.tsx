@@ -74,18 +74,18 @@ export default function Certifications() {
           sectionNumber="06"
           title={
             <>
-              Industry-recognized learning with a
-              <span className="headline-gradient"> strong analytics and AI backbone.</span>
+              Five certifications from Google and Microsoft.
+              <span className="headline-gradient"> All from 2024. All verifiable.</span>
             </>
           }
-          description="Professional certifications demonstrating expertise in data science, AI, and project management."
+          description="Click 'Verify credential' on any card — every badge links to a live credential record."
         />
 
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {certifications.map((certification) => (
             <AnimatedSection key={certification.title}>
               <TiltCard className="h-full">
-                <div className="flex h-full flex-col rounded-[2rem] border border-border/70 bg-surface/75 p-6 shadow-panel backdrop-blur-xl">
+                <div className="flex h-full flex-col rounded-[2rem] border border-border/70 bg-surface/75 p-6 shadow-panel">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-white/90 p-3 shadow-soft">
                       <img

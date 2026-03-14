@@ -117,11 +117,11 @@ export default function Projects() {
           sectionNumber="04"
           title={
             <>
-              Product thinking across
-              <span className="headline-gradient"> AI systems, research, and full-stack builds.</span>
+              Nine projects.
+              <span className="headline-gradient"> One beat 10,430 teams. The rest are here.</span>
             </>
           }
-          description="Innovative solutions in AI, machine learning, and data science."
+          description="From a global hackathon runner-up to published research builds."
         />
 
         <AnimatedSection className="mb-12">
@@ -156,7 +156,7 @@ export default function Projects() {
               className="group w-full text-left"
             >
               <TiltCard>
-                <div className="glass-outline overflow-hidden rounded-[2rem] border border-border/70 bg-surface/75 shadow-glow backdrop-blur-xl">
+                <div className="glass-outline overflow-hidden rounded-[2rem] border border-border/70 bg-surface/75 shadow-glow">
                   <div className="grid gap-8 p-7 lg:grid-cols-[1.2fr_0.8fr] lg:p-10">
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
@@ -248,7 +248,7 @@ export default function Projects() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(project)}
-                  className="group glass-outline flex h-full w-full flex-col overflow-hidden rounded-[1.9rem] border border-border/70 bg-surface/72 p-6 text-left shadow-panel backdrop-blur-xl transition hover:-translate-y-1"
+                  className="group glass-outline flex h-full w-full flex-col overflow-hidden rounded-[1.9rem] border border-border/70 bg-surface/72 p-6 text-left shadow-panel transition hover:-translate-y-1"
                   data-cursor="interactive"
                 >
                   <div className={`absolute inset-0 bg-gradient-to-br ${categoryStyles[project.category]} opacity-0 blur-2xl transition duration-500 group-hover:opacity-10`} />

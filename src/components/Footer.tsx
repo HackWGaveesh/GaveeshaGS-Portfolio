@@ -19,9 +19,12 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.7fr_0.8fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Gaveesha G S</p>
-            <h3 className="mt-4 text-3xl font-bold text-foreground">Data science, AI systems, and research with production intent.</h3>
+            <h3 className="mt-4 text-3xl font-bold text-foreground">
+              Building ML systems that work in production, not just in presentations.
+            </h3>
             <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-              Final-year Data Science student building ML systems, multi-agent products, and decision-ready analytics.
+              Final year at Vidyashilp University. SuperHack 2025 runner-up. Previously at Hitachi
+              Energy and Tata Trent. Graduating June 2026.
             </p>
             <div className="mt-6 flex gap-3">
               {[
@@ -83,11 +86,10 @@ export default function Footer() {
 
         <div className="mt-10 divider-gradient" />
         <div className="mt-6 flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {currentYear} Gaveesha G S · Built with React, TypeScript & Tailwind CSS</p>
+          <p>&copy; {currentYear} Gaveesha G S &middot; Built with React, TypeScript & Tailwind CSS</p>
           <p>Designed to feel intentional in both dark and light mode.</p>
         </div>
       </div>
     </footer>
   );
 }
-

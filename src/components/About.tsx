@@ -45,32 +45,32 @@ const journey = [
 const highlights = [
   {
     icon: Target,
-    title: 'Mission-Driven',
+    title: 'Production over notebooks',
     description:
-      'Passionate about leveraging data science to solve real-world problems and create meaningful impact.',
+      "At Hitachi Energy and Tata Trent I shipped systems that ran with real consequences — not demos. That experience changes how you think about writing code.",
     span: 'lg:col-span-2',
   },
   {
     icon: Lightbulb,
-    title: 'Innovation Focused',
+    title: 'Research that publishes',
     description:
-      'Always exploring cutting-edge technologies in AI, ML, and data analytics to stay ahead of the curve.',
+      'Published work on multi-modal learning and reinforcement learning — problems I found interesting enough to write about.',
     span: 'lg:col-span-1',
   },
   {
     icon: Heart,
-    title: 'Community Impact',
+    title: 'Built under real pressure',
     description:
-      'Committed to using technology for social good, as demonstrated through research work with communities.',
+      '72 hours. 10,430 teams. One working prototype. SuperHack 2025 runner-up. That kind of deadline teaches you what actually matters.',
     span: 'lg:col-span-1',
   },
 ];
 
 const focusAreas = [
-  'Advanced Machine Learning & Deep Learning',
-  'Computer Vision & Natural Language Processing',
-  'AI Ethics & Responsible AI Development',
-  'Data Engineering & MLOps',
+  'Multi-agent AI systems for enterprise automation',
+  'Time-series forecasting and anomaly detection at scale',
+  'Fine-tuning LLMs for domain-specific production tasks',
+  'Completing my B.Tech and finding the right first role',
 ];
 
 export default function About() {
@@ -86,19 +86,19 @@ export default function About() {
           sectionNumber="01"
           title={
             <>
-              A young AI builder shaped by
-              <span className="headline-gradient"> research, internships, and global competition.</span>
+              Final year. Three internships.
+              <span className="headline-gradient"> One global hackathon win.</span>
             </>
           }
-          description="Data science undergrad with real industry experience, a global hackathon win, and published research."
+          description="Shipped at Hitachi Energy, Tata Trent, and a $100K competition. Here's the story."
         />
 
         <div className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
-          <AnimatedSection className="panel-strong p-6 sm:p-8" variant="fadeUp">
+          <AnimatedSection className="panel-strong p-6 sm:p-8 backdrop-blur-none" variant="fadeUp">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">My Journey</p>
-                <h3 className="mt-3 text-3xl font-bold text-foreground">Built through classrooms, production systems, and global stages.</h3>
+                <h3 className="mt-3 text-3xl font-bold text-foreground">I&apos;m 21. Two Fortune-level internships. One global hackathon win. Here&apos;s how.</h3>
               </div>
             </div>
 
@@ -141,7 +141,7 @@ export default function About() {
                 variant={index === 1 ? 'slideRight' : 'scaleIn'}
               >
                 <TiltCard className="h-full">
-                  <div className="panel glass-outline relative h-full overflow-hidden p-6">
+                  <div className="panel glass-outline relative h-full overflow-hidden p-6 backdrop-blur-none">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(126,246,255,0.12),transparent_40%)] opacity-80" />
                     <div className="relative">
                       <div className="flex h-14 w-14 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-accent to-accent-soft text-white shadow-soft">

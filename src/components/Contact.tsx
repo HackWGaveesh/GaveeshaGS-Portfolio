@@ -106,25 +106,24 @@ export default function Contact() {
           sectionNumber="08"
           title={
             <>
-              Ready to build something
-              <span className="headline-gradient"> ambitious together.</span>
+              Graduating June 2026.
+              <span className="headline-gradient"> Let&apos;s figure out what comes next.</span>
             </>
           }
-          description="I'm always open to discussing new opportunities, collaborations, or just having a chat about data science and AI."
+          description="Actively looking for data science and ML engineering roles starting mid-2026. Usually reply within 24 hours."
         />
 
         <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
-          <AnimatedSection className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-surface/78 p-6 shadow-panel backdrop-blur-xl sm:p-8">
+          <AnimatedSection className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-surface/78 p-6 shadow-panel backdrop-blur-none sm:p-8">
             <div className="world-grid absolute inset-0 opacity-60" />
             <div className="absolute -right-10 bottom-0 flex h-44 w-44 items-center justify-center rounded-full bg-accent/10 text-accent-soft blur-[1px]">
               <MapPin size={74} />
             </div>
             <div className="relative">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Get in touch</p>
-              <h3 className="mt-4 text-3xl font-bold text-foreground">Open to internships, collaboration, and high-agency AI work.</h3>
+              <h3 className="mt-4 text-3xl font-bold text-foreground">Graduating June 2026. Open to full-time roles and anything interesting before then.</h3>
               <p className="mt-5 max-w-xl text-base leading-8 text-muted">
-                Whether you're looking for a data science intern, want to collaborate on a project, or just want to
-                connect with a fellow data enthusiast, I'd love to hear from you!
+                I&apos;m actively looking for data science and ML engineering roles starting mid-2026. I also take on interesting collaborations. Response time is usually under 24 hours.
               </p>
 
               <div className="mt-8 space-y-4">

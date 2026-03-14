@@ -127,11 +127,11 @@ export default function Education() {
           sectionNumber="02"
           title={
             <>
-              Academic foundations with a
-              <span className="headline-gradient"> clear trajectory into AI and engineering.</span>
+              CGPA 8.13. Funded by scholarships
+              <span className="headline-gradient"> from age 10.</span>
             </>
           }
-          description="Building a strong foundation in computer science and data science through quality education."
+          description="B.Tech Computer Science (Data Science) at Vidyashilp University. Started on JNV scholarship."
         />
 
         <div className="relative">
@@ -157,7 +157,7 @@ export default function Education() {
                       ref={(node) => {
                         cardRefs.current[index] = node;
                       }}
-                      className="panel glass-outline relative p-6 sm:p-7"
+                      className="panel glass-outline relative p-6 sm:p-7 backdrop-blur-none"
                     >
                       <div
                         className={`absolute top-[3.15rem] hidden h-px w-10 bg-gradient-to-r from-accent-soft/85 to-transparent md:block ${

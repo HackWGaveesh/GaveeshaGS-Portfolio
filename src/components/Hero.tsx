@@ -1,4 +1,4 @@
-import {
+﻿import {
   AnimatePresence,
   motion,
   useAnimationFrame,
@@ -36,7 +36,12 @@ import TypewriterText from './TypewriterText';
 
 const LazyHeroBackground = lazy(() => import('./HeroBackground'));
 
-const rolePhrases = ['Data Science & AI', 'ML Engineer', 'AI Builder', 'Full-Stack ML'];
+const rolePhrases = [
+  'production ML systems',
+  'multi-agent AI',
+  'research that publishes',
+  'things that actually ship',
+];
 
 const spotlightStats = [
   { value: 10430, suffix: '+', label: 'Teams Beaten' },
@@ -232,26 +237,15 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-16 pt-24 sm:px-6 lg:px-8"
+      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-8 pt-20 sm:px-6 lg:px-8"
     >
-      <div className="aurora-layer opacity-95" />
+      <div className="aurora-layer opacity-70" />
       <Suspense fallback={null}>
         {showDesktopScene && canRenderScene && !reduceMotion ? (
           <LazyHeroBackground isDark={isDark} />
         ) : null}
       </Suspense>
-      <motion.div
-        className="absolute inset-y-[10%] left-[-18%] hidden w-[32rem] rounded-full bg-accent/30 blur-3xl lg:block"
-        animate={reduceMotion ? undefined : { x: [0, 40, -20, 0], y: [0, -20, 20, 0] }}
-        transition={reduceMotion ? undefined : { duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute right-[-16%] top-[8%] hidden h-[24rem] w-[24rem] rounded-full bg-accent-secondary/20 blur-3xl lg:block"
-        animate={reduceMotion ? undefined : { x: [0, -30, 25, 0], y: [0, 20, -25, 0] }}
-        transition={reduceMotion ? undefined : { duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      <div className="section-inner grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="section-inner grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="relative z-10">
           <motion.div
             className="inline-flex flex-wrap items-center gap-3"
@@ -273,7 +267,7 @@ export default function Hero() {
                 <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-success opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
               </span>
-              <span>Available · Jun 2026 · Bangalore</span>
+              <span>Available {'\u00b7'} Jun 2026 {'\u00b7'} Bangalore</span>
             </motion.span>
 
             <motion.button
@@ -295,7 +289,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-8 space-y-6"
+            className="mt-6 space-y-5"
             initial="hidden"
             animate="visible"
             variants={{
@@ -327,7 +321,7 @@ export default function Hero() {
                 visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.65 } },
               }}
             >
-              <span className="font-medium text-muted">Building at the edge of</span>
+              <span className="font-medium text-muted">I build</span>
               <TypewriterText items={rolePhrases} />
             </motion.div>
 
@@ -338,9 +332,10 @@ export default function Hero() {
                 visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.65 } },
               }}
             >
-              Global Runner-Up at SuperHack 2025 ($100K prize pool, 10,430+ teams). Final-year
-              Data Science student building production AI systems at Hitachi Energy and Tata Trent.
-              I specialize in multi-agent platforms and real-time NLP pipelines.
+              My team just beat 10,430+ teams at a $100K global hackathon - while I was also
+              shipping anomaly detection at Tata Trent and NLP automation at Hitachi Energy.
+              Final-year Data Science student at Vidyashilp University. Graduating June 2026 and
+              looking for what&apos;s next.
             </motion.p>
 
             <motion.div
@@ -366,7 +361,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-10 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-wrap items-center gap-4"
             initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.35 }}
@@ -410,7 +405,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-10 flex flex-wrap items-center gap-6 border-t border-border/50 pt-8"
+            className="mt-8 flex flex-wrap items-center gap-6 border-t border-border/50 pt-6"
             initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.5 }}
@@ -437,7 +432,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.85, delay: reduceMotion ? 0 : 0.2 }}
         >
-          <div className="group relative">
+          <div className="group relative mx-auto max-w-[22rem] lg:mx-0 lg:max-w-none">
             <motion.div
               className="absolute -inset-10 rounded-full bg-gradient-to-br from-accent/35 via-accent-soft/18 to-accent-secondary/18 blur-[80px]"
               animate={reduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.7, 1, 0.7] }}
@@ -459,13 +454,13 @@ export default function Hero() {
                   <img
                     src="/Gaveesh_Photo.jpg"
                     alt="Portrait of Gaveesha G S"
-                    className={`h-[26rem] w-[20rem] object-cover transition duration-700 ${
+                    className={`h-[24rem] w-[18rem] object-cover transition duration-700 ${
                       isDark ? 'saturate-[0.86]' : 'saturate-100'
-                    } group-hover:saturate-100 sm:h-[31rem] sm:w-[23rem]`}
+                    } group-hover:saturate-100 sm:h-[28rem] sm:w-[21rem]`}
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/45 to-transparent p-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent-soft">SuperHack 2025 · Global Runner-Up</p>
-                    <p className="mt-2 text-lg font-semibold text-white">Building AI systems that actually ship</p>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/50 to-transparent px-5 pb-5 pt-10">
+                    <p className="truncate text-[0.65rem] font-bold uppercase tracking-[0.18em] text-accent-soft">SuperHack 2025 {'\u00b7'} Runner-Up</p>
+                    <p className="mt-1.5 text-base font-semibold leading-tight text-white">Building AI that actually ships</p>
                   </div>
                 </div>
               </div>
@@ -479,7 +474,7 @@ export default function Hero() {
               <span>Research</span>
             </motion.div>
             <motion.div
-              className="absolute -left-5 bottom-14 hidden items-center gap-2 rounded-full border border-border/70 bg-surface/82 px-4 py-3 text-sm font-semibold text-foreground shadow-soft backdrop-blur-xl sm:inline-flex"
+              className="absolute -left-5 bottom-20 hidden items-center gap-2 rounded-full border border-border/70 bg-surface/82 px-4 py-3 text-sm font-semibold text-foreground shadow-soft backdrop-blur-xl sm:inline-flex"
               style={{ y: iconTwoY, rotate: iconTwoRotate }}
             >
               <Code2 size={17} />
@@ -656,4 +651,5 @@ export default function Hero() {
     </section>
   );
 }
+
 

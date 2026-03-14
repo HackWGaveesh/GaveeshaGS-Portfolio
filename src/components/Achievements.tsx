@@ -62,11 +62,11 @@ export default function Achievements() {
           sectionNumber="07"
           title={
             <>
-              Recognition earned through
-              <span className="headline-gradient"> academic excellence and global competition.</span>
+              Runner-up from 10,430 teams.
+              <span className="headline-gradient"> Plus the scholarships that made the journey possible.</span>
             </>
           }
-          description="From competing against 10,430+ teams globally to earning prestigious academic scholarships."
+          description="SuperHack 2025: the most competitive AI hackathon I&apos;ve entered."
         />
 
         <AnimatedSection>
