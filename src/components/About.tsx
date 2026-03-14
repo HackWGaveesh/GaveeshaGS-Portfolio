@@ -3,6 +3,7 @@ import { useTheme } from '../context/ThemeContext';
 import AnimatedSection from './AnimatedSection';
 import CountUpValue from './CountUpValue';
 import SectionHeading from './SectionHeading';
+import TiltCard from './TiltCard';
 
 const journey = [
   {
@@ -16,15 +17,28 @@ const journey = [
     icon: Briefcase,
     label: 'Industry Experience',
     tone: 'from-accent-secondary to-accent-soft',
-    text:
-      "I've interned at Hitachi Energy (anomaly detection, time-series forecasting) and Tata's Trent Limited (retail analytics, ML pipelines) - two experiences that taught me how ML actually works in production, not just in notebooks. At Jalaposhan Foundation, I applied NLP-based workflow automation to community research challenges.",
+    text: (
+      <>
+        I&apos;ve interned at <span className="about-emphasis">Hitachi Energy</span> (anomaly
+        detection, time-series forecasting) and <span className="about-emphasis">Tata&apos;s Trent Limited</span> (retail analytics, ML pipelines) - two experiences that taught me
+        how ML actually works in production, not just in notebooks. At Jalaposhan Foundation, I
+        applied NLP-based workflow automation to community research challenges.
+      </>
+    ),
   },
   {
     icon: Trophy,
     label: 'Achievements & Research',
     tone: 'from-warning to-accent',
-    text:
-      "My team placed as Global Runner-Up at SuperHack 2025 (by SuperOps & AWS), beating 10,430+ teams in a $100,000 prize pool hackathon. We built a multi-agent AI system for MSP operations that the jury couldn't ignore. I've also published research on multi-modal learning and reinforcement learning, and hold multiple Google certifications in data analytics, AI essentials, and project management.",
+    text: (
+      <>
+        My team placed as <span className="about-emphasis">Global Runner-Up</span> at SuperHack
+        2025 (by SuperOps & AWS), beating 10,430+ teams in a $100,000 prize pool hackathon. We
+        built a multi-agent AI system for MSP operations that the jury couldn&apos;t ignore. I&apos;ve
+        also published research on multi-modal learning and reinforcement learning, and hold
+        multiple Google certifications in data analytics, AI essentials, and project management.
+      </>
+    ),
   },
 ];
 
@@ -69,6 +83,7 @@ export default function About() {
         <SectionHeading
           icon={<User size={14} />}
           label="About"
+          sectionNumber="01"
           title={
             <>
               A young AI builder shaped by
@@ -118,25 +133,29 @@ export default function About() {
             </div>
           </AnimatedSection>
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
             {highlights.map((highlight, index) => (
               <AnimatedSection
                 key={highlight.title}
-                className={`${highlight.span} panel glass-outline overflow-hidden p-6`}
+                className={`${highlight.span} h-full`}
                 variant={index === 1 ? 'slideRight' : 'scaleIn'}
               >
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(126,246,255,0.12),transparent_40%)] opacity-80" />
-                <div className="relative">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-accent to-accent-soft text-white shadow-soft">
-                    <highlight.icon size={22} />
+                <TiltCard className="h-full">
+                  <div className="panel glass-outline relative h-full overflow-hidden p-6">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(126,246,255,0.12),transparent_40%)] opacity-80" />
+                    <div className="relative">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-accent to-accent-soft text-white shadow-soft">
+                        <highlight.icon size={22} />
+                      </div>
+                      <h3 className="mt-6 text-2xl font-bold text-foreground">{highlight.title}</h3>
+                      <p className="mt-4 text-base leading-8 text-muted">{highlight.description}</p>
+                    </div>
                   </div>
-                  <h3 className="mt-6 text-2xl font-bold text-foreground">{highlight.title}</h3>
-                  <p className="mt-4 text-base leading-8 text-muted">{highlight.description}</p>
-                </div>
+                </TiltCard>
               </AnimatedSection>
             ))}
 
-            <AnimatedSection className="lg:col-span-2" variant="fadeUp">
+            <AnimatedSection className="sm:col-span-2" variant="fadeUp">
               <div className="glass-outline overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-accent/90 via-accent-soft/90 to-accent-secondary/85 p-7 text-white shadow-glow">
                 <div className="grid gap-6 sm:grid-cols-4">
                   <div>

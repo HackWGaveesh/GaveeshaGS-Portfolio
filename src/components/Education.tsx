@@ -1,5 +1,8 @@
 import { Award, ExternalLink, GraduationCap, MapPin, CalendarDays } from 'lucide-react';
+import { useLayoutEffect, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
+import { ensureGsapPlugins, gsap } from '../lib/gsap';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
 
@@ -53,13 +56,75 @@ const educationData = [
 
 export default function Education() {
   const { isDark } = useTheme();
+  const reduceMotion = useReducedMotion() ?? false;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const lineRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  useLayoutEffect(() => {
+    ensureGsapPlugins();
+
+    if (reduceMotion || !sectionRef.current || !lineRef.current) {
+      return undefined;
+    }
+
+    const cards = cardRefs.current.filter(
+      (card): card is HTMLDivElement => card instanceof HTMLDivElement,
+    );
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0, transformOrigin: 'top center' },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 72%',
+            end: 'bottom 72%',
+            scrub: true,
+          },
+        },
+      );
+
+      cards.forEach((card, index) => {
+        const fromRight = index % 2 === 0;
+
+        gsap.fromTo(
+          card,
+          {
+            opacity: 0,
+            x: fromRight ? -72 : 72,
+            rotateY: fromRight ? -15 : 15,
+            transformOrigin: fromRight ? 'left center' : 'right center',
+          },
+          {
+            opacity: 1,
+            x: 0,
+            rotateY: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 82%',
+              once: true,
+            },
+          },
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reduceMotion]);
 
   return (
-    <section id="education" className="section-shell bg-bg">
+    <section ref={sectionRef} id="education" className="section-shell overflow-hidden bg-bg">
       <div className="section-inner">
         <SectionHeading
           icon={<GraduationCap size={14} />}
           label="Education"
+          sectionNumber="02"
           title={
             <>
               Academic foundations with a
@@ -70,7 +135,7 @@ export default function Education() {
         />
 
         <div className="relative">
-          <div className="absolute left-5 top-0 h-full w-px bg-[linear-gradient(180deg,rgba(126,246,255,0.95),rgba(98,126,255,0.55),transparent)] md:left-1/2" />
+          <div ref={lineRef} className="absolute left-5 top-0 h-full w-px bg-[linear-gradient(180deg,rgba(126,246,255,0.95),rgba(98,126,255,0.55),transparent)] md:left-1/2" />
           <div className="space-y-10">
             {educationData.map((item, index) => {
               const alignRight = index % 2 === 0;
@@ -85,7 +150,12 @@ export default function Education() {
                     className={`relative ml-12 md:ml-0 ${alignRight ? 'md:pr-10' : 'md:pl-10'}`}
                     variant={alignRight ? 'slideLeft' : 'slideRight'}
                   >
-                    <div className="panel glass-outline relative p-6 sm:p-7">
+                    <div
+                      ref={(node) => {
+                        cardRefs.current[index] = node;
+                      }}
+                      className="panel glass-outline relative p-6 sm:p-7"
+                    >
                       <div className="absolute left-[-2.65rem] top-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface shadow-soft md:left-auto md:right-[-2.95rem] md:top-12">
                         <span className={`h-4 w-4 rounded-full ${item.current ? 'animate-pulse bg-success shadow-[0_0_20px_rgba(74,222,128,0.9)]' : 'bg-accent-soft'}`} />
                       </div>

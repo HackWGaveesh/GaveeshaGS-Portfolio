@@ -26,6 +26,7 @@ export default function AnimatedSection({
   delayChildren = 0,
   amount = 0.2,
   once = true,
+  style,
   ...rest
 }: AnimatedSectionProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -47,16 +48,36 @@ export default function AnimatedSection({
     }
   }, [reduceMotion, variant]);
 
+  const visibleVariant =
+    typeof variants.visible === 'object' && variants.visible !== null ? variants.visible : {};
+  const staggerVisible = getStaggerContainer(reduceMotion, delayChildren).visible;
+  const staggerTransition =
+    typeof staggerVisible === 'object' && staggerVisible !== null && 'transition' in staggerVisible && typeof staggerVisible.transition === 'object'
+      ? (staggerVisible.transition as Record<string, unknown>)
+      : {};
+
   return (
     <motion.div
       ref={ref}
       className={className}
-      variants={getStaggerContainer(reduceMotion, delayChildren)}
+      style={style}
+      variants={{
+        ...variants,
+        visible: {
+          ...visibleVariant,
+          transition: {
+            ...(('transition' in visibleVariant && typeof visibleVariant.transition === 'object'
+              ? visibleVariant.transition
+              : {}) as Record<string, unknown>),
+            ...staggerTransition,
+          },
+        },
+      }}
       initial="hidden"
       animate={isInView ? 'visible' : 'hidden'}
       {...rest}
     >
-      <motion.div variants={variants}>{children}</motion.div>
+      {children}
     </motion.div>
   );
 }

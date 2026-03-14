@@ -1,8 +1,11 @@
 import { BarChart3, Brain, Code2, Wrench } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
+import { ensureGsapPlugins, gsap } from '../lib/gsap';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
+import SkillsConstellation from './SkillsConstellation';
 
 const skillCategories = {
   Languages: {
@@ -65,7 +68,11 @@ const categoryOrder = Object.keys(skillCategories) as Array<keyof typeof skillCa
 
 export default function Skills() {
   const { isDark } = useTheme();
+  const reduceMotion = useReducedMotion() ?? false;
   const [activeCategory, setActiveCategory] = useState<keyof typeof skillCategories>('Languages');
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const polygonRef = useRef<SVGPolygonElement | null>(null);
+  const axisRefs = useRef<Array<SVGLineElement | null>>([]);
 
   const radarData = useMemo(
     () =>
@@ -80,12 +87,71 @@ export default function Skills() {
 
   const activeData = skillCategories[activeCategory];
 
+  useLayoutEffect(() => {
+    ensureGsapPlugins();
+
+    if (reduceMotion || !sectionRef.current || !polygonRef.current) {
+      return undefined;
+    }
+
+    const axes = axisRefs.current.filter(
+      (axis): axis is SVGLineElement => axis instanceof SVGLineElement,
+    );
+
+    if (axes.length === 0) {
+      return undefined;
+    }
+
+    axes.forEach((axis) => {
+      const length = axis.getTotalLength();
+      gsap.set(axis, { strokeDasharray: length, strokeDashoffset: length });
+    });
+
+    gsap.set(polygonRef.current, {
+      scale: 0,
+      opacity: 0.45,
+      transformOrigin: '50% 50%',
+    });
+
+    const ctx = gsap.context(() => {
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 72%',
+          once: true,
+        },
+      });
+
+      timeline.to(axes, {
+        strokeDashoffset: 0,
+        duration: 0.56,
+        stagger: 0.12,
+        ease: 'power2.out',
+      });
+
+      timeline.to(
+        polygonRef.current,
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.72,
+          ease: 'back.out(1.45)',
+        },
+        '-=0.2',
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reduceMotion]);
+
   return (
-    <section id="skills" className="section-shell bg-bg-elevated">
-      <div className="section-inner">
+    <section ref={sectionRef} id="skills" className="section-shell overflow-hidden bg-bg-elevated">
+      <SkillsConstellation isDark={isDark} />
+      <div className="section-inner relative z-10">
         <SectionHeading
           icon={<Brain size={14} />}
           label="Skills"
+          sectionNumber="05"
           title={
             <>
               A skill system tuned for
@@ -105,7 +171,7 @@ export default function Skills() {
             </div>
 
             <div className="mt-8 rounded-[1.8rem] border border-border/70 bg-surface/75 p-4 sm:p-6">
-              <RadarChart data={radarData} />
+              <RadarChart data={radarData} axisRefs={axisRefs} polygonRef={polygonRef} />
             </div>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -193,8 +259,12 @@ export default function Skills() {
 
 function RadarChart({
   data,
+  axisRefs,
+  polygonRef,
 }: {
   data: Array<{ category: string; value: number }>;
+  axisRefs: MutableRefObject<Array<SVGLineElement | null>>;
+  polygonRef: MutableRefObject<SVGPolygonElement | null>;
 }) {
   const size = 320;
   const center = size / 2;
@@ -213,6 +283,7 @@ function RadarChart({
   });
 
   const polygonPoints = points.map((point) => `${point.x},${point.y}`).join(' ');
+  axisRefs.current = [];
 
   return (
     <svg viewBox={`0 0 ${size} ${size}`} className="mx-auto w-full max-w-[22rem]">
@@ -230,6 +301,9 @@ function RadarChart({
       {points.map((point) => (
         <line
           key={point.category}
+          ref={(node) => {
+            axisRefs.current.push(node);
+          }}
           x1={center}
           y1={center}
           x2={center + Math.cos(point.angle) * radius}
@@ -239,6 +313,7 @@ function RadarChart({
         />
       ))}
       <polygon
+        ref={polygonRef}
         points={polygonPoints}
         fill="rgba(98, 126, 255, 0.18)"
         stroke="rgba(98, 126, 255, 0.92)"

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   BarChart3,
   BookOpen,
@@ -13,12 +13,14 @@ import {
   Trophy,
   Zap,
 } from 'lucide-react';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { projects, type ProjectRecord } from '../data/projects';
 import { useTheme } from '../context/ThemeContext';
+import { ensureGsapPlugins, gsap } from '../lib/gsap';
 import AnimatedSection from './AnimatedSection';
 import ModalShell from './ModalShell';
 import SectionHeading from './SectionHeading';
+import TiltCard from './TiltCard';
 
 const categories = ['All', 'AI/ML', 'Data Science', 'Full Stack', 'Research', 'Database'] as const;
 
@@ -32,10 +34,13 @@ const categoryStyles: Record<ProjectRecord['category'], string> = {
 
 export default function Projects() {
   const { isDark } = useTheme();
+  const reduceMotion = useReducedMotion() ?? false;
   const [selectedFilter, setSelectedFilter] = useState<(typeof categories)[number]>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectRecord | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const deckRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
     const handleOpenProject = (event: Event) => {
@@ -60,12 +65,56 @@ export default function Projects() {
   const featuredProject = filteredProjects.find((project) => project.highlight);
   const gridProjects = filteredProjects.filter((project) => project !== featuredProject);
 
+  useLayoutEffect(() => {
+    ensureGsapPlugins();
+
+    if (reduceMotion) {
+      return undefined;
+    }
+
+    const cards = deckRefs.current.filter(
+      (card): card is HTMLDivElement => card instanceof HTMLDivElement,
+    );
+
+    if (cards.length === 0) {
+      return undefined;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        cards,
+        {
+          autoAlpha: 0,
+          y: 54,
+          rotate: -3,
+          scale: 0.96,
+          x: (index: number) => (index % 3 - 1) * 22,
+          transformOrigin: '50% 0%',
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          rotate: 0,
+          scale: 1,
+          x: 0,
+          duration: 0.82,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        },
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [gridProjects.length, reduceMotion, selectedFilter]);
+
   return (
-    <section id="projects" className="section-shell bg-bg">
+    <section id="projects" className="section-shell overflow-hidden bg-bg">
       <div className="section-inner">
         <SectionHeading
           icon={<Code size={14} />}
           label="Projects"
+          sectionNumber="04"
           title={
             <>
               Product thinking across
@@ -106,151 +155,160 @@ export default function Projects() {
               onClick={() => setSelectedProject(featuredProject)}
               className="group w-full text-left"
             >
-              <div className="glass-outline overflow-hidden rounded-[2rem] border border-border/70 bg-surface/75 shadow-glow backdrop-blur-xl">
-                <div className="grid gap-8 p-7 lg:grid-cols-[1.2fr_0.8fr] lg:p-10">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-warning to-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
-                        <Star size={13} />
-                        Featured build
-                      </span>
-                      <span className={`mono-chip border-accent/20 ${isDark ? 'bg-accent/10 text-accent-soft' : 'bg-accent/10 text-accent'}`}>
-                        {featuredProject.duration}
-                      </span>
-                    </div>
-                    <h3 className="mt-6 max-w-2xl text-3xl font-bold text-foreground sm:text-4xl">{featuredProject.title}</h3>
-                    <p className="mt-5 max-w-3xl text-base leading-8 text-muted">{featuredProject.description}</p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {featuredProject.technologies.map((tech) => (
-                        <span key={tech} className="mono-chip">
-                          {tech}
+              <TiltCard>
+                <div className="glass-outline overflow-hidden rounded-[2rem] border border-border/70 bg-surface/75 shadow-glow backdrop-blur-xl">
+                  <div className="grid gap-8 p-7 lg:grid-cols-[1.2fr_0.8fr] lg:p-10">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-warning to-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+                          <Star size={13} />
+                          Featured build
                         </span>
-                      ))}
-                    </div>
-                    <div className="mt-8 flex flex-wrap gap-4">
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setSelectedProject(featuredProject);
-                        }}
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-5 py-3 text-sm font-semibold text-white shadow-soft"
-                      >
-                        <ExternalLink size={15} />
-                        <span>Explore case study</span>
-                      </button>
-                      {featuredProject.demoVideo ? (
+                        <span className={`mono-chip border-accent/20 ${isDark ? 'bg-accent/10 text-accent-soft' : 'bg-accent/10 text-accent'}`}>
+                          {featuredProject.duration}
+                        </span>
+                      </div>
+                      <h3 className="mt-6 max-w-2xl text-3xl font-bold text-foreground sm:text-4xl">{featuredProject.title}</h3>
+                      <p className="mt-5 max-w-3xl text-base leading-8 text-muted">{featuredProject.description}</p>
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {featuredProject.technologies.map((tech) => (
+                          <span key={tech} className="mono-chip">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="mt-8 flex flex-wrap gap-4">
                         <button
                           type="button"
                           onClick={(event) => {
                             event.stopPropagation();
-                            setVideoUrl(featuredProject.demoVideo ?? null);
+                            setSelectedProject(featuredProject);
                           }}
-                          className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-surface/85 px-5 py-3 text-sm font-semibold text-foreground"
+                          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-5 py-3 text-sm font-semibold text-white shadow-soft"
                         >
-                          <Play size={15} />
-                          <span>Watch prototype demo</span>
+                          <ExternalLink size={15} />
+                          <span>Explore case study</span>
                         </button>
-                      ) : null}
+                        {featuredProject.demoVideo ? (
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setVideoUrl(featuredProject.demoVideo ?? null);
+                            }}
+                            className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-surface/85 px-5 py-3 text-sm font-semibold text-foreground"
+                          >
+                            <Play size={15} />
+                            <span>Watch prototype demo</span>
+                          </button>
+                        ) : null}
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="panel-strong flex flex-col justify-between p-6">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Journey funnel</p>
-                      <div className="mt-5 space-y-3">
-                        {featuredProject.achievements.slice(0, 3).map((achievement) => (
-                          <div key={achievement} className="rounded-[1.35rem] bg-bg/45 px-4 py-4 text-sm leading-7 text-muted">
-                            {achievement}
+                    <div className="panel-strong flex flex-col justify-between p-6">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Journey funnel</p>
+                        <div className="mt-5 space-y-3">
+                          {featuredProject.achievements.slice(0, 3).map((achievement) => (
+                            <div key={achievement} className="rounded-[1.35rem] bg-bg/45 px-4 py-4 text-sm leading-7 text-muted">
+                              {achievement}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                        {Object.entries(featuredProject.stats ?? {}).map(([label, value]) => (
+                          <div key={label} className="rounded-[1.2rem] bg-surface px-4 py-4 text-center shadow-soft">
+                            <p className="text-xl font-bold text-foreground">{value}</p>
+                            <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
                           </div>
                         ))}
                       </div>
                     </div>
-                    <div className="mt-8 grid grid-cols-3 gap-3">
-                      {Object.entries(featuredProject.stats ?? {}).map(([label, value]) => (
-                        <div key={label} className="rounded-[1.2rem] bg-surface px-4 py-4 text-center shadow-soft">
-                          <p className="text-xl font-bold text-foreground">{value}</p>
-                          <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
-                        </div>
-                      ))}
-                    </div>
                   </div>
                 </div>
-              </div>
+              </TiltCard>
             </button>
           </AnimatedSection>
         ) : null}
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div ref={gridRef} className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {gridProjects.map((project, index) => (
             <AnimatedSection
               key={project.title}
               className="h-full"
               variant={index % 3 === 0 ? 'slideLeft' : index % 3 === 1 ? 'fadeUp' : 'slideRight'}
             >
-              <button
-                type="button"
-                onClick={() => setSelectedProject(project)}
-                className="group glass-outline flex h-full w-full flex-col overflow-hidden rounded-[1.9rem] border border-border/70 bg-surface/72 p-6 text-left shadow-panel backdrop-blur-xl transition hover:-translate-y-1"
-                data-cursor="interactive"
+              <TiltCard
+                ref={(node) => {
+                  deckRefs.current[index] = node;
+                }}
+                className="h-full"
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${categoryStyles[project.category]} opacity-0 blur-2xl transition duration-500 group-hover:opacity-10`} />
-                <div className="relative flex h-full flex-col">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className={`inline-flex rounded-full bg-gradient-to-r ${categoryStyles[project.category]} px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white`}>
-                      {project.category}
-                    </div>
-                    {project.category === 'Research' ? (
-                      <span className="mono-chip border-warning/20 bg-warning/10 text-warning">
-                        <BookOpen size={13} />
-                        Paper
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <h3 className="mt-5 text-2xl font-bold text-foreground transition group-hover:text-accent">
-                    {project.title}
-                  </h3>
-                  {project.duration ? <p className="mt-3 text-sm text-muted">{project.duration}</p> : null}
-                  <p className="mt-4 text-sm leading-7 text-muted">{project.description}</p>
-
-                  <div className="mt-5 grid grid-cols-3 gap-3">
-                    {Object.entries(project.stats ?? {}).map(([label, value]) => (
-                      <div key={label} className="rounded-[1.2rem] bg-bg/45 px-3 py-3 text-center">
-                        <p className="text-base font-bold text-foreground">{value}</p>
-                        <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="group glass-outline flex h-full w-full flex-col overflow-hidden rounded-[1.9rem] border border-border/70 bg-surface/72 p-6 text-left shadow-panel backdrop-blur-xl transition hover:-translate-y-1"
+                  data-cursor="interactive"
+                >
+                  <div className={`absolute inset-0 bg-gradient-to-br ${categoryStyles[project.category]} opacity-0 blur-2xl transition duration-500 group-hover:opacity-10`} />
+                  <div className="relative flex h-full flex-col">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className={`inline-flex rounded-full bg-gradient-to-r ${categoryStyles[project.category]} px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white`}>
+                        {project.category}
                       </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <span key={tech} className="mono-chip">
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 4 ? (
-                      <span className="mono-chip">+{project.technologies.length - 4} more</span>
-                    ) : null}
-                  </div>
-
-                  <div className="mt-auto flex items-center justify-between pt-6">
-                    <span className="text-sm font-semibold text-accent">Open details</span>
-                    <div className="flex items-center gap-2">
-                      {project.demoVideo ? (
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-surface-strong/60 text-danger">
-                          <Play size={15} />
-                        </span>
-                      ) : null}
-                      {project.pdfPath ? (
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-surface-strong/60 text-muted">
-                          <FileText size={15} />
+                      {project.category === 'Research' ? (
+                        <span className="mono-chip border-warning/20 bg-warning/10 text-warning">
+                          <BookOpen size={13} />
+                          Paper
                         </span>
                       ) : null}
                     </div>
+
+                    <h3 className="mt-5 text-2xl font-bold text-foreground transition group-hover:text-accent">
+                      {project.title}
+                    </h3>
+                    {project.duration ? <p className="mt-3 text-sm text-muted">{project.duration}</p> : null}
+                    <p className="mt-4 text-sm leading-7 text-muted">{project.description}</p>
+
+                    <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                      {Object.entries(project.stats ?? {}).map(([label, value]) => (
+                        <div key={label} className="rounded-[1.2rem] bg-bg/45 px-3 py-3 text-center">
+                          <p className="text-base font-bold text-foreground">{value}</p>
+                          <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.technologies.slice(0, 4).map((tech) => (
+                        <span key={tech} className="mono-chip">
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies.length > 4 ? (
+                        <span className="mono-chip">+{project.technologies.length - 4} more</span>
+                      ) : null}
+                    </div>
+
+                    <div className="mt-auto flex items-center justify-between pt-6">
+                      <span className="text-sm font-semibold text-accent">Open details</span>
+                      <div className="flex items-center gap-2">
+                        {project.demoVideo ? (
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-surface-strong/60 text-danger">
+                            <Play size={15} />
+                          </span>
+                        ) : null}
+                        {project.pdfPath ? (
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-surface-strong/60 text-muted">
+                            <FileText size={15} />
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </button>
+                </button>
+              </TiltCard>
             </AnimatedSection>
           ))}
         </div>
@@ -283,6 +341,7 @@ export default function Projects() {
         open={Boolean(pdfUrl)}
         onClose={() => setPdfUrl(null)}
         labelledBy="project-paper"
+        className="items-start"
         panelClassName="max-w-5xl"
         closeLabel="Close PDF viewer"
       >
@@ -342,11 +401,12 @@ function ProjectModal({
       open={Boolean(project)}
       onClose={onClose}
       labelledBy="project-modal-title"
+      className="items-start"
       panelClassName="max-w-5xl"
       closeLabel="Close project details"
     >
       {project ? (
-        <div className="max-h-[90vh] overflow-y-auto">
+        <div>
           <div className={`border-b border-border/70 px-6 py-6 pr-20 ${isResearch ? 'bg-warning/10' : 'bg-surface-strong/60'}`}>
             {isResearch ? (
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-warning">Research Paper</p>

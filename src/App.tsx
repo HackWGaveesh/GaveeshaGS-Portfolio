@@ -15,6 +15,7 @@ import LoadingScreen from './components/LoadingScreen';
 import Projects from './components/Projects';
 import ScrollProgress from './components/ScrollProgress';
 import Skills from './components/Skills';
+import { subscribeToLenisScroll } from './hooks/useLenis';
 
 function App() {
   const [showLoader, setShowLoader] = useState(true);
@@ -29,16 +30,15 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const unsubscribe = subscribeToLenisScroll((state) => {
       const hero = document.getElementById('home');
       const threshold = hero ? hero.offsetHeight * 0.6 : 520;
-      setShowBackToTop(window.scrollY > threshold);
+      setShowBackToTop(state.scroll > threshold);
+    });
+
+    return () => {
+      unsubscribe();
     };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (

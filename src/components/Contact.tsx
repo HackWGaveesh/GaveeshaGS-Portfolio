@@ -13,6 +13,7 @@ import { useEffect, useState, type ChangeEvent, type FocusEvent, type FormEvent 
 import emailjs from '@emailjs/browser';
 import { useTheme } from '../context/ThemeContext';
 import AnimatedSection from './AnimatedSection';
+import MagneticButton from './MagneticButton';
 import SectionHeading from './SectionHeading';
 
 type FormState = {
@@ -97,11 +98,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section-shell bg-bg">
+    <section id="contact" className="section-shell overflow-hidden bg-bg">
       <div className="section-inner">
         <SectionHeading
           icon={<MessageCircle size={14} />}
           label="Contact"
+          sectionNumber="08"
           title={
             <>
               Ready to build something
@@ -258,7 +260,8 @@ export default function Contact() {
                 textarea
               />
 
-              <motion.button
+              <MagneticButton
+                as="button"
                 type="submit"
                 disabled={isSubmitting}
                 className={`flex w-full items-center justify-center gap-3 rounded-full px-6 py-4 text-sm font-semibold text-white shadow-soft transition ${
@@ -289,7 +292,7 @@ export default function Contact() {
                     ? 'Try again'
                     : 'Send message'}
                 </span>
-              </motion.button>
+              </MagneticButton>
 
               {submitStatus === 'success' ? (
                 <p className="rounded-[1.3rem] border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
