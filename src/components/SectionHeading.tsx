@@ -1,5 +1,4 @@
-import { useRef, type ReactNode } from 'react';
-import { useCharacterReveal } from '../hooks/useCharacterReveal';
+import type { ReactNode } from 'react';
 import AnimatedSection from './AnimatedSection';
 
 interface SectionHeadingProps {
@@ -19,16 +18,6 @@ export default function SectionHeading({
   sectionNumber,
   align = 'center',
 }: SectionHeadingProps) {
-  const headingRef = useRef<HTMLHeadingElement | null>(null);
-
-  useCharacterReveal(headingRef, {
-    start: 'top 85%',
-    stagger: 0.025,
-    y: 32,
-    rotateX: -25,
-    duration: 0.65,
-  });
-
   return (
     <AnimatedSection
       className={align === 'center' ? 'mx-auto mb-14 max-w-5xl text-center' : 'mb-12 max-w-4xl'}
@@ -47,9 +36,7 @@ export default function SectionHeading({
           </span>
         </div>
         <h2
-          ref={headingRef}
           className="relative z-10 mt-5 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-          style={{ perspective: 1000 }}
         >
           {title}
         </h2>

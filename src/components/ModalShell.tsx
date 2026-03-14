@@ -31,7 +31,7 @@ export default function ModalShell({
     <AnimatePresence>
       {open ? (
         <motion.div
-          className={`fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/65 px-4 py-4 backdrop-blur-md sm:py-8 ${className ?? ''}`}
+          className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black/65 px-4 py-4 backdrop-blur-md sm:py-8 ${className ?? ''}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -40,6 +40,7 @@ export default function ModalShell({
         >
           <motion.div
             ref={panelRef}
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-labelledby={labelledBy}
@@ -50,6 +51,8 @@ export default function ModalShell({
             exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.96, y: reduceMotion ? 0 : 22 }}
             transition={{ duration: reduceMotion ? 0 : 0.3, ease: 'easeOut' }}
             onClick={(event) => event.stopPropagation()}
+            onWheel={(event) => event.stopPropagation()}
+            onTouchMove={(event) => event.stopPropagation()}
           >
             <button
               autoFocus
