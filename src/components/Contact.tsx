@@ -213,8 +213,8 @@ export default function Contact() {
           <AnimatedSection className="panel glass-outline p-6 sm:p-8">
             <h3 className="text-3xl font-bold text-foreground">Send a message</h3>
             <p className="mt-4 text-base leading-7 text-muted">
-              I&apos;m currently seeking internship opportunities and exciting projects in data science, machine learning,
-              and AI.
+              Open to full-time roles from mid-2026 and interesting projects before then — data science, machine learning,
+              and AI. Drop a message and I&apos;ll get back within 24 hours.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-6">

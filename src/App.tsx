@@ -35,9 +35,10 @@ function App() {
   }, []);
 
   useEffect(() => {
+    // Wait for LoadingScreen: 12 chars × 45ms stagger, 420ms each → ~915ms; bar ~850ms. Exit after content completes.
     const timer = window.setTimeout(() => {
       setShowLoader(false);
-    }, 400);
+    }, 1000);
 
     return () => window.clearTimeout(timer);
   }, []);
