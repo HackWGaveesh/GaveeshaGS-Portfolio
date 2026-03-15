@@ -133,15 +133,6 @@ export default function Header() {
                 >
                   {isDark ? <Sun size={18} /> : <Moon size={18} />}
                 </button>
-                <MagneticButton
-                  as="a"
-                  href="/GaveeshaGS_Resume.pdf"
-                  download
-                  className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:translate-y-[-1px] hover:shadow-glow sm:inline-flex"
-                >
-                  <Download size={16} />
-                  <span>Resume</span>
-                </MagneticButton>
                 <button
                   type="button"
                   onClick={() => setIsMenuOpen(true)}
