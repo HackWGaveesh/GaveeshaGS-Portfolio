@@ -215,7 +215,7 @@ export default function Education() {
                         {item.highlights.map((highlight) => (
                           <div key={highlight} className="flex gap-3 rounded-2xl bg-surface-strong/55 px-4 py-3">
                             <span className="mt-2 h-2 w-2 rounded-full bg-accent-soft" />
-                            <span className="text-sm leading-7 text-muted">{highlight}</span>
+                            <span className="text-sm leading-6 text-foreground/80">{highlight}</span>
                           </div>
                         ))}
                       </div>
@@ -243,7 +243,7 @@ export default function Education() {
             <div className="panel-strong p-7 text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Academic Record</p>
               <h3 className="mt-4 text-3xl font-bold text-foreground">94.2% in Class X. 86.8% in Class XII. 8.13 CGPA in B.Tech.</h3>
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-muted">
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted">
                 The numbers were consistent before the internships, before the hackathon. The scholarships followed.
               </p>
             </div>

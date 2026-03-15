@@ -37,7 +37,7 @@ function App() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setShowLoader(false);
-    }, 1200);
+    }, 400);
 
     return () => window.clearTimeout(timer);
   }, []);

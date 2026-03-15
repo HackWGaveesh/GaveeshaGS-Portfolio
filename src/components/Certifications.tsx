@@ -105,7 +105,7 @@ export default function Certifications() {
                       {certification.issuer} | {certification.platform}
                     </p>
                     <h3 className="mt-3 text-2xl font-bold text-foreground">{certification.title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-muted">{certification.description}</p>
+                    <p className="mt-3 text-sm leading-6 text-muted">{certification.description}</p>
                   </div>
 
                   <div className="mt-6 flex flex-wrap gap-2">

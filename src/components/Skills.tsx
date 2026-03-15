@@ -216,7 +216,7 @@ export default function Skills() {
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Active Cluster</p>
                   <h3 className="mt-3 text-3xl font-bold text-foreground">{activeCategory}</h3>
                 </div>
-                <p className="max-w-xl text-sm leading-7 text-muted">{activeData.summary}</p>
+                <p className="max-w-xl text-sm leading-6 text-muted">{activeData.summary}</p>
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -251,6 +251,13 @@ export default function Skills() {
             </div>
           </AnimatedSection>
         </div>
+        <AnimatedSection className="mt-6 text-center">
+          <p className="text-sm text-muted">
+            Python and SQL used daily at Hitachi Energy and Tata Trent. PyTorch used in published
+            research and the SuperHack 2025 prototype. Everything else built through projects that
+            are in this portfolio.
+          </p>
+        </AnimatedSection>
       </div>
 
       <div aria-hidden="true" className="section-bridge text-bg">

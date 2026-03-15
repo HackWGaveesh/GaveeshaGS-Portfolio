@@ -36,12 +36,10 @@ const experiences = [
     type: 'Internship',
     certificate: 'https://drive.google.com/file/d/1ro2D5nbY3JiWuEyySZloUIEGV8iiwG8j/view?usp=drivesdk',
     achievements: [
-      'Developed NLP-based workflow automation solutions',
-      'Reduced manual processing time by 30%',
-      'Improved operational efficiency by 15%',
-      'Deployed 2 chatbot systems via Power Automate and Copilot Studio',
-      'Reduced onboarding time by 20%',
-      'Created 2 analytics dashboards benefiting 300+ employees',
+      'Built 2 NLP chatbot systems deployed via Power Automate and Copilot Studio, reducing onboarding time by 20%',
+      'Automated document processing workflows cutting manual processing time by 30% across the team',
+      'Created 2 analytics dashboards used by 300+ employees for operational decision-making',
+      'Improved overall operational efficiency by 15% through workflow redesign and automation',
     ],
     skills: ['NLP', 'Power Automate', 'Copilot Studio', 'Chatbot Development', 'Analytics Dashboards', 'Workflow Automation'],
     metrics: [
@@ -58,10 +56,10 @@ const experiences = [
     type: 'Research Internship',
     certificate: 'https://drive.google.com/file/d/1rtlkbI3p6GJL4rrof3jwTaeb8CkdCSmZ/view?usp=drivesdk',
     achievements: [
-      'Conducted research and led surveys on water conservation efforts',
-      'Engaged with over 100 households across 4 villages',
-      'Gathered community insights on water conservation practices',
-      'Contributed to sustainable development initiatives',
+      'Designed and executed field surveys across 4 villages, engaging 100+ households on water conservation practices',
+      'Applied NLP-based workflow automation to organise and analyse survey responses at scale',
+      'Contributed qualitative and quantitative data to community sustainability research reports',
+      'Developed research methodology adapted for rural community engagement in Karnataka',
     ],
     skills: ['Research Methodology', 'Survey Design', 'Data Collection', 'Community Engagement', 'Sustainability', 'Field Research'],
     metrics: [
@@ -260,7 +258,7 @@ export default function Experience() {
                               >
                                 {metric.value}
                               </p>
-                              <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">{metric.label}</p>
+                              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{metric.label}</p>
                             </div>
                           ))}
                         </div>
@@ -297,7 +295,7 @@ export default function Experience() {
                             {experience.achievements.map((achievement) => (
                               <div key={achievement} className="flex gap-3 rounded-2xl bg-bg/45 px-4 py-4">
                                 <span className="mt-2 h-2 w-2 rounded-full bg-accent-soft" />
-                                <span className="text-sm leading-7 text-muted">{achievement}</span>
+                                <span className="text-sm leading-6 text-foreground/85">{achievement}</span>
                               </div>
                             ))}
                           </div>

@@ -117,11 +117,10 @@ export default function Projects() {
           sectionNumber="04"
           title={
             <>
-              Nine projects.
-              <span className="headline-gradient"> One beat 10,430 teams. The rest are here.</span>
+              Nine projects. <span className="headline-gradient">Ranging from production ML to published research.</span>
             </>
           }
-          description="From a global hackathon runner-up to published research builds."
+          description="Full-stack AI systems, data science pipelines, and academic research — each one built to learn something real."
         />
 
         <AnimatedSection className="mb-12">
@@ -169,7 +168,7 @@ export default function Projects() {
                         </span>
                       </div>
                       <h3 className="mt-6 max-w-2xl text-3xl font-bold text-foreground sm:text-4xl">{featuredProject.title}</h3>
-                      <p className="mt-5 max-w-3xl text-base leading-8 text-muted">{featuredProject.description}</p>
+                      <p className="mt-5 max-w-3xl text-base leading-7 text-muted">{featuredProject.description}</p>
                       <div className="mt-6 flex flex-wrap gap-2">
                         {featuredProject.technologies.map((tech) => (
                           <span key={tech} className="mono-chip">
@@ -210,7 +209,7 @@ export default function Projects() {
                         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Journey funnel</p>
                         <div className="mt-5 space-y-3">
                           {featuredProject.achievements.slice(0, 3).map((achievement) => (
-                            <div key={achievement} className="rounded-[1.35rem] bg-bg/45 px-4 py-4 text-sm leading-7 text-muted">
+                            <div key={achievement} className="rounded-[1.35rem] bg-bg/45 px-4 py-4 text-sm leading-6 text-muted">
                               {achievement}
                             </div>
                           ))}
@@ -220,7 +219,7 @@ export default function Projects() {
                         {Object.entries(featuredProject.stats ?? {}).map(([label, value]) => (
                           <div key={label} className="rounded-[1.2rem] bg-surface px-4 py-4 text-center shadow-soft">
                             <p className="text-xl font-bold text-foreground">{value}</p>
-                            <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
+                            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{label}</p>
                           </div>
                         ))}
                       </div>
@@ -269,13 +268,13 @@ export default function Projects() {
                       {project.title}
                     </h3>
                     {project.duration ? <p className="mt-3 text-sm text-muted">{project.duration}</p> : null}
-                    <p className="mt-4 text-sm leading-7 text-muted">{project.description}</p>
+                    <p className="mt-4 text-sm leading-6 text-muted">{project.description}</p>
 
                     <div className="mt-5 grid gap-3 sm:grid-cols-3">
                       {Object.entries(project.stats ?? {}).map(([label, value]) => (
                         <div key={label} className="rounded-[1.2rem] bg-bg/45 px-3 py-3 text-center">
                           <p className="text-base font-bold text-foreground">{value}</p>
-                          <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
+                          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{label}</p>
                         </div>
                       ))}
                     </div>
@@ -445,7 +444,7 @@ function ProjectModal({
                 {isResearch ? <BookOpen size={18} className="text-warning" /> : <Code size={18} className="text-accent" />}
                 <h3 className="text-lg font-semibold text-foreground">{isResearch ? 'Abstract' : 'Project overview'}</h3>
               </div>
-              <p className="text-base leading-8 text-muted">{project.description}</p>
+              <p className="text-base leading-7 text-muted">{project.description}</p>
             </div>
 
             <div>
@@ -457,7 +456,7 @@ function ProjectModal({
                 {project.achievements.map((item) => (
                   <div key={item} className="flex gap-3 rounded-[1.35rem] bg-surface-strong/55 px-4 py-4">
                     <span className={`mt-2 h-2 w-2 rounded-full ${isResearch ? 'bg-warning' : 'bg-accent-soft'}`} />
-                    <span className="text-sm leading-7 text-muted">{item}</span>
+                    <span className="text-sm leading-6 text-muted">{item}</span>
                   </div>
                 ))}
               </div>
@@ -472,7 +471,7 @@ function ProjectModal({
                 {project.features.map((item) => (
                   <div key={item} className="flex gap-3 rounded-[1.35rem] bg-bg/45 px-4 py-4">
                     <span className={`mt-2 h-2 w-2 rounded-full ${isResearch ? 'bg-warning' : 'bg-success'}`} />
-                    <span className="text-sm leading-7 text-muted">{item}</span>
+                    <span className="text-sm leading-6 text-muted">{item}</span>
                   </div>
                 ))}
               </div>
@@ -494,7 +493,7 @@ function ProjectModal({
                 <Target size={18} className={isResearch ? 'text-warning' : 'text-accent'} />
                 <h3 className="text-lg font-semibold text-foreground">{isResearch ? 'Conclusion & significance' : 'Impact & significance'}</h3>
               </div>
-              <p className="text-base leading-8 text-muted">{project.impact}</p>
+              <p className="text-base leading-7 text-muted">{project.impact}</p>
             </div>
 
             <div className="flex flex-wrap gap-3">

@@ -28,15 +28,16 @@ const journey = [
   },
   {
     icon: Trophy,
-    label: 'Achievements & Research',
+    label: 'Research & Recognition',
     tone: 'from-warning to-accent',
     text: (
       <>
-        My team placed as <span className="about-emphasis">Global Runner-Up</span> at SuperHack
-        2025 (by SuperOps & AWS), beating 10,430+ teams in a $100,000 prize pool hackathon. We
-        built a multi-agent AI system for MSP operations that the jury couldn&apos;t ignore. I&apos;ve
-        also published research on multi-modal learning and reinforcement learning, and hold
-        multiple Google certifications in data analytics, AI essentials, and project management.
+        I&apos;ve published research on <span className="about-emphasis">multi-modal learning</span>{' '}
+        and <span className="about-emphasis">reinforcement learning</span> {'\u2014'} two papers
+        that came from genuine curiosity about problems at the edge of what ML can do. I also
+        hold five Google and Microsoft certifications. And yes, my team placed as Global Runner-Up
+        at SuperHack 2025 {'\u2014'} beating 10,430+ teams in a $100K AI hackathon. That one was
+        the most fun week of my life.
       </>
     ),
   },
@@ -59,9 +60,9 @@ const highlights = [
   },
   {
     icon: Heart,
-    title: 'Built under real pressure',
+    title: 'Comfortable under pressure',
     description:
-      '72 hours. 10,430 teams. One working prototype. SuperHack 2025 runner-up. That kind of deadline teaches you what actually matters.',
+      'Production deadlines at Hitachi and Tata taught me that ML systems need to work reliably, not just in notebooks. SuperHack 2025 confirmed it: 72 hours, 10,430 teams, a working prototype that placed second globally.',
     span: 'lg:col-span-1',
   },
 ];
@@ -99,7 +100,7 @@ export default function About() {
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">My Journey</p>
-                <h3 className="mt-3 text-3xl font-bold text-foreground">I&apos;m 21. Two Fortune-level internships. One global hackathon win. Here&apos;s how.</h3>
+                <h3 className="mt-3 text-3xl font-bold text-foreground">I&apos;m 21. Production ML at two companies. Published research. Then a global hackathon. Here&apos;s the full story.</h3>
               </div>
             </div>
 
@@ -116,7 +117,7 @@ export default function About() {
                     </div>
                     <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">{item.label}</p>
                   </div>
-                  <p className="mt-4 text-base leading-8 text-muted">{item.text}</p>
+                  <p className="mt-4 text-base leading-7 text-foreground/80">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -127,7 +128,7 @@ export default function About() {
                 {focusAreas.map((item) => (
                   <div key={item} className="flex items-start gap-3 rounded-2xl bg-bg/40 px-4 py-4">
                     <span className="mt-2 h-2.5 w-2.5 rounded-full bg-accent-soft" />
-                    <span className="text-sm leading-7 text-muted-strong">{item}</span>
+                    <span className="text-sm leading-6 text-muted-strong">{item}</span>
                   </div>
                 ))}
               </div>
@@ -150,7 +151,7 @@ export default function About() {
                         <highlight.icon size={22} />
                       </div>
                       <h3 className="mt-6 text-2xl font-bold text-foreground">{highlight.title}</h3>
-                      <p className="mt-4 text-base leading-8 text-muted">{highlight.description}</p>
+                      <p className="mt-4 text-base leading-7 text-muted">{highlight.description}</p>
                     </div>
                   </div>
                 </TiltCard>
@@ -162,7 +163,7 @@ export default function About() {
                 <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/75">Quick Stats</p>
-                    <p className="mt-3 max-w-[12rem] text-sm leading-7 text-white/80">
+                    <p className="mt-3 max-w-[12rem] text-sm leading-6 text-white/80">
                       A snapshot of the milestones shaping the next chapter.
                     </p>
                   </div>

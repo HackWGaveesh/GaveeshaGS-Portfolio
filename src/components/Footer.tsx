@@ -22,9 +22,9 @@ export default function Footer() {
             <h3 className="mt-4 text-2xl font-bold text-foreground sm:text-3xl">
               Building ML systems that work in production, not just in presentations.
             </h3>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-              Final year at Vidyashilp University. SuperHack 2025 runner-up. Previously at Hitachi
-              Energy and Tata Trent. Graduating June 2026.
+            <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
+              Final year at Vidyashilp University, graduating June 2026. Previously shipping ML at
+              Hitachi Energy and Tata Trent. Published researcher. Open to what&apos;s next.
             </p>
             <div className="mt-6 flex gap-3">
               {[

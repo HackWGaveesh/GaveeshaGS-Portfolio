@@ -82,14 +82,14 @@ export default function Achievements() {
                   <p className="mt-3 text-sm font-semibold uppercase tracking-[0.22em] text-muted">
                     {featuredAchievement.organization} | {featuredAchievement.year}
                   </p>
-                  <p className="mt-5 text-base leading-8 text-muted">{featuredAchievement.description}</p>
+                  <p className="mt-5 text-base leading-7 text-muted">{featuredAchievement.description}</p>
                   <div
                     className={`mt-6 rounded-[1.6rem] border p-5 ${
                       isDark ? 'border-warning/20 bg-warning/10' : 'border-warning/20 bg-amber-50/90'
                     }`}
                   >
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-warning">Impact</p>
-                    <p className="mt-3 text-base leading-8 text-muted">{featuredAchievement.impact}</p>
+                    <p className="mt-3 text-base leading-7 text-muted">{featuredAchievement.impact}</p>
                   </div>
                 </div>
 
@@ -139,10 +139,10 @@ export default function Achievements() {
                   <p className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-muted">{achievement.year}</p>
                   <h3 className="mt-3 text-2xl font-bold text-foreground">{achievement.title}</h3>
                   <p className="mt-3 text-sm font-semibold text-accent">{achievement.organization}</p>
-                  <p className="mt-4 text-sm leading-7 text-muted">{achievement.description}</p>
+                  <p className="mt-4 text-sm leading-6 text-muted">{achievement.description}</p>
                   <div className="mt-6 rounded-[1.3rem] bg-bg/45 px-4 py-4">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{achievement.type}</p>
-                    <p className="mt-2 text-sm leading-7 text-muted">{achievement.impact}</p>
+                    <p className="mt-2 text-sm leading-6 text-muted">{achievement.impact}</p>
                   </div>
                 </div>
               </TiltCard>

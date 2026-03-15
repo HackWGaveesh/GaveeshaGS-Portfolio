@@ -122,8 +122,10 @@ export default function Contact() {
             <div className="relative">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Get in touch</p>
               <h3 className="mt-4 text-3xl font-bold text-foreground">Graduating June 2026. Open to full-time roles and anything interesting before then.</h3>
-              <p className="mt-5 max-w-xl text-base leading-8 text-muted">
-                I&apos;m actively looking for data science and ML engineering roles starting mid-2026. I also take on interesting collaborations. Response time is usually under 24 hours.
+              <p className="mt-5 max-w-xl text-base leading-7 text-muted">
+                I&apos;m actively looking for data science and ML engineering roles starting mid-2026.
+                Interested in companies building real AI products {'\u2014'} not just integrating
+                APIs. Response time is usually under 24 hours.
               </p>
 
               <div className="mt-8 space-y-4">
@@ -193,7 +195,7 @@ export default function Contact() {
 
               <div className={`mt-8 rounded-[1.7rem] border p-6 ${isDark ? 'border-accent/20 bg-accent/10' : 'border-accent/15 bg-accent/5'}`}>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Resume</p>
-                <p className="mt-3 text-sm leading-7 text-muted">
+                <p className="mt-3 text-sm leading-6 text-muted">
                   Get a comprehensive overview of my experience, skills, and achievements.
                 </p>
                 <a
@@ -210,7 +212,7 @@ export default function Contact() {
 
           <AnimatedSection className="panel glass-outline p-6 sm:p-8">
             <h3 className="text-3xl font-bold text-foreground">Send a message</h3>
-            <p className="mt-4 text-base leading-8 text-muted">
+            <p className="mt-4 text-base leading-7 text-muted">
               I&apos;m currently seeking internship opportunities and exciting projects in data science, machine learning,
               and AI.
             </p>

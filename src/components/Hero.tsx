@@ -1,4 +1,4 @@
-﻿import {
+import {
   AnimatePresence,
   motion,
   useAnimationFrame,
@@ -44,9 +44,9 @@ const rolePhrases = [
 ];
 
 const spotlightStats = [
-  { value: 10430, suffix: '+', label: 'Teams Beaten' },
   { value: 3, suffix: '+', label: 'Internships' },
-  { value: 9, suffix: '+', label: 'Projects' },
+  { value: 9, suffix: '+', label: 'Projects built' },
+  { value: 5, suffix: '', label: 'Certifications' },
 ];
 
 const achievementFlow = ['10,430 teams', '476 ideas', '187 prototypes', '39 finalists', 'Runner-Up'];
@@ -332,10 +332,10 @@ export default function Hero() {
                 visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.65 } },
               }}
             >
-              My team just beat 10,430+ teams at a $100K global hackathon {'\u2014'} while also
-              shipping anomaly detection at Tata Trent and NLP automation at Hitachi Energy.
-              I&apos;m a final-year Data Science student at Vidyashilp University, graduating June
-              2026 and actively looking for what&apos;s next.
+              I&apos;ve shipped anomaly detection at Tata Trent, NLP automation at Hitachi Energy,
+              and published research in multi-modal learning {'\u2014'} all while finishing a Data
+              Science degree. My team also placed second at SuperHack 2025, beating 10,430+ teams
+              globally. I&apos;m graduating June 2026 and actively looking for what&apos;s next.
             </motion.p>
 
             <motion.div
@@ -464,7 +464,7 @@ export default function Hero() {
                     } group-hover:saturate-100 sm:h-[28rem] sm:w-[21rem]`}
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/50 to-transparent px-5 pb-5 pt-10">
-                    <p className="truncate text-[0.65rem] font-bold uppercase tracking-[0.18em] text-accent-soft">SuperHack 2025 {'\u00b7'} Runner-Up</p>
+                    <p className="truncate text-[0.7rem] font-bold uppercase tracking-[0.16em] text-accent-soft">SuperHack 2025 {'\u00b7'} Runner-Up</p>
                     <p className="mt-1.5 text-base font-semibold leading-tight text-white">Building AI that actually ships</p>
                   </div>
                 </div>
@@ -537,7 +537,7 @@ export default function Hero() {
               ].map(([label, value]) => (
                 <div key={label} className="rounded-2xl border border-border/60 bg-surface-strong/75 p-3 text-center">
                   <p className="text-lg font-bold text-foreground">{value}</p>
-                  <p className="mt-1 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">{label}</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted">{label}</p>
                 </div>
               ))}
             </div>
