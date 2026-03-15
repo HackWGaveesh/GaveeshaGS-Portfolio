@@ -71,7 +71,7 @@ export default function Achievements() {
 
         <AnimatedSection>
           <TiltCard>
-            <div className="glass-outline overflow-hidden rounded-[2rem] border border-warning/30 bg-[linear-gradient(135deg,rgba(245,158,11,0.12),rgba(255,255,255,0.03),rgba(98,126,255,0.12))] p-7 shadow-glow backdrop-blur-xl lg:p-10">
+            <div className="glass-outline overflow-hidden rounded-[2rem] border border-warning/30 bg-[linear-gradient(135deg,rgba(245,158,11,0.12),rgba(255,255,255,0.03),rgba(98,126,255,0.12))] p-7 shadow-glow lg:p-10">
               <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
                 <div>
                   <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-warning to-amber-300 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-950">
@@ -132,7 +132,7 @@ export default function Achievements() {
               variant={index % 2 === 0 ? 'scaleIn' : 'fadeUp'}
             >
               <TiltCard className="h-full">
-                <div className="glass-outline h-full rounded-[1.8rem] border border-border/70 bg-surface/75 p-6 shadow-panel backdrop-blur-xl">
+                <div className="glass-outline h-full rounded-[1.8rem] border border-border/70 bg-surface/75 p-6 shadow-panel">
                   <div className="flex h-14 w-14 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-accent to-accent-soft text-white shadow-soft">
                     <achievement.icon size={22} />
                   </div>
@@ -149,15 +149,6 @@ export default function Achievements() {
             </AnimatedSection>
           ))}
         </div>
-
-        <AnimatedSection className="mt-10">
-          <div className="rounded-[1.8rem] border border-border/70 bg-surface/70 px-6 py-6 text-center shadow-panel backdrop-blur-xl">
-            <p className="text-sm leading-8 text-muted">
-              From global hackathon stages to scholarship recognitions - each milestone fuels the
-              drive to keep building, keep learning, and keep pushing what&apos;s possible.
-            </p>
-          </div>
-        </AnimatedSection>
       </div>
 
       <div aria-hidden="true" className="section-bridge text-bg">

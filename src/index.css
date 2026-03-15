@@ -129,7 +129,7 @@
 
 @layer components {
   .section-shell {
-    @apply relative py-20 sm:py-24;
+    @apply relative py-14 sm:py-20 lg:py-24;
     scroll-margin-top: 1.25rem;
   }
 
@@ -248,6 +248,12 @@
   .hide-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  .smooth-scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
   }
 
   .section-heading {

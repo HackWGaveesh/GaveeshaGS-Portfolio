@@ -216,7 +216,7 @@ export default function Projects() {
                           ))}
                         </div>
                       </div>
-                      <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                      <div className="mt-8 grid grid-cols-3 gap-3">
                         {Object.entries(featuredProject.stats ?? {}).map(([label, value]) => (
                           <div key={label} className="rounded-[1.2rem] bg-surface px-4 py-4 text-center shadow-soft">
                             <p className="text-xl font-bold text-foreground">{value}</p>

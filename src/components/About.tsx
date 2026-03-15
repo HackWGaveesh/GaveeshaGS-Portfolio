@@ -94,7 +94,7 @@ export default function About() {
         />
 
         <div className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
-          <TiltCard>
+          <TiltCard className="w-full">
             <AnimatedSection className="panel-strong h-full p-6 sm:p-8 backdrop-blur-none" variant="fadeUp">
             <div className="flex items-center justify-between gap-4">
               <div>
@@ -159,7 +159,7 @@ export default function About() {
 
             <AnimatedSection className="sm:col-span-2" variant="fadeUp">
               <div className="glass-outline overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-accent/90 via-accent-soft/90 to-accent-secondary/85 p-7 text-white shadow-glow">
-                <div className="grid gap-6 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/75">Quick Stats</p>
                     <p className="mt-3 max-w-[12rem] text-sm leading-7 text-white/80">

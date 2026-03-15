@@ -16,10 +16,10 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-border/70 bg-bg-elevated">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
       <div className="section-inner py-12">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.7fr_0.8fr]">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.7fr_0.8fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Gaveesha G S</p>
-            <h3 className="mt-4 text-3xl font-bold text-foreground">
+            <h3 className="mt-4 text-2xl font-bold text-foreground sm:text-3xl">
               Building ML systems that work in production, not just in presentations.
             </h3>
             <p className="mt-4 max-w-xl text-sm leading-7 text-muted">

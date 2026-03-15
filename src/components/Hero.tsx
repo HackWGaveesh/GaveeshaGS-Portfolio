@@ -237,7 +237,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-8 pt-20 sm:px-6 lg:px-8"
+      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-8 pt-24 sm:pt-20 sm:px-6 lg:px-8"
     >
       <div className="aurora-layer opacity-70" />
       <Suspense fallback={null}>
@@ -297,7 +297,7 @@ export default function Hero() {
               visible: { transition: reduceMotion ? { duration: 0 } : { staggerChildren: 0.12 } },
             }}
           >
-            <h1 className="max-w-4xl text-balance text-5xl font-extrabold leading-[0.95] tracking-tight text-foreground sm:text-6xl xl:text-7xl">
+            <h1 className="max-w-4xl text-balance text-4xl font-extrabold leading-[0.98] tracking-tight text-foreground sm:text-5xl md:text-6xl xl:text-7xl">
               <span ref={heroPrimaryRef} className="inline-block pr-3 sm:pr-4">
                 Gaveesha
               </span>
@@ -361,7 +361,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-wrap items-center gap-3"
             initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.35 }}
@@ -370,7 +370,7 @@ export default function Hero() {
               as="button"
               type="button"
               onClick={() => scrollToSection('contact')}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-7 py-4 text-sm font-semibold text-white shadow-glow"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-soft px-5 py-3 text-sm font-semibold text-white shadow-glow sm:px-7 sm:py-4"
             >
               <span>Start a conversation</span>
               <ArrowRight size={16} />
@@ -379,7 +379,7 @@ export default function Hero() {
               as="button"
               type="button"
               onClick={openProject}
-              className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-surface/80 px-7 py-4 text-sm font-semibold text-foreground shadow-soft backdrop-blur-xl"
+              className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-surface/80 px-5 py-3 text-sm font-semibold text-foreground shadow-soft backdrop-blur-xl sm:px-7 sm:py-4"
             >
               <span>View featured project</span>
               <ExternalLink size={16} />
@@ -454,6 +454,11 @@ export default function Hero() {
                   <img
                     src="/Gaveesh_Photo.jpg"
                     alt="Portrait of Gaveesha G S"
+                    width={288}
+                    height={384}
+                    fetchPriority="high"
+                    loading="eager"
+                    decoding="async"
                     className={`h-[24rem] w-[18rem] object-cover transition duration-700 ${
                       isDark ? 'saturate-[0.86]' : 'saturate-100'
                     } group-hover:saturate-100 sm:h-[28rem] sm:w-[21rem]`}

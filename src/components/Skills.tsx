@@ -186,7 +186,7 @@ export default function Skills() {
           </AnimatedSection>
 
           <AnimatedSection className="panel glass-outline p-6 sm:p-8 backdrop-blur-none">
-            <div className="hide-scrollbar flex gap-3 overflow-x-auto pb-2">
+            <div className="smooth-scroll-x hide-scrollbar flex gap-3 overflow-x-auto pb-2 [mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_90%,transparent_100%)] sm:[mask-image:none]">
               {categoryOrder.map((category) => {
                 const Icon = skillCategories[category].icon;
                 const active = activeCategory === category;

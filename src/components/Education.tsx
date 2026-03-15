@@ -241,11 +241,10 @@ export default function Education() {
         <AnimatedSection className="mt-12">
           <TiltCard>
             <div className="panel-strong p-7 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Academic Excellence</p>
-              <h3 className="mt-4 text-3xl font-bold text-foreground">Scholarship-backed consistency across every stage.</h3>
-              <p className="mx-auto mt-4 max-w-3xl text-base leading-8 text-muted">
-                Consistent high performance throughout my academic journey, with multiple scholarships and recognition
-                for excellence in science and mathematics.
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Academic Record</p>
+              <h3 className="mt-4 text-3xl font-bold text-foreground">94.2% in Class X. 86.8% in Class XII. 8.13 CGPA in B.Tech.</h3>
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-muted">
+                The numbers were consistent before the internships, before the hackathon. The scholarships followed.
               </p>
             </div>
           </TiltCard>

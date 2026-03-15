@@ -24,9 +24,14 @@ export default defineConfig({
             return 'motion-vendor';
           }
 
+          if (id.includes('lucide-react')) {
+            return 'icons-vendor';
+          }
+
           return undefined;
         },
       },
     },
+    chunkSizeWarningLimit: 900,
   },
 });
