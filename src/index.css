@@ -8,47 +8,47 @@
     --bg: 245 242 235;
     --bg-elevated: 252 249 244;
     --surface: 255 255 255;
-    --surface-strong: 244 238 230;
+    --surface-strong: 242 250 246;
     --surface-glass: 255 255 255;
-    --foreground: 20 24 39;
-    --muted: 96 104 125;
-    --muted-strong: 72 81 104;
-    --border: 219 226 236;
-    --border-strong: 197 207 223;
-    --accent: 59 91 219;
-    --accent-soft: 98 126 255;
-    --accent-strong: 32 51 149;
-    --accent-secondary: 0 194 255;
+    --foreground: 18 32 24;
+    --muted: 82 108 90;
+    --muted-strong: 58 85 68;
+    --border: 190 220 205;
+    --border-strong: 158 198 178;
+    --accent: 5 150 105;
+    --accent-soft: 52 211 153;
+    --accent-strong: 4 120 87;
+    --accent-secondary: 0 200 130;
     --success: 34 197 94;
     --warning: 245 158 11;
     --danger: 239 68 68;
-    --ring: 59 91 219;
-    --selection: 59 91 219;
+    --ring: 16 185 129;
+    --selection: 5 150 105;
     --selection-foreground: 248 250 252;
   }
 
   [data-theme='dark'] {
     color-scheme: dark;
-    --bg: 8 12 24;
-    --bg-elevated: 12 17 33;
-    --surface: 16 24 44;
-    --surface-strong: 23 33 59;
-    --surface-glass: 12 20 38;
-    --foreground: 239 243 255;
-    --muted: 159 174 199;
-    --muted-strong: 203 214 235;
-    --border: 59 72 101;
-    --border-strong: 95 114 156;
-    --accent: 108 132 255;
-    --accent-soft: 126 246 255;
-    --accent-strong: 63 88 229;
-    --accent-secondary: 0 214 255;
+    --bg: 8 10 9;
+    --bg-elevated: 12 15 13;
+    --surface: 16 24 20;
+    --surface-strong: 22 33 27;
+    --surface-glass: 12 20 16;
+    --foreground: 236 253 245;
+    --muted: 108 174 143;
+    --muted-strong: 158 210 184;
+    --border: 38 72 55;
+    --border-strong: 62 112 84;
+    --accent: 52 211 153;
+    --accent-soft: 110 231 183;
+    --accent-strong: 16 185 129;
+    --accent-secondary: 0 255 163;
     --success: 74 222 128;
     --warning: 251 191 36;
     --danger: 251 113 133;
-    --ring: 126 246 255;
-    --selection: 108 132 255;
-    --selection-foreground: 255 255 255;
+    --ring: 110 231 183;
+    --selection: 52 211 153;
+    --selection-foreground: 8 10 9;
   }
 
   * {
@@ -66,7 +66,7 @@
       radial-gradient(circle at top, rgb(var(--accent-soft) / 0.12), transparent 30%),
       linear-gradient(180deg, rgb(var(--bg-elevated) / 1), rgb(var(--bg) / 1));
     color: rgb(var(--foreground));
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
     font-optical-sizing: auto;
     font-feature-settings: 'liga' 1, 'calt' 1;
     -webkit-font-smoothing: antialiased;
@@ -262,6 +262,11 @@
     position: relative;
   }
 
+  .font-display {
+    font-optical-sizing: auto;
+    font-feature-settings: 'ss01' 1;
+  }
+
   .section-number {
     position: absolute;
     top: -1.4rem;
@@ -270,7 +275,7 @@
     line-height: 0.8;
     font-weight: 800;
     letter-spacing: -0.08em;
-    color: rgb(var(--foreground) / 0.045);
+    color: rgb(var(--foreground) / 0.07);
     pointer-events: none;
     user-select: none;
     z-index: 0;

@@ -79,7 +79,7 @@ export default function About() {
 
   return (
     <section id="about" className="section-shell overflow-hidden bg-bg-elevated">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(98,126,255,0.12),transparent_28%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.08),transparent_28%)]" />
       <div className="section-inner">
         <SectionHeading
           icon={<User size={14} />}
@@ -104,8 +104,13 @@ export default function About() {
               </div>
             </div>
 
+            <p className="mt-5 text-base leading-7 text-muted/90">
+              I decided early I&apos;d rather ship imperfect code in production than perfect code in a notebook.
+              Three internships, two papers, and a global hackathon later{'\u00a0\u2014\u00a0'}still the right call.
+            </p>
+
             <div className="relative mt-8 space-y-6 pl-6">
-              <div className="absolute bottom-0 left-3 top-2 w-px bg-[linear-gradient(180deg,rgba(98,126,255,0.9),rgba(0,214,255,0.4),transparent)]" />
+              <div className="absolute bottom-0 left-3 top-2 w-px bg-[linear-gradient(180deg,rgba(52,211,153,0.85),rgba(110,231,183,0.35),transparent)]" />
               {journey.map((item) => (
                 <div key={item.label} className="relative rounded-[1.7rem] border border-border/60 bg-surface/75 p-5 shadow-soft">
                   <span className="absolute left-[-1.55rem] top-6 flex h-7 w-7 items-center justify-center rounded-full border border-border bg-surface">
@@ -145,7 +150,7 @@ export default function About() {
               >
                 <TiltCard className="h-full">
                   <div className="panel glass-outline relative h-full overflow-hidden p-6 backdrop-blur-none">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(126,246,255,0.12),transparent_40%)] opacity-80" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.08),transparent_40%)] opacity-80" />
                     <div className="relative">
                       <div className="flex h-14 w-14 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-accent to-accent-soft text-white shadow-soft">
                         <highlight.icon size={22} />

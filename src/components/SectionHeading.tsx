@@ -48,7 +48,7 @@ export default function SectionHeading({
         </div>
         <h2
           ref={headingRef}
-          className="relative z-10 mt-5 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+          className="relative z-10 mt-5 text-balance font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
           style={{ perspective: '1000px', overflow: 'hidden' }}
         >
           {title}

@@ -1,8 +1,6 @@
 import { BarChart3, Brain, Code2, Wrench } from 'lucide-react';
-import { useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import { ensureGsapPlugins, gsap } from '../lib/gsap';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
 import SkillsConstellation from './SkillsConstellation';
@@ -66,86 +64,32 @@ const skillCategories = {
 
 const categoryOrder = Object.keys(skillCategories) as Array<keyof typeof skillCategories>;
 
+const coreStrengths = [
+  {
+    title: 'Production ML systems',
+    body: 'Shipped anomaly detection at Tata Trent (99% accuracy) and time-series forecasting at Hitachi Energy — both live in production with real business consequences, not demos.',
+  },
+  {
+    title: 'Python & data at scale',
+    body: 'Primary tool across the stack: 445K+ rows for airline fare prediction, 118K samples for emotion recognition, and the full pipeline from raw data to deployed model.',
+  },
+  {
+    title: 'Cross-stack delivery',
+    body: 'FastAPI + React + Docker in the SuperHack prototype. SQL-first for analytics at Hitachi and Tata. Tableau and Power BI when stakeholders need answers fast, not code.',
+  },
+  {
+    title: 'Research that ships',
+    body: 'Two published papers (multi-modal learning, reinforcement learning) alongside 9+ working prototypes. I write about problems worth solving, then build them.',
+  },
+];
+
 export default function Skills() {
   const { isDark } = useTheme();
-  const reduceMotion = useReducedMotion() ?? false;
   const [activeCategory, setActiveCategory] = useState<keyof typeof skillCategories>('Languages');
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const polygonRef = useRef<SVGPolygonElement | null>(null);
-  const axisRefs = useRef<Array<SVGLineElement | null>>([]);
-
-  const radarData = useMemo(
-    () =>
-      categoryOrder.map((category) => ({
-        category,
-        value:
-          skillCategories[category].skills.reduce((total, skill) => total + skill.level, 0) /
-          skillCategories[category].skills.length,
-      })),
-    [],
-  );
-
   const activeData = skillCategories[activeCategory];
 
-  useLayoutEffect(() => {
-    ensureGsapPlugins();
-
-    if (reduceMotion || !sectionRef.current || !polygonRef.current) {
-      return undefined;
-    }
-
-    const axes = axisRefs.current.filter(
-      (axis): axis is SVGLineElement => axis instanceof SVGLineElement,
-    );
-
-    if (axes.length === 0) {
-      return undefined;
-    }
-
-    axes.forEach((axis) => {
-      const length = axis.getTotalLength();
-      gsap.set(axis, { strokeDasharray: length, strokeDashoffset: length });
-    });
-
-    gsap.set(polygonRef.current, {
-      scale: 0,
-      opacity: 0.45,
-      transformOrigin: '50% 50%',
-    });
-
-    const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 72%',
-          once: true,
-        },
-      });
-
-      timeline.to(axes, {
-        strokeDashoffset: 0,
-        duration: 0.56,
-        stagger: 0.12,
-        ease: 'power2.out',
-      });
-
-      timeline.to(
-        polygonRef.current,
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.72,
-          ease: 'back.out(1.45)',
-        },
-        '-=0.2',
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reduceMotion]);
-
   return (
-    <section ref={sectionRef} id="skills" className="section-shell overflow-hidden bg-bg-elevated">
+    <section id="skills" className="section-shell overflow-hidden bg-bg-elevated">
       <SkillsConstellation isDark={isDark} />
       <div className="section-inner relative z-10">
         <SectionHeading
@@ -163,23 +107,13 @@ export default function Skills() {
 
         <div className="grid gap-8 xl:grid-cols-[0.92fr_1.08fr]">
           <AnimatedSection className="panel-strong p-6 sm:p-8">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Capability Radar</p>
-                <h3 className="mt-3 text-3xl font-bold text-foreground">Four clusters that shape the work.</h3>
-              </div>
-            </div>
-
-            <div className="mt-8 rounded-[1.8rem] border border-border/70 bg-surface/75 p-4 sm:p-6">
-              <RadarChart data={radarData} axisRefs={axisRefs} polygonRef={polygonRef} />
-            </div>
-
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {radarData.map((item) => (
-                <div key={item.category} className="rounded-[1.3rem] bg-bg/45 px-4 py-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{item.category}</p>
-                  <p className="mt-2 text-2xl font-bold text-foreground">{Math.round(item.value)}</p>
-                  <p className="mt-1 text-sm text-muted">Weighted strength across the category.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Core Strengths</p>
+            <h3 className="mt-3 text-3xl font-bold text-foreground">What I actually do well.</h3>
+            <div className="mt-8 space-y-4">
+              {coreStrengths.map((strength) => (
+                <div key={strength.title} className="rounded-[1.7rem] border border-border/60 bg-surface/75 p-5 shadow-soft">
+                  <p className="font-semibold text-foreground">{strength.title}</p>
+                  <p className="mt-2 text-sm leading-7 text-muted">{strength.body}</p>
                 </div>
               ))}
             </div>
@@ -266,86 +200,5 @@ export default function Skills() {
         </svg>
       </div>
     </section>
-  );
-}
-
-function RadarChart({
-  data,
-  axisRefs,
-  polygonRef,
-}: {
-  data: Array<{ category: string; value: number }>;
-  axisRefs: MutableRefObject<Array<SVGLineElement | null>>;
-  polygonRef: MutableRefObject<SVGPolygonElement | null>;
-}) {
-  const size = 320;
-  const center = size / 2;
-  const radius = 112;
-  const rings = [0.25, 0.5, 0.75, 1];
-
-  const points = data.map((entry, index) => {
-    const angle = (Math.PI * 2 * index) / data.length - Math.PI / 2;
-    const pointRadius = (entry.value / 100) * radius;
-    const x = center + Math.cos(angle) * pointRadius;
-    const y = center + Math.sin(angle) * pointRadius;
-    const labelX = center + Math.cos(angle) * (radius + 28);
-    const labelY = center + Math.sin(angle) * (radius + 28);
-
-    return { ...entry, angle, x, y, labelX, labelY };
-  });
-
-  const polygonPoints = points.map((point) => `${point.x},${point.y}`).join(' ');
-  axisRefs.current = [];
-
-  return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="mx-auto w-full max-w-[22rem]">
-      {rings.map((ring) => (
-        <circle
-          key={ring}
-          cx={center}
-          cy={center}
-          r={radius * ring}
-          fill="none"
-          stroke="rgba(148, 163, 184, 0.18)"
-          strokeWidth="1"
-        />
-      ))}
-      {points.map((point) => (
-        <line
-          key={point.category}
-          ref={(node) => {
-            axisRefs.current.push(node);
-          }}
-          x1={center}
-          y1={center}
-          x2={center + Math.cos(point.angle) * radius}
-          y2={center + Math.sin(point.angle) * radius}
-          stroke="rgba(148, 163, 184, 0.22)"
-          strokeWidth="1"
-        />
-      ))}
-      <polygon
-        ref={polygonRef}
-        points={polygonPoints}
-        fill="rgba(98, 126, 255, 0.18)"
-        stroke="rgba(98, 126, 255, 0.92)"
-        strokeWidth="2"
-      />
-      {points.map((point) => (
-        <g key={point.category}>
-          <circle cx={point.x} cy={point.y} r="5" fill="rgba(126, 246, 255, 0.95)" />
-          <text
-            x={point.labelX}
-            y={point.labelY}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            fill="currentColor"
-            className="fill-muted text-[11px] font-semibold uppercase tracking-[0.2em]"
-          >
-            {point.category}
-          </text>
-        </g>
-      ))}
-    </svg>
   );
 }

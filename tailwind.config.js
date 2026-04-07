@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
@@ -32,9 +33,9 @@ export default {
         '5xl': '2.5rem',
       },
       boxShadow: {
-        soft: '0 20px 50px -28px rgba(15, 23, 42, 0.25)',
-        panel: '0 30px 80px -34px rgba(6, 18, 49, 0.42)',
-        glow: '0 20px 70px -35px rgba(98, 126, 255, 0.65)',
+        soft: '0 20px 50px -28px rgba(10, 28, 20, 0.28)',
+        panel: '0 30px 80px -34px rgba(4, 18, 12, 0.45)',
+        glow: '0 20px 70px -35px rgba(52, 211, 153, 0.45)',
       },
       backgroundImage: {
         'brand-gradient': 'linear-gradient(135deg, rgba(var(--accent), 1), rgba(var(--accent-soft), 1), rgba(var(--accent-secondary), 1))',
@@ -67,8 +68,8 @@ export default {
           '100%': { transform: 'translate3d(3%, -2%, 0) scale(1.08)' },
         },
         pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 0 rgba(98, 126, 255, 0.15)' },
-          '50%': { boxShadow: '0 0 42px rgba(98, 126, 255, 0.35)' },
+          '0%, 100%': { boxShadow: '0 0 0 rgba(52, 211, 153, 0.0)' },
+          '50%': { boxShadow: '0 0 42px rgba(52, 211, 153, 0.28)' },
         },
         slideInLeft: {
           '0%': { opacity: 0, transform: 'translate3d(-36px, 0, 0)' },

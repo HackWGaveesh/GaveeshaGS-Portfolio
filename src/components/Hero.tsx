@@ -439,14 +439,14 @@ export default function Hero() {
               transition={reduceMotion ? undefined : { duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             />
             <motion.div
-              className="absolute -inset-[6px] rounded-[2.65rem] opacity-90"
+              className="absolute -inset-[6px] rounded-[2.65rem]"
               style={{
                 background:
-                  'conic-gradient(from 0deg, rgb(var(--accent)), rgb(var(--accent-soft)), rgb(var(--accent-secondary)), rgb(var(--accent)))',
+                  'linear-gradient(135deg, rgb(var(--accent-soft) / 0.9), rgb(var(--accent) / 0.6), rgb(var(--accent-secondary) / 0.5))',
                 filter: 'blur(3px)',
               }}
-              animate={reduceMotion ? undefined : { rotate: 360 }}
-              transition={reduceMotion ? undefined : { duration: 18, repeat: Infinity, ease: 'linear' }}
+              animate={reduceMotion ? undefined : { opacity: [0.75, 1, 0.75] }}
+              transition={reduceMotion ? undefined : { duration: 5, repeat: Infinity, ease: 'easeInOut' }}
             />
             <div className="relative rounded-[2.45rem] border border-white/10 bg-surface/12 p-2 backdrop-blur-2xl">
               <div className="rounded-[2.15rem] border border-border/60 bg-bg-elevated/85 p-2">
