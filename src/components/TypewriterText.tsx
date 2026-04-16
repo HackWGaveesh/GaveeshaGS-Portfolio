@@ -8,6 +8,7 @@ interface TypewriterTextProps {
 export default function TypewriterText({ items }: TypewriterTextProps) {
   const reduceMotion = useReducedMotion() ?? false;
   const [index, setIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const currentText = items[index] ?? '';
   const longestLength = useMemo(
     () => items.reduce((max, item) => Math.max(max, item.length), 0),
@@ -15,7 +16,7 @@ export default function TypewriterText({ items }: TypewriterTextProps) {
   );
 
   useEffect(() => {
-    if (items.length <= 1) {
+    if (items.length <= 1 || isPaused) {
       return undefined;
     }
 
@@ -24,12 +25,14 @@ export default function TypewriterText({ items }: TypewriterTextProps) {
     }, reduceMotion ? 2600 : 2200);
 
     return () => window.clearTimeout(rotateTimer);
-  }, [index, items, reduceMotion]);
+  }, [index, items, reduceMotion, isPaused]);
 
   return (
     <span
       className="inline-flex items-center gap-2 font-medium text-muted-strong"
       style={{ minWidth: `${Math.max(longestLength, 16)}ch` }}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
       <span className="relative block overflow-hidden">
         <AnimatePresence mode="wait">

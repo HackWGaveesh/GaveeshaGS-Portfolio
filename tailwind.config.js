@@ -8,6 +8,17 @@ export default {
         display: ['Fraunces', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
+      fontSize: {
+        'fluid-sm': 'var(--text-fluid-sm)',
+        'fluid-base': 'var(--text-fluid-base)',
+        'fluid-lg': 'var(--text-fluid-lg)',
+        'fluid-xl': 'var(--text-fluid-xl)',
+        'fluid-2xl': 'var(--text-fluid-2xl)',
+        'fluid-3xl': 'var(--text-fluid-3xl)',
+        'fluid-4xl': 'var(--text-fluid-4xl)',
+        'fluid-5xl': 'var(--text-fluid-5xl)',
+        'fluid-6xl': 'var(--text-fluid-6xl)',
+      },
       colors: {
         bg: 'rgb(var(--bg) / <alpha-value>)',
         'bg-elevated': 'rgb(var(--bg-elevated) / <alpha-value>)',

@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { BarChart3, Brain, Code2, Wrench } from 'lucide-react';
 import { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
@@ -85,6 +86,7 @@ const coreStrengths = [
 
 export default function Skills() {
   const { isDark } = useTheme();
+  const reduceMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<keyof typeof skillCategories>('Languages');
   const activeData = skillCategories[activeCategory];
 
@@ -165,17 +167,34 @@ export default function Skills() {
                     ? 'border-accent-secondary/35 bg-accent-secondary/10 text-accent-secondary'
                     : 'border-border/80 bg-surface-strong/65 text-muted-strong';
 
+                  const barColor = isStrong
+                    ? 'bg-gradient-to-r from-accent to-accent-soft'
+                    : isAdvanced
+                    ? 'bg-gradient-to-r from-accent-secondary to-accent-soft'
+                    : 'bg-gradient-to-r from-muted to-muted-strong';
+
                   return (
                     <div
-                      key={skill.name}
-                      className={`group rounded-[1.55rem] border shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-glow ${scaleClass} ${opacityClass} ${chipClass}`}
+                      key={`${activeCategory}-${skill.name}`}
+                      className={`group relative overflow-hidden rounded-[1.55rem] border shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-glow ${scaleClass} ${opacityClass} ${chipClass}`}
                     >
                       <div>
-                        <div>
+                        <div className="flex items-baseline justify-between gap-3">
                           <p className="font-semibold">{skill.name}</p>
-                          <p className={`mt-2 max-w-xs text-xs leading-6 ${isDark ? 'text-slate-200/75' : 'text-slate-600/80'}`}>
-                            {skill.description}
-                          </p>
+                          <span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            {skill.level}%
+                          </span>
+                        </div>
+                        <p className={`mt-2 max-w-xs text-xs leading-6 ${isDark ? 'text-slate-200/75' : 'text-slate-600/80'}`}>
+                          {skill.description}
+                        </p>
+                        <div className={`mt-3 h-1 w-full overflow-hidden rounded-full ${isDark ? 'bg-white/10' : 'bg-black/10'}`}>
+                          <motion.div
+                            className={`h-full ${barColor}`}
+                            initial={{ width: reduceMotion ? `${skill.level}%` : '0%' }}
+                            animate={{ width: `${skill.level}%` }}
+                            transition={{ duration: reduceMotion ? 0 : 1.1, ease: 'easeOut', delay: reduceMotion ? 0 : 0.15 }}
+                          />
                         </div>
                       </div>
                     </div>

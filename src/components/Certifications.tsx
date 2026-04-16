@@ -82,10 +82,18 @@ export default function Certifications() {
         />
 
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {certifications.map((certification) => (
+          {certifications.map((certification) => {
+            const issuerStripe = certification.issuer === 'Google'
+              ? 'from-[#4285F4] via-[#34A853] via-40% to-[#FBBC05]'
+              : certification.issuer === 'Microsoft'
+              ? 'from-[#F25022] via-[#7FBA00] via-50% to-[#00A4EF]'
+              : 'from-accent to-accent-soft';
+
+            return (
             <AnimatedSection key={certification.title}>
               <TiltCard className="h-full">
-                <div className="flex h-full flex-col rounded-[2rem] border border-border/70 bg-surface/75 p-6 shadow-panel">
+                <div className="relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-border/70 bg-surface/75 p-6 shadow-panel">
+                  <div className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${issuerStripe}`} aria-hidden="true" />
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-white/90 p-3 shadow-soft">
                       <img
@@ -94,8 +102,8 @@ export default function Certifications() {
                         className="max-h-full max-w-full object-contain"
                       />
                     </div>
-                    <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] ${isDark ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300' : 'border-emerald-300 bg-emerald-50 text-emerald-700'}`}>
-                      <ShieldCheck size={13} />
+                    <span className={`group inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] ${isDark ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300' : 'border-emerald-300 bg-emerald-50 text-emerald-700'}`}>
+                      <ShieldCheck size={13} className="transition-transform duration-300 hover:scale-125" />
                       Verified
                     </span>
                   </div>
@@ -137,7 +145,8 @@ export default function Certifications() {
                 </div>
               </TiltCard>
             </AnimatedSection>
-          ))}
+            );
+          })}
         </div>
 
         <AnimatedSection className="mt-10">

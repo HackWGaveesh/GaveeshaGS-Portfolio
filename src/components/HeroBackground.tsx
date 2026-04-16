@@ -24,16 +24,27 @@ function createSeededRandom(seed: number) {
   };
 }
 
-function SceneInvalidator() {
-  const invalidate = useThree((state) => state.invalidate);
+function VisibilityPauser({ containerRef }: { containerRef: React.RefObject<HTMLDivElement | null> }) {
+  const { clock } = useThree();
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      invalidate();
-    }, 1000 / 24);
+    const el = containerRef.current;
+    if (!el) return;
 
-    return () => window.clearInterval(timer);
-  }, [invalidate]);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          clock.start();
+        } else {
+          clock.stop();
+        }
+      },
+      { threshold: 0 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [containerRef, clock]);
 
   return null;
 }
@@ -153,6 +164,7 @@ function ParticleField({
 
 export default function HeroBackground({ isDark }: HeroBackgroundProps) {
   const mouse = useRef({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleMove = (event: MouseEvent) => {
@@ -166,15 +178,15 @@ export default function HeroBackground({ isDark }: HeroBackgroundProps) {
   }, []);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-0">
+    <div ref={containerRef} className="pointer-events-none absolute inset-0 z-0">
       <Suspense fallback={null}>
         <Canvas
-          frameloop="demand"
-          dpr={[1, 1]}
+          frameloop="always"
+          dpr={[1, 1.5]}
           gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
           camera={{ position: [0, 0, 9.2], fov: 48 }}
         >
-          <SceneInvalidator />
+          <VisibilityPauser containerRef={containerRef} />
           <ParticleField isDark={isDark} mouse={mouse} />
         </Canvas>
       </Suspense>

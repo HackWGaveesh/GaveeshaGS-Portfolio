@@ -1,26 +1,43 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import About from './components/About';
-import Achievements from './components/Achievements';
 import BackToTopButton from './components/BackToTopButton';
-import Certifications from './components/Certifications';
-import Contact from './components/Contact';
 import CustomCursor from './components/CustomCursor';
-import Education from './components/Education';
-import Experience from './components/Experience';
-import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import KonamiEasterEgg from './components/KonamiEasterEgg';
 import LoadingScreen from './components/LoadingScreen';
-import Projects from './components/Projects';
 import ScrollProgress from './components/ScrollProgress';
-import Skills from './components/Skills';
 import { initLenis, subscribeToLenisScroll } from './hooks/useLenis';
-import { refreshScrollTriggerOnLenis } from './lib/gsap';
+import { useSectionTitle } from './hooks/useSectionTitle';
+import { refreshScrollTriggerOnLenis, ScrollTrigger } from './lib/gsap';
+
+const About = lazy(() => import('./components/About'));
+const Education = lazy(() => import('./components/Education'));
+const Experience = lazy(() => import('./components/Experience'));
+const Projects = lazy(() => import('./components/Projects'));
+const Skills = lazy(() => import('./components/Skills'));
+const Certifications = lazy(() => import('./components/Certifications'));
+const Achievements = lazy(() => import('./components/Achievements'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
+
+function LazySection({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[40vh]" aria-hidden="true" />
+      }
+    >
+      {children}
+    </Suspense>
+  );
+}
 
 function App() {
   const [showLoader, setShowLoader] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useSectionTitle();
 
   useEffect(() => {
     const cleanup = initLenis();
@@ -42,6 +59,19 @@ function App() {
 
     return () => window.clearTimeout(timer);
   }, []);
+
+  // Refresh ScrollTrigger once lazy sections have mounted
+  useEffect(() => {
+    if (showLoader) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 200);
+
+    return () => window.clearTimeout(timer);
+  }, [showLoader]);
 
   useEffect(() => {
     const unsubscribe = subscribeToLenisScroll((state) => {
@@ -65,17 +95,20 @@ function App() {
       </AnimatePresence>
       <main id="main-content" className="relative overflow-x-clip">
         <Hero />
-        <About />
-        <Education />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Certifications />
-        <Achievements />
-        <Contact />
+        <LazySection><About /></LazySection>
+        <LazySection><Education /></LazySection>
+        <LazySection><Experience /></LazySection>
+        <LazySection><Projects /></LazySection>
+        <LazySection><Skills /></LazySection>
+        <LazySection><Certifications /></LazySection>
+        <LazySection><Achievements /></LazySection>
+        <LazySection><Contact /></LazySection>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
       <BackToTopButton show={showBackToTop} />
+      <KonamiEasterEgg />
     </div>
   );
 }

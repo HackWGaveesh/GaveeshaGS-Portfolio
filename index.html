@@ -6,10 +6,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;700;800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-    <link rel="preload" as="image" href="/Gaveesh_Photo.jpg" fetchpriority="high" />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;700;800&display=swap"
+      />
+    </noscript>
+    <link rel="preload" as="image" href="/Gaveesh_Photo.avif" type="image/avif" fetchpriority="high" />
+    <link rel="preload" as="image" href="/Gaveesh_Photo.webp" type="image/webp" fetchpriority="high" />
     <meta name="google-site-verification" content="mkKK9yRilZEbl7J92kfE3cA9nd0h-t8Y-Teu4XSEqa8" />
     <title>Gaveesha G S | Data Science & AI Engineer</title>
     <meta
@@ -27,6 +36,8 @@
     />
     <meta property="og:url" content="https://gaveeshags-portfolio.netlify.app/" />
     <meta property="og:image" content="https://gaveeshags-portfolio.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Preview of Gaveesha G S portfolio website" />
 
     <script>
@@ -45,6 +56,7 @@
       content="Production ML engineer and researcher. Interned at Hitachi Energy and Tata Trent. SuperHack 2025 runner-up. Graduating June 2026."
     />
     <meta name="twitter:image" content="https://gaveeshags-portfolio.netlify.app/og-image.jpg" />
+    <meta name="twitter:creator" content="@gaveeshags" />
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRRB0S82B5"></script>
     <script>
@@ -55,22 +67,48 @@
     </script>
 
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Gaveesha G S",
-        "url": "https://gaveeshags-portfolio.netlify.app/",
-        "image": "https://gaveeshags-portfolio.netlify.app/og-image.jpg",
-        "jobTitle": "Data Science Student",
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Vidyashilp University"
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          "mainEntity": {
+            "@type": "Person",
+            "name": "Gaveesha G S",
+            "url": "https://gaveeshags-portfolio.netlify.app/",
+            "image": "https://gaveeshags-portfolio.netlify.app/og-image.jpg",
+            "jobTitle": "Data Science & AI Engineer",
+            "description": "Data Science student shipping production ML at Hitachi Energy and Tata Trent. Published researcher. SuperHack 2025 runner-up.",
+            "email": "gaveeshags2004@gmail.com",
+            "telephone": "+918431672149",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bangalore",
+              "addressRegion": "Karnataka",
+              "addressCountry": "IN"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Vidyashilp University"
+            },
+            "knowsAbout": ["Machine Learning", "Data Science", "Python", "Deep Learning", "NLP", "Computer Vision"],
+            "sameAs": [
+              "https://github.com/HackWGaveesh",
+              "https://www.linkedin.com/in/gaveeshags/"
+            ]
+          }
         },
-        "sameAs": [
-          "https://github.com/HackWGaveesh",
-          "https://www.linkedin.com/in/gaveeshags/"
-        ]
-      }
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://gaveeshags-portfolio.netlify.app/#home" },
+            { "@type": "ListItem", "position": 2, "name": "About", "item": "https://gaveeshags-portfolio.netlify.app/#about" },
+            { "@type": "ListItem", "position": 3, "name": "Projects", "item": "https://gaveeshags-portfolio.netlify.app/#projects" },
+            { "@type": "ListItem", "position": 4, "name": "Experience", "item": "https://gaveeshags-portfolio.netlify.app/#experience" },
+            { "@type": "ListItem", "position": 5, "name": "Contact", "item": "https://gaveeshags-portfolio.netlify.app/#contact" }
+          ]
+        }
+      ]
     </script>
 
     <style>

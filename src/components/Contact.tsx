@@ -3,6 +3,7 @@ import {
   Download,
   Github,
   Linkedin,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
@@ -63,13 +64,21 @@ export default function Contact() {
   const [focusedField, setFocusedField] = useState<keyof FormState | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errors, setErrors] = useState<{ email?: string }>({});
+
+  const validateEmail = (email: string): string | undefined => {
+    if (email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return 'Please enter a valid email address.';
+    }
+    return undefined;
+  };
 
   useEffect(() => {
     if (submitStatus === 'idle') {
       return undefined;
     }
 
-    const timer = window.setTimeout(() => setSubmitStatus('idle'), 3000);
+    const timer = window.setTimeout(() => setSubmitStatus('idle'), 6000);
     return () => window.clearTimeout(timer);
   }, [submitStatus]);
 
@@ -228,16 +237,34 @@ export default function Contact() {
                   onBlur={() => setFocusedField(null)}
                   onChange={handleInputChange}
                 />
-                <FloatingField
-                  label="Email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
-                  focused={focusedField === 'email'}
-                  onFocus={setFocusedField}
-                  onBlur={() => setFocusedField(null)}
-                  onChange={handleInputChange}
-                />
+                <div>
+                  <FloatingField
+                    label="Email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    focused={focusedField === 'email'}
+                    onFocus={setFocusedField}
+                    onBlur={(e) => {
+                      setFocusedField(null);
+                      const emailError = validateEmail(e.target.value);
+                      setErrors((prev) => ({ ...prev, email: emailError }));
+                    }}
+                    onChange={(e) => {
+                      handleInputChange(e);
+                      if (errors.email) {
+                        setErrors((prev) => ({ ...prev, email: validateEmail(e.target.value) }));
+                      }
+                    }}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
+                  />
+                  {errors.email && (
+                    <p id="email-error" className="mt-1 px-4 text-xs text-rose-400">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <FloatingField
@@ -282,7 +309,7 @@ export default function Contact() {
                   }
                   transition={{ duration: 0.7, ease: 'easeOut' }}
                 >
-                  <Send size={18} />
+                  {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
                 </motion.span>
                 <span>
                   {isSubmitting
@@ -341,13 +368,15 @@ function FloatingField({
   textarea?: boolean;
 }) {
   const active = focused || value.length > 0;
+  const fieldId = `contact-${name}`;
   const sharedClassName =
     'w-full rounded-[1.5rem] border border-border/70 bg-surface/75 px-4 pb-4 pt-6 text-sm text-foreground shadow-soft transition focus:border-accent/40';
 
   return (
-    <label className="relative block">
+    <div className="relative">
       {textarea ? (
         <textarea
+          id={fieldId}
           name={name}
           value={value}
           onChange={onChange}
@@ -355,10 +384,12 @@ function FloatingField({
           onBlur={onBlur}
           rows={6}
           required
+          aria-label={label}
           className={`${sharedClassName} resize-none`}
         />
       ) : (
         <input
+          id={fieldId}
           type={type}
           name={name}
           value={value}
@@ -366,10 +397,11 @@ function FloatingField({
           onFocus={() => onFocus(name)}
           onBlur={onBlur}
           required
+          aria-label={label}
           className={sharedClassName}
         />
       )}
-      <span className={`floating-label ${active ? 'floating-label-active' : ''}`}>{label}</span>
-    </label>
+      <label htmlFor={fieldId} className={`floating-label ${active ? 'floating-label-active' : ''}`}>{label}</label>
+    </div>
   );
 }

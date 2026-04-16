@@ -451,18 +451,22 @@ export default function Hero() {
             <div className="relative rounded-[2.45rem] border border-white/10 bg-surface/12 p-2 backdrop-blur-2xl">
               <div className="rounded-[2.15rem] border border-border/60 bg-bg-elevated/85 p-2">
                 <div className="relative overflow-hidden rounded-[1.85rem]">
-                  <img
-                    src="/Gaveesh_Photo.jpg"
-                    alt="Portrait of Gaveesha G S"
-                    width={288}
-                    height={384}
-                    fetchPriority="high"
-                    loading="eager"
-                    decoding="async"
-                    className={`h-[24rem] w-[18rem] object-cover transition duration-700 ${
-                      isDark ? 'saturate-[0.86]' : 'saturate-100'
-                    } group-hover:saturate-100 sm:h-[28rem] sm:w-[21rem]`}
-                  />
+                  <picture>
+                    <source srcSet="/Gaveesh_Photo.avif" type="image/avif" />
+                    <source srcSet="/Gaveesh_Photo.webp" type="image/webp" />
+                    <img
+                      src="/Gaveesh_Photo.jpg"
+                      alt="Portrait of Gaveesha G S"
+                      width={288}
+                      height={384}
+                      fetchPriority="high"
+                      loading="eager"
+                      decoding="async"
+                      className={`h-[24rem] w-[18rem] object-cover transition duration-700 ${
+                        isDark ? 'saturate-[0.86]' : 'saturate-100'
+                      } group-hover:saturate-100 sm:h-[28rem] sm:w-[21rem]`}
+                    />
+                  </picture>
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/50 to-transparent px-5 pb-5 pt-10">
                     <p className="truncate text-[0.7rem] font-bold uppercase tracking-[0.16em] text-accent-soft">SuperHack 2025 {'\u00b7'} Runner-Up</p>
                     <p className="mt-1.5 text-base font-semibold leading-tight text-white">Building AI that actually ships</p>
@@ -649,6 +653,8 @@ export default function Hero() {
             controls
             autoPlay
             muted
+            playsInline
+            preload="metadata"
             className="no-audio h-full max-h-[78vh] w-full rounded-[1.25rem] object-contain"
           />
         </div>

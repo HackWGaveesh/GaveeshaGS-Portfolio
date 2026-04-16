@@ -91,8 +91,37 @@ export default function Header() {
                 className="group inline-flex shrink-0 items-center gap-3 text-left"
                 aria-label="Scroll to top"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-soft text-sm font-bold text-white shadow-soft">
-                  GS
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-soft shadow-soft overflow-hidden">
+                  <motion.svg
+                    viewBox="0 0 40 40"
+                    className="h-10 w-10"
+                    initial="hidden"
+                    animate="visible"
+                    whileHover={{ scale: 1.08 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                  >
+                    <motion.text
+                      x="50%"
+                      y="54%"
+                      dominantBaseline="central"
+                      textAnchor="middle"
+                      fill="white"
+                      fontSize="15"
+                      fontWeight="700"
+                      fontFamily="'Instrument Sans', sans-serif"
+                      letterSpacing="0.5"
+                      variants={{
+                        hidden: { opacity: 0, y: 8 },
+                        visible: {
+                          opacity: 1,
+                          y: 0,
+                          transition: { duration: reduceMotion ? 0 : 0.6, delay: 0.3, ease: 'easeOut' },
+                        },
+                      }}
+                    >
+                      GS
+                    </motion.text>
+                  </motion.svg>
                 </span>
                 <span className="hidden lg:flex shrink-0 flex-col whitespace-nowrap">
                   <span className="text-sm font-semibold uppercase tracking-[0.25em] leading-none text-muted">Portfolio</span>

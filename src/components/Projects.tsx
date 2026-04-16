@@ -247,8 +247,9 @@ export default function Projects() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(project)}
-                  className="group glass-outline flex h-full w-full flex-col overflow-hidden rounded-[1.9rem] border border-border/70 bg-surface/72 p-6 text-left shadow-panel transition hover:-translate-y-1"
+                  className="group glass-outline flex h-full w-full flex-col overflow-hidden rounded-[1.9rem] border border-border/70 bg-surface/72 p-6 text-left shadow-panel transition duration-300 hover:-translate-y-2 hover:shadow-glow"
                   data-cursor="interactive"
+                  data-cursor-text="View"
                 >
                   <div className={`absolute inset-0 bg-gradient-to-br ${categoryStyles[project.category]} opacity-0 blur-2xl transition duration-500 group-hover:opacity-10`} />
                   <div className="relative flex h-full flex-col">

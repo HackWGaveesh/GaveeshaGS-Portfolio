@@ -1,6 +1,8 @@
 import { motion, useInView, useReducedMotion, type HTMLMotionProps } from 'framer-motion';
 import { useMemo, useRef, type ReactNode } from 'react';
 import {
+  getBlurFadeVariant,
+  getClipRevealVariant,
   getFadeInVariant,
   getFadeUpVariant,
   getScaleInVariant,
@@ -8,7 +10,7 @@ import {
   getStaggerContainer,
 } from '../lib/motion';
 
-type VariantName = 'fadeUp' | 'fadeIn' | 'scaleIn' | 'slideLeft' | 'slideRight';
+type VariantName = 'fadeUp' | 'fadeIn' | 'scaleIn' | 'slideLeft' | 'slideRight' | 'clipRevealUp' | 'clipRevealDown' | 'blurFade';
 
 interface AnimatedSectionProps extends HTMLMotionProps<'div'> {
   children: ReactNode;
@@ -43,6 +45,12 @@ export default function AnimatedSection({
         return getSlideVariant(reduceMotion, 'left');
       case 'slideRight':
         return getSlideVariant(reduceMotion, 'right');
+      case 'clipRevealUp':
+        return getClipRevealVariant(reduceMotion, 'up');
+      case 'clipRevealDown':
+        return getClipRevealVariant(reduceMotion, 'down');
+      case 'blurFade':
+        return getBlurFadeVariant(reduceMotion);
       default:
         return getFadeUpVariant(reduceMotion);
     }

@@ -80,3 +80,36 @@ export function getSlideVariant(
     },
   };
 }
+
+export function getClipRevealVariant(
+  reduceMotion: boolean,
+  direction: 'up' | 'down' = 'up',
+): Variants {
+  const hiddenClip = direction === 'up' ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)';
+
+  return {
+    hidden: {
+      clipPath: reduceMotion ? 'inset(0)' : hiddenClip,
+      opacity: reduceMotion ? 0 : 1,
+    },
+    visible: {
+      clipPath: 'inset(0)',
+      opacity: 1,
+      transition: reduceMotion ? { duration: 0 } : { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] },
+    },
+  };
+}
+
+export function getBlurFadeVariant(reduceMotion: boolean): Variants {
+  return {
+    hidden: {
+      opacity: 0,
+      filter: reduceMotion ? 'blur(0px)' : 'blur(12px)',
+    },
+    visible: {
+      opacity: 1,
+      filter: 'blur(0px)',
+      transition: reduceMotion ? { duration: 0 } : { duration: 0.6, ease: 'easeOut' },
+    },
+  };
+}
