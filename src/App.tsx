@@ -1,10 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import BackToTopButton from './components/BackToTopButton';
-import CustomCursor from './components/CustomCursor';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import KonamiEasterEgg from './components/KonamiEasterEgg';
 import LoadingScreen from './components/LoadingScreen';
 import ScrollProgress from './components/ScrollProgress';
 import { initLenis, subscribeToLenisScroll } from './hooks/useLenis';
@@ -88,7 +86,6 @@ function App() {
   return (
     <div className="min-h-screen bg-bg text-foreground transition-[background-color,color] duration-500">
       <ScrollProgress />
-      <CustomCursor />
       <Header />
       <AnimatePresence mode="wait">
         {showLoader ? <LoadingScreen key="loading" /> : null}
@@ -108,7 +105,6 @@ function App() {
         <Footer />
       </Suspense>
       <BackToTopButton show={showBackToTop} />
-      <KonamiEasterEgg />
     </div>
   );
 }

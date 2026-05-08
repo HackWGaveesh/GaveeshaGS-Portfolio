@@ -17,50 +17,52 @@
     --text-fluid-5xl: clamp(3rem, 1.8rem + 5.6vw, 4.5rem);
     --text-fluid-6xl: clamp(3.75rem, 2rem + 8vw, 6rem);
 
-    --bg: 245 242 235;
-    --bg-elevated: 252 249 244;
-    --surface: 255 255 255;
-    --surface-strong: 242 250 246;
-    --surface-glass: 255 255 255;
-    --foreground: 18 32 24;
-    --muted: 62 90 72;
-    --muted-strong: 46 72 56;
-    --border: 190 220 205;
-    --border-strong: 158 198 178;
-    --accent: 5 150 105;
-    --accent-soft: 52 211 153;
-    --accent-strong: 4 120 87;
-    --accent-secondary: 0 200 130;
-    --success: 34 197 94;
-    --warning: 245 158 11;
-    --danger: 239 68 68;
-    --ring: 16 185 129;
-    --selection: 5 150 105;
-    --selection-foreground: 248 250 252;
+    /* Light: warm bone + ink + ember */
+    --bg: 244 239 230;
+    --bg-elevated: 251 246 236;
+    --surface: 255 252 246;
+    --surface-strong: 248 243 233;
+    --surface-glass: 255 252 246;
+    --foreground: 22 19 17;
+    --muted: 107 95 84;
+    --muted-strong: 63 54 47;
+    --border: 226 216 200;
+    --border-strong: 207 193 171;
+    --accent: 217 83 30;
+    --accent-soft: 232 117 62;
+    --accent-strong: 184 64 15;
+    --accent-secondary: 163 58 14;
+    --success: 76 122 64;
+    --warning: 200 130 28;
+    --danger: 198 56 56;
+    --ring: 217 83 30;
+    --selection: 217 83 30;
+    --selection-foreground: 251 246 236;
   }
 
   [data-theme='dark'] {
     color-scheme: dark;
-    --bg: 8 10 9;
-    --bg-elevated: 12 15 13;
-    --surface: 16 24 20;
-    --surface-strong: 22 33 27;
-    --surface-glass: 12 20 16;
-    --foreground: 236 253 245;
-    --muted: 108 174 143;
-    --muted-strong: 158 210 184;
-    --border: 38 72 55;
-    --border-strong: 62 112 84;
-    --accent: 52 211 153;
-    --accent-soft: 110 231 183;
-    --accent-strong: 16 185 129;
-    --accent-secondary: 0 255 163;
-    --success: 74 222 128;
-    --warning: 251 191 36;
-    --danger: 251 113 133;
-    --ring: 110 231 183;
-    --selection: 52 211 153;
-    --selection-foreground: 8 10 9;
+    /* Dark: deep ink + bone + ember */
+    --bg: 14 12 11;
+    --bg-elevated: 21 17 15;
+    --surface: 27 23 20;
+    --surface-strong: 34 28 24;
+    --surface-glass: 21 17 15;
+    --foreground: 240 235 226;
+    --muted: 154 138 122;
+    --muted-strong: 201 186 168;
+    --border: 58 46 37;
+    --border-strong: 92 74 58;
+    --accent: 242 107 58;
+    --accent-soft: 248 141 94;
+    --accent-strong: 217 83 30;
+    --accent-secondary: 201 73 26;
+    --success: 134 178 110;
+    --warning: 230 174 84;
+    --danger: 230 100 100;
+    --ring: 248 141 94;
+    --selection: 242 107 58;
+    --selection-foreground: 14 12 11;
   }
 
   * {
@@ -75,7 +77,7 @@
     margin: 0;
     min-width: 320px;
     background:
-      radial-gradient(circle at top, rgb(var(--accent-soft) / 0.12), transparent 30%),
+      radial-gradient(circle at top, rgb(var(--accent) / 0.08), transparent 38%),
       linear-gradient(180deg, rgb(var(--bg-elevated) / 1), rgb(var(--bg) / 1));
     color: rgb(var(--foreground));
     font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
@@ -88,13 +90,6 @@
 
   p {
     line-height: 1.7;
-  }
-
-  body.cursor-none-active,
-  body.cursor-none-active a,
-  body.cursor-none-active button,
-  body.cursor-none-active [role='button'] {
-    cursor: none !important;
   }
 
   ::selection {
@@ -155,9 +150,9 @@
     background-image:
       linear-gradient(rgb(var(--border) / 0.12) 1px, transparent 1px),
       linear-gradient(90deg, rgb(var(--border) / 0.12) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: linear-gradient(180deg, transparent, black 18%, black 82%, transparent);
-    opacity: 0.22;
+    background-size: 96px 96px;
+    mask-image: linear-gradient(180deg, transparent, black 22%, black 78%, transparent);
+    opacity: 0.14;
   }
 
   .section-inner {
@@ -169,8 +164,11 @@
   }
 
   .headline-gradient {
-    @apply bg-gradient-to-r from-accent via-accent-soft to-accent-secondary bg-clip-text text-transparent;
-    background-size: 200% 100%;
+    @apply text-accent;
+    font-style: italic;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 
   .headline-gradient .char,
@@ -206,12 +204,9 @@
     position: absolute;
     inset: -15%;
     background:
-      radial-gradient(circle at 15% 18%, rgb(var(--accent-soft) / 0.32), transparent 34%),
-      radial-gradient(circle at 78% 24%, rgb(var(--accent) / 0.28), transparent 28%),
-      radial-gradient(circle at 58% 78%, rgb(var(--accent-secondary) / 0.18), transparent 30%),
-      linear-gradient(135deg, rgb(var(--bg-elevated) / 0.1), rgb(var(--bg) / 0.35));
-    filter: blur(50px);
-    animation: gradientShift 20s ease-in-out infinite alternate;
+      radial-gradient(circle at 18% 22%, rgb(var(--accent) / 0.14), transparent 42%),
+      radial-gradient(circle at 82% 70%, rgb(var(--accent-strong) / 0.10), transparent 40%);
+    filter: blur(60px);
     pointer-events: none;
   }
 
@@ -318,31 +313,15 @@
   }
 
   .hero-name-fill {
-    color: transparent;
-    background-image: linear-gradient(
-      120deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-soft)),
-      rgb(var(--accent-secondary))
-    );
-    background-size: 200% 100%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    animation: gradientShift 8s ease-in-out infinite alternate;
+    color: rgb(var(--accent));
   }
 
   .about-emphasis {
-    background-image: linear-gradient(
-      120deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-soft)),
-      rgb(var(--accent-secondary))
-    );
-    background-size: 200% 100%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    font-weight: 700;
+    color: rgb(var(--accent));
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-feature-settings: 'ss01' 1;
   }
 
   .section-bridge {
@@ -367,18 +346,7 @@
   }
 }
 
-/* Subtle film grain — premium design texture */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.028;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-}
+/* film grain removed — was adding noise, not character */
 
 .no-audio::-webkit-media-controls-volume-slider,
 .no-audio::-webkit-media-controls-mute-button {

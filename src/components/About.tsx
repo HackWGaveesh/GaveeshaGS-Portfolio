@@ -79,7 +79,7 @@ export default function About() {
 
   return (
     <section id="about" className="section-shell overflow-hidden bg-bg-elevated">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.08),transparent_28%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgb(var(--accent)/0.08),transparent_32%)]" />
       <div className="section-inner">
         <SectionHeading
           icon={<User size={14} />}
@@ -110,7 +110,7 @@ export default function About() {
             </p>
 
             <div className="relative mt-8 space-y-6 pl-6">
-              <div className="absolute bottom-0 left-3 top-2 w-px bg-[linear-gradient(180deg,rgba(52,211,153,0.85),rgba(110,231,183,0.35),transparent)]" />
+              <div className="absolute bottom-0 left-3 top-2 w-px bg-[linear-gradient(180deg,rgb(var(--accent)/0.85),rgb(var(--accent)/0.35),transparent)]" />
               {journey.map((item) => (
                 <div key={item.label} className="relative rounded-[1.7rem] border border-border/60 bg-surface/75 p-5 shadow-soft">
                   <span className="absolute left-[-1.55rem] top-6 flex h-7 w-7 items-center justify-center rounded-full border border-border bg-surface">
@@ -150,7 +150,7 @@ export default function About() {
               >
                 <TiltCard className="h-full">
                   <div className="panel glass-outline relative h-full overflow-hidden p-6 backdrop-blur-none">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.08),transparent_40%)] opacity-80" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgb(var(--accent)/0.08),transparent_44%)] opacity-80" />
                     <div className="relative">
                       <div className="flex h-14 w-14 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-accent to-accent-soft text-white shadow-soft">
                         <highlight.icon size={22} />

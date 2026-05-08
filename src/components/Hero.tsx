@@ -297,7 +297,7 @@ export default function Hero() {
               visible: { transition: reduceMotion ? { duration: 0 } : { staggerChildren: 0.12 } },
             }}
           >
-            <h1 className="max-w-4xl text-balance text-4xl font-extrabold leading-[0.98] tracking-tight text-foreground sm:text-5xl md:text-6xl xl:text-7xl">
+            <h1 className="max-w-4xl text-balance text-5xl font-extrabold leading-[0.95] tracking-[-0.02em] text-foreground sm:text-6xl md:text-7xl xl:text-[5.75rem]">
               <span ref={heroPrimaryRef} className="inline-block pr-3 sm:pr-4">
                 Gaveesha
               </span>
@@ -315,14 +315,35 @@ export default function Hero() {
             </h1>
 
             <motion.div
-              className="flex flex-wrap items-center gap-3 text-lg sm:text-xl"
+              className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xl sm:text-2xl"
               variants={{
                 hidden: { opacity: 0, y: reduceMotion ? 0 : 18 },
                 visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.65 } },
               }}
             >
-              <span className="font-medium text-muted">I build</span>
-              <TypewriterText items={rolePhrases} />
+              <span className="font-display italic font-light text-foreground/85 text-[1.6em] leading-none tracking-[-0.02em]">
+                I build
+              </span>
+              <span className="relative top-[-0.05em]">
+                <TypewriterText items={rolePhrases} />
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 220 18"
+                  className="pointer-events-none absolute -bottom-2 left-0 w-full text-accent"
+                  fill="none"
+                  preserveAspectRatio="none"
+                >
+                  <motion.path
+                    d="M2 11 C 30 4, 70 14, 108 8 S 178 4, 218 12"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                    animate={reduceMotion ? undefined : { pathLength: 1, opacity: 0.85 }}
+                    transition={reduceMotion ? undefined : { duration: 1.4, delay: 1.6, ease: 'easeInOut' }}
+                  />
+                </svg>
+              </span>
             </motion.div>
 
             <motion.p
@@ -433,45 +454,34 @@ export default function Hero() {
           transition={{ duration: reduceMotion ? 0 : 0.85, delay: reduceMotion ? 0 : 0.2 }}
         >
           <div className="group relative mx-auto max-w-[22rem] lg:mx-0 lg:max-w-none">
-            <motion.div
-              className="absolute -inset-10 rounded-full bg-gradient-to-br from-accent/35 via-accent-soft/18 to-accent-secondary/18 blur-[80px]"
-              animate={reduceMotion ? undefined : { scale: [1, 1.05, 1], opacity: [0.7, 1, 0.7] }}
-              transition={reduceMotion ? undefined : { duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            <div
+              className="absolute -inset-12 rounded-full bg-accent/15 blur-[90px] motion-safe:animate-[pulse_7s_ease-in-out_infinite]"
+              aria-hidden="true"
             />
-            <motion.div
-              className="absolute -inset-[6px] rounded-[2.65rem]"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgb(var(--accent-soft) / 0.9), rgb(var(--accent) / 0.6), rgb(var(--accent-secondary) / 0.5))',
-                filter: 'blur(3px)',
-              }}
-              animate={reduceMotion ? undefined : { opacity: [0.75, 1, 0.75] }}
-              transition={reduceMotion ? undefined : { duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            <div className="relative rounded-[2.45rem] border border-white/10 bg-surface/12 p-2 backdrop-blur-2xl">
-              <div className="rounded-[2.15rem] border border-border/60 bg-bg-elevated/85 p-2">
-                <div className="relative overflow-hidden rounded-[1.85rem]">
-                  <picture>
-                    <source srcSet="/Gaveesh_Photo.avif" type="image/avif" />
-                    <source srcSet="/Gaveesh_Photo.webp" type="image/webp" />
-                    <img
-                      src="/Gaveesh_Photo.jpg"
-                      alt="Portrait of Gaveesha G S"
-                      width={288}
-                      height={384}
-                      fetchPriority="high"
-                      loading="eager"
-                      decoding="async"
-                      className={`h-[24rem] w-[18rem] object-cover transition duration-700 ${
-                        isDark ? 'saturate-[0.86]' : 'saturate-100'
-                      } group-hover:saturate-100 sm:h-[28rem] sm:w-[21rem]`}
-                    />
-                  </picture>
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/50 to-transparent px-5 pb-5 pt-10">
-                    <p className="truncate text-[0.7rem] font-bold uppercase tracking-[0.16em] text-accent-soft">SuperHack 2025 {'\u00b7'} Runner-Up</p>
-                    <p className="mt-1.5 text-base font-semibold leading-tight text-white">Building AI that actually ships</p>
-                  </div>
-                </div>
+            <div className="relative overflow-hidden rounded-[1.85rem] border border-border-strong/60 shadow-panel">
+              <picture>
+                <source srcSet="/Gaveesh_Photo.avif" type="image/avif" />
+                <source srcSet="/Gaveesh_Photo.webp" type="image/webp" />
+                <img
+                  src="/Gaveesh_Photo.jpg"
+                  alt="Portrait of Gaveesha G S"
+                  width={288}
+                  height={384}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
+                  className={`h-[24rem] w-[18rem] object-cover transition duration-700 ${
+                    isDark ? 'saturate-[0.92]' : 'saturate-100'
+                  } group-hover:saturate-100 sm:h-[28rem] sm:w-[21rem]`}
+                />
+              </picture>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-5 pb-5 pt-12">
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-accent-soft">
+                  SuperHack 2025 {'\u00b7'} Runner-Up
+                </p>
+                <p className="mt-1.5 font-display italic text-lg leading-tight text-white">
+                  Building AI that actually ships.
+                </p>
               </div>
             </div>
 

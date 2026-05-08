@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
-import SkillsConstellation from './SkillsConstellation';
 
 const skillCategories = {
   Languages: {
@@ -92,7 +91,6 @@ export default function Skills() {
 
   return (
     <section id="skills" className="section-shell overflow-hidden bg-bg-elevated">
-      <SkillsConstellation isDark={isDark} />
       <div className="section-inner relative z-10">
         <SectionHeading
           icon={<Brain size={14} />}
