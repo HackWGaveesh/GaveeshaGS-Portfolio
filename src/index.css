@@ -17,7 +17,7 @@
     --text-fluid-5xl: clamp(3rem, 1.8rem + 5.6vw, 4.5rem);
     --text-fluid-6xl: clamp(3.75rem, 2rem + 8vw, 6rem);
 
-    /* Light: warm bone + ink + ember */
+    /* Light: warm bone + ink + cobalt */
     --bg: 244 239 230;
     --bg-elevated: 251 246 236;
     --surface: 255 252 246;
@@ -26,43 +26,43 @@
     --foreground: 22 19 17;
     --muted: 107 95 84;
     --muted-strong: 63 54 47;
-    --border: 226 216 200;
-    --border-strong: 207 193 171;
-    --accent: 217 83 30;
-    --accent-soft: 232 117 62;
-    --accent-strong: 184 64 15;
-    --accent-secondary: 163 58 14;
+    --border: 224 216 202;
+    --border-strong: 200 188 168;
+    --accent: 30 58 138;
+    --accent-soft: 59 91 192;
+    --accent-strong: 15 36 105;
+    --accent-secondary: 15 36 105;
     --success: 76 122 64;
-    --warning: 200 130 28;
-    --danger: 198 56 56;
-    --ring: 217 83 30;
-    --selection: 217 83 30;
+    --warning: 168 110 24;
+    --danger: 168 56 56;
+    --ring: 30 58 138;
+    --selection: 30 58 138;
     --selection-foreground: 251 246 236;
   }
 
   [data-theme='dark'] {
     color-scheme: dark;
-    /* Dark: deep ink + bone + ember */
-    --bg: 14 12 11;
-    --bg-elevated: 21 17 15;
-    --surface: 27 23 20;
-    --surface-strong: 34 28 24;
-    --surface-glass: 21 17 15;
-    --foreground: 240 235 226;
-    --muted: 154 138 122;
-    --muted-strong: 201 186 168;
-    --border: 58 46 37;
-    --border-strong: 92 74 58;
-    --accent: 242 107 58;
-    --accent-soft: 248 141 94;
-    --accent-strong: 217 83 30;
-    --accent-secondary: 201 73 26;
+    /* Dark: ink-blue black + paper + washed cobalt */
+    --bg: 11 13 18;
+    --bg-elevated: 17 20 28;
+    --surface: 24 27 37;
+    --surface-strong: 31 35 48;
+    --surface-glass: 17 20 28;
+    --foreground: 230 232 240;
+    --muted: 138 146 168;
+    --muted-strong: 188 194 210;
+    --border: 42 48 64;
+    --border-strong: 63 72 94;
+    --accent: 107 138 255;
+    --accent-soft: 143 165 255;
+    --accent-strong: 74 107 216;
+    --accent-secondary: 74 107 216;
     --success: 134 178 110;
-    --warning: 230 174 84;
-    --danger: 230 100 100;
-    --ring: 248 141 94;
-    --selection: 242 107 58;
-    --selection-foreground: 14 12 11;
+    --warning: 220 168 96;
+    --danger: 224 102 102;
+    --ring: 143 165 255;
+    --selection: 107 138 255;
+    --selection-foreground: 11 13 18;
   }
 
   * {

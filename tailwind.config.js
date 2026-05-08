@@ -44,9 +44,9 @@ export default {
         '5xl': '2.5rem',
       },
       boxShadow: {
-        soft: '0 20px 50px -28px rgba(28, 18, 10, 0.28)',
-        panel: '0 30px 80px -34px rgba(18, 12, 6, 0.45)',
-        glow: '0 20px 70px -35px rgba(217, 83, 30, 0.40)',
+        soft: '0 20px 50px -28px rgba(11, 17, 32, 0.30)',
+        panel: '0 30px 80px -34px rgba(8, 12, 22, 0.45)',
+        glow: '0 20px 70px -35px rgba(30, 58, 138, 0.40)',
       },
       backgroundImage: {
         'brand-gradient': 'linear-gradient(135deg, rgba(var(--accent), 1), rgba(var(--accent-strong), 1))',
@@ -79,8 +79,8 @@ export default {
           '100%': { transform: 'translate3d(3%, -2%, 0) scale(1.08)' },
         },
         pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 0 rgba(217, 83, 30, 0.0)' },
-          '50%': { boxShadow: '0 0 42px rgba(217, 83, 30, 0.28)' },
+          '0%, 100%': { boxShadow: '0 0 0 rgba(30, 58, 138, 0.0)' },
+          '50%': { boxShadow: '0 0 42px rgba(30, 58, 138, 0.28)' },
         },
         slideInLeft: {
           '0%': { opacity: 0, transform: 'translate3d(-36px, 0, 0)' },

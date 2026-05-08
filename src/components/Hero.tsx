@@ -326,23 +326,6 @@ export default function Hero() {
               </span>
               <span className="relative top-[-0.05em]">
                 <TypewriterText items={rolePhrases} />
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 220 18"
-                  className="pointer-events-none absolute -bottom-2 left-0 w-full text-accent"
-                  fill="none"
-                  preserveAspectRatio="none"
-                >
-                  <motion.path
-                    d="M2 11 C 30 4, 70 14, 108 8 S 178 4, 218 12"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
-                    animate={reduceMotion ? undefined : { pathLength: 1, opacity: 0.85 }}
-                    transition={reduceMotion ? undefined : { duration: 1.4, delay: 1.6, ease: 'easeInOut' }}
-                  />
-                </svg>
               </span>
             </motion.div>
 
