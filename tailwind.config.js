@@ -44,14 +44,14 @@ export default {
         '5xl': '2.5rem',
       },
       boxShadow: {
-        soft: '0 20px 50px -28px rgba(11, 17, 32, 0.30)',
-        panel: '0 30px 80px -34px rgba(8, 12, 22, 0.45)',
-        glow: '0 20px 70px -35px rgba(30, 58, 138, 0.40)',
+        soft: '0 20px 50px -28px rgba(10, 28, 20, 0.28)',
+        panel: '0 30px 80px -34px rgba(4, 18, 12, 0.45)',
+        glow: '0 20px 70px -35px rgba(52, 211, 153, 0.45)',
       },
       backgroundImage: {
-        'brand-gradient': 'linear-gradient(135deg, rgba(var(--accent), 1), rgba(var(--accent-strong), 1))',
+        'brand-gradient': 'linear-gradient(135deg, rgba(var(--accent), 1), rgba(var(--accent-soft), 1), rgba(var(--accent-secondary), 1))',
         'surface-gradient': 'linear-gradient(180deg, rgba(var(--surface), 0.98), rgba(var(--surface-strong), 0.92))',
-        'timeline-line': 'linear-gradient(180deg, rgba(var(--accent-soft), 0.95), rgba(var(--accent), 0.55), rgba(var(--accent-strong), 0.85))',
+        'timeline-line': 'linear-gradient(180deg, rgba(var(--accent-soft), 0.95), rgba(var(--accent), 0.35), rgba(var(--accent-secondary), 0.7))',
       },
       keyframes: {
         fadeUp: {
@@ -79,8 +79,8 @@ export default {
           '100%': { transform: 'translate3d(3%, -2%, 0) scale(1.08)' },
         },
         pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 0 rgba(30, 58, 138, 0.0)' },
-          '50%': { boxShadow: '0 0 42px rgba(30, 58, 138, 0.28)' },
+          '0%, 100%': { boxShadow: '0 0 0 rgba(52, 211, 153, 0.0)' },
+          '50%': { boxShadow: '0 0 42px rgba(52, 211, 153, 0.28)' },
         },
         slideInLeft: {
           '0%': { opacity: 0, transform: 'translate3d(-36px, 0, 0)' },
