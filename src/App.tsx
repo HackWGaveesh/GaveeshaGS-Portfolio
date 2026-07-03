@@ -1,9 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
 import BackToTopButton from './components/BackToTopButton';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import LoadingScreen from './components/LoadingScreen';
 import ScrollProgress from './components/ScrollProgress';
 import { initLenis, subscribeToLenisScroll } from './hooks/useLenis';
 import { useSectionTitle } from './hooks/useSectionTitle';
@@ -32,7 +30,6 @@ function LazySection({ children }: { children: React.ReactNode }) {
 }
 
 function App() {
-  const [showLoader, setShowLoader] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useSectionTitle();
@@ -49,27 +46,14 @@ function App() {
     };
   }, []);
 
+  // Refresh ScrollTrigger once lazy sections have mounted
   useEffect(() => {
-    // Wait for LoadingScreen: 12 chars × 45ms stagger, 420ms each → ~915ms; bar ~850ms. Exit after content completes.
     const timer = window.setTimeout(() => {
-      setShowLoader(false);
-    }, 1000);
+      ScrollTrigger.refresh();
+    }, 250);
 
     return () => window.clearTimeout(timer);
   }, []);
-
-  // Refresh ScrollTrigger once lazy sections have mounted
-  useEffect(() => {
-    if (showLoader) {
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 200);
-
-    return () => window.clearTimeout(timer);
-  }, [showLoader]);
 
   useEffect(() => {
     const unsubscribe = subscribeToLenisScroll((state) => {
@@ -87,9 +71,6 @@ function App() {
     <div className="min-h-screen bg-bg text-foreground transition-[background-color,color] duration-500">
       <ScrollProgress />
       <Header />
-      <AnimatePresence mode="wait">
-        {showLoader ? <LoadingScreen key="loading" /> : null}
-      </AnimatePresence>
       <main id="main-content" className="relative overflow-x-clip">
         <Hero />
         <LazySection><About /></LazySection>

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { scrollToSection } from '../hooks/useLenis';
-import { navItems } from '../lib/navigation';
+import { allSections } from '../lib/navigation';
 
 export default function Footer() {
   const { isDark } = useTheme();
@@ -23,7 +23,7 @@ export default function Footer() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
           </span>
-          Currently finishing B.Tech at Vidyashilp University
+          Currently building AI agents at Bold AI
         </p>
 
         {/* 4-column grid */}
@@ -32,8 +32,8 @@ export default function Footer() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Gaveesha G S</p>
             <p className="mt-4 max-w-xs text-sm leading-6 text-muted">
-              Final year at Vidyashilp University, graduating June 2026. Previously shipping ML at
-              Hitachi Energy and Tata Trent. Published researcher. Open to what&apos;s next.
+              B.Tech from Vidyashilp University, graduated June 2026. Building AI agents at Bold AI.
+              Previously shipped ML at Hitachi Energy and Tata Trent. Open to what&apos;s next.
             </p>
             <a
               href="/GaveeshaGS_Resume.pdf"
@@ -48,7 +48,7 @@ export default function Footer() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Navigate</p>
             <div className="mt-5 flex flex-col gap-3">
-              {navItems.map((item) => (
+              {allSections.map((item) => (
                 <button
                   key={item.id}
                   type="button"

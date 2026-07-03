@@ -63,9 +63,9 @@ function ParticleField({
   const particles = useMemo(() => {
     const random = createSeededRandom(42);
 
-    return Array.from({ length: 64 }, () => ({
+    return Array.from({ length: 40 }, () => ({
       position: [
-        (random() - 0.5) * 16,
+        (random() - 0.5) * 14 + 2,
         (random() - 0.5) * 10,
         (random() - 0.5) * 12,
       ] as [number, number, number],
@@ -143,19 +143,19 @@ function ParticleField({
   return (
     <group ref={groupRef}>
       <ambientLight intensity={isDark ? 0.8 : 0.65} />
-      <pointLight position={[3, 4, 6]} intensity={isDark ? 1.05 : 0.72} color={isDark ? '#7ee6ff' : '#64748b'} />
-      <pointLight position={[-5, -2, 4]} intensity={isDark ? 0.8 : 0.48} color={isDark ? '#6c84ff' : '#94a3b8'} />
+      <pointLight position={[3, 4, 6]} intensity={isDark ? 1.05 : 0.72} color={isDark ? '#6ee7b7' : '#059669'} />
+      <pointLight position={[-5, -2, 4]} intensity={isDark ? 0.8 : 0.48} color={isDark ? '#34d399' : '#34d399'} />
 
       <instancedMesh ref={meshRef} args={[undefined, undefined, particles.length]}>
         <icosahedronGeometry args={[1, 0]} />
         <meshStandardMaterial
-          color={isDark ? '#6c84ff' : '#94a3b8'}
-          emissive={isDark ? '#1d4ed8' : '#cbd5e1'}
-          emissiveIntensity={isDark ? 0.35 : 0.08}
+          color={isDark ? '#34d399' : '#34d399'}
+          emissive={isDark ? '#059669' : '#a7f3d0'}
+          emissiveIntensity={isDark ? 0.3 : 0.22}
           metalness={0.5}
           roughness={0.34}
           transparent
-          opacity={isDark ? 0.66 : 0.32}
+          opacity={isDark ? 0.42 : 0.32}
         />
       </instancedMesh>
     </group>

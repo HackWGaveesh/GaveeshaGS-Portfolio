@@ -1,11 +1,11 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Download, Menu, Moon, Sun, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { scrollToSection, subscribeToLenisScroll } from '../hooks/useLenis';
-import { navItems } from '../lib/navigation';
+import { navItems, sectionOrder, sectionToNavId } from '../lib/navigation';
 import MagneticButton from './MagneticButton';
 
 export default function Header() {
@@ -17,17 +17,15 @@ export default function Header() {
   const drawerRef = useFocusTrap<HTMLDivElement>(isMenuOpen);
   useBodyScrollLock(isMenuOpen);
 
-  const navOffsets = useMemo(() => navItems.map((item) => item.id), []);
-
   useEffect(() => {
     const handleScroll = (scrollValue: number) => {
       const scrollPosition = scrollValue + 160;
       setIsScrolled(scrollValue > 18);
 
-      for (let index = navOffsets.length - 1; index >= 0; index -= 1) {
-        const section = document.getElementById(navOffsets[index]);
+      for (let index = sectionOrder.length - 1; index >= 0; index -= 1) {
+        const section = document.getElementById(sectionOrder[index]);
         if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(navOffsets[index]);
+          setActiveSection(sectionToNavId[sectionOrder[index]]);
           break;
         }
       }
@@ -36,7 +34,7 @@ export default function Header() {
     return subscribeToLenisScroll((state) => {
       handleScroll(state.scroll);
     });
-  }, [navOffsets]);
+  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) {
@@ -131,13 +129,13 @@ export default function Header() {
                 </span>
               </button>
 
-              <nav className="hidden xl:flex items-center gap-2 rounded-full border border-border/60 bg-bg/35 px-2 py-2 backdrop-blur">
+              <nav className="hidden xl:flex items-center gap-3 rounded-full border border-border/60 bg-bg/35 px-3 py-2 backdrop-blur">
                 {navItems.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => handleScrollToSection(item.id)}
-                    className={`relative rounded-full px-4 py-2 text-sm font-medium transition ${
+                    className={`relative rounded-full px-6 py-2 text-base font-medium transition ${
                       activeSection === item.id ? 'text-white' : 'text-muted hover:text-foreground'
                     }`}
                   >

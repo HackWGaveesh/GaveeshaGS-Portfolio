@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { subscribeToLenisScroll } from './useLenis';
-import { navItems } from '../lib/navigation';
+import { sectionOrder } from '../lib/navigation';
 
 const BASE_TITLE = 'Gaveesha G S | Data Science & AI Engineer';
 
@@ -24,10 +24,10 @@ export function useSectionTitle() {
       const scrollY = window.scrollY;
       let active = 'home';
 
-      for (const item of navItems) {
-        const el = document.getElementById(item.id);
+      for (const sectionId of sectionOrder) {
+        const el = document.getElementById(sectionId);
         if (el && el.offsetTop - 200 <= scrollY) {
-          active = item.id;
+          active = sectionId;
         }
       }
 

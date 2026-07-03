@@ -41,8 +41,23 @@ export function useCharacterReveal(
       return undefined;
     }
 
+    // SplitType trims the whitespace between plain text and a nested element
+    // (e.g. the gradient span in headings), gluing boundary words together.
+    // Record those boundaries before splitting so the space can be restored.
+    const gluedBoundaries = Array.from(element.querySelectorAll('*')).filter((node) => {
+      const prev = node.previousSibling;
+      if (!prev) {
+        return false;
+      }
+      return /\s$/.test(prev.textContent ?? '') || /^\s/.test(node.textContent ?? '');
+    });
+
     const split = new SplitType(element, { types: 'words,chars', tagName: 'span' });
     const chars = split.chars ?? [];
+
+    gluedBoundaries.forEach((node) => {
+      node.parentNode?.insertBefore(document.createTextNode(' '), node);
+    });
 
     if (chars.length === 0) {
       return () => split.revert();

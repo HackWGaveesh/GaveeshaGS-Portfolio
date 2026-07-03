@@ -15,8 +15,6 @@ export interface ScrollToSectionOptions {
   duration?: number;
   lock?: boolean;
   force?: boolean;
-  sweep?: boolean;
-  extraDelay?: number;
 }
 
 type ScrollListener = (state: LenisScrollState) => void;
@@ -192,8 +190,6 @@ export function scrollToSection(
     duration,
     lock,
     force,
-    sweep: _sweep = false,
-    extraDelay: _extraDelay = 80,
   }: ScrollToSectionOptions = {},
 ) {
   const target = document.getElementById(id);
@@ -233,7 +229,7 @@ export function scrollToPosition(
     duration,
     lock,
     force,
-  }: Omit<ScrollToSectionOptions, 'offset' | 'sweep' | 'extraDelay'> = {},
+  }: Omit<ScrollToSectionOptions, 'offset'> = {},
 ) {
   if (lenisInstance) {
     lenisInstance.scrollTo(target, {

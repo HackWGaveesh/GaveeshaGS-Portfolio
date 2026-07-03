@@ -39,6 +39,17 @@ const certifications = [
     logo: '/Certificate_Logos/Google AI Essentials.png',
   },
   {
+    title: 'Google IT Support Professional Certificate',
+    issuer: 'Google',
+    platform: 'Coursera',
+    date: '2024',
+    credentialUrl: 'https://www.credly.com/badges/44302fcc-71bc-4ea2-b233-fe835b398a8e/public_url',
+    skills: ['Technical Support', 'Networking', 'Operating Systems', 'System Administration', 'Troubleshooting'],
+    description:
+      'Hands-on program covering computer networking, operating systems, system administration, and IT troubleshooting.',
+    logo: '/Certificate_Logos/Google IT Support Professional Certificate.png',
+  },
+  {
     title: 'Google Project Management Professional Certificate',
     issuer: 'Google',
     platform: 'Coursera',
@@ -74,8 +85,8 @@ export default function Certifications() {
           sectionNumber="06"
           title={
             <>
-              Five certifications from Google and Microsoft.
-              <span className="headline-gradient"> All from 2024. All verifiable.</span>
+              Six certifications from Google and Microsoft.
+              <span className="headline-gradient"> All verifiable.</span>
             </>
           }
           description="Click 'Verify credential' on any card — every badge links to a live credential record."
@@ -152,7 +163,7 @@ export default function Certifications() {
         <AnimatedSection className="mt-10">
           <div className="grid gap-4 rounded-[2rem] border border-border/70 bg-surface/70 p-7 shadow-panel sm:grid-cols-3">
             {[
-              ['5', 'Total certifications'],
+              ['6', 'Total certifications'],
               ['100%', 'Verification-ready credentials'],
               ['3', 'Primary learning platforms'],
             ].map(([value, label]) => (

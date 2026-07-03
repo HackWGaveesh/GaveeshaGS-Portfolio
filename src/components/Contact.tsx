@@ -115,11 +115,11 @@ export default function Contact() {
           sectionNumber="08"
           title={
             <>
-              Graduating June 2026.
+              Graduated June 2026.
               <span className="headline-gradient"> Let&apos;s figure out what comes next.</span>
             </>
           }
-          description="Actively looking for data science and ML engineering roles starting mid-2026. Usually reply within 24 hours."
+          description="Actively looking for data science and ML engineering roles. Usually reply within 24 hours."
         />
 
         <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
@@ -130,11 +130,11 @@ export default function Contact() {
             </div>
             <div className="relative">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Get in touch</p>
-              <h3 className="mt-4 text-3xl font-bold text-foreground">Graduating June 2026. Open to full-time roles and anything interesting before then.</h3>
+              <h3 className="mt-4 text-3xl font-bold text-foreground">Graduated June 2026. Open to full-time roles now.</h3>
               <p className="mt-5 max-w-xl text-base leading-7 text-muted">
-                I&apos;m actively looking for data science and ML engineering roles starting mid-2026.
-                Interested in companies building real AI products {'\u2014'} not just integrating
-                APIs. Response time is usually under 24 hours.
+                I&apos;m actively looking for data science and ML engineering roles. Interested in
+                companies building real AI products {'\u2014'} not just integrating APIs. Response
+                time is usually under 24 hours.
               </p>
 
               <div className="mt-8 space-y-4">
@@ -222,8 +222,8 @@ export default function Contact() {
           <AnimatedSection className="panel glass-outline p-6 sm:p-8">
             <h3 className="text-3xl font-bold text-foreground">Send a message</h3>
             <p className="mt-4 text-base leading-7 text-muted">
-              Open to full-time roles from mid-2026 and interesting projects before then — data science, machine learning,
-              and AI. Drop a message and I&apos;ll get back within 24 hours.
+              Open to full-time roles in data science, machine learning, and AI. Drop a message
+              and I&apos;ll get back within 24 hours.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-6">

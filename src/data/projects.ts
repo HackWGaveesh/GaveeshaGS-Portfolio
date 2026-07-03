@@ -19,7 +19,7 @@ export interface ProjectRecord {
 export const projects: ProjectRecord[] = [
   {
     title: 'MSP Intelligence Network Prototype',
-    duration: 'Sep 2024 - Dec 2024',
+    duration: 'Sep 2025 - Nov 2025',
     category: 'Full Stack',
     technologies: ['FastAPI', 'React', 'TypeScript', 'Docker', 'WebSocket', 'Prometheus', 'Grafana', 'PyTorch'],
     github: 'https://github.com/HackWGaveesh/MSP-Intelligence-Network-Prototype',
@@ -51,7 +51,7 @@ export const projects: ProjectRecord[] = [
   },
   {
     title: 'FinSentiment Pro - AI Stock Sentiment Analysis',
-    duration: 'Sep 2024 - Nov 2024',
+    duration: 'Sep 2025 - Nov 2025',
     category: 'AI/ML',
     technologies: ['FinBERT', 'Flask', 'React', 'TypeScript', 'Transformers', 'yfinance', 'News API', 'NLP'],
     github: 'https://github.com/HackWGaveesh/FinSentiment-Pro',
@@ -78,7 +78,7 @@ export const projects: ProjectRecord[] = [
   },
   {
     title: 'Emotion Recognition, Generation, and Future Prediction',
-    duration: 'Feb 2024 - May 2024',
+    duration: 'Feb 2025 - May 2025',
     category: 'AI/ML',
     technologies: ['Transformers', 'GAN', 'StyleGAN', 'LSTM', 'Python', 'PyTorch'],
     github: [
@@ -109,7 +109,7 @@ export const projects: ProjectRecord[] = [
     category: 'Data Science',
     technologies: ['Python', 'Scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'Matplotlib'],
     description:
-      'Comprehensive machine learning solution for predicting airline ticket prices with high accuracy.',
+      'Machine learning pipeline predicting airline ticket prices from 445K flight records, with the best of 3 models reaching 96.1% accuracy.',
     achievements: [
       'Built and evaluated multiple ML models (Random Forest, XGBoost, Linear Regression)',
       'Selected XGBoost for optimal performance with 96.1% R² score',
@@ -132,7 +132,7 @@ export const projects: ProjectRecord[] = [
     category: 'Database',
     technologies: ['MySQL', 'SQL', 'Database Design', 'Normalization'],
     description:
-      'Robust database management system for comprehensive employee data management.',
+      'Normalized MySQL database covering the full employee lifecycle: 50+ optimized queries, role-based access control, and 100% of records digitized.',
     achievements: [
       'Designed scalable employee database with advanced normalization',
       'Optimized complex queries for efficient data retrieval',
@@ -181,7 +181,7 @@ export const projects: ProjectRecord[] = [
     category: 'Data Science',
     technologies: ['Python', 'Pandas', 'NumPy', 'Seaborn', 'Matplotlib', 'Jupyter'],
     description:
-      'Comprehensive exploratory data analysis of Google Play Store applications and user behavior.',
+      'Exploratory analysis of 10,800 Play Store apps across 12 features, isolating the factors that actually drive ratings, reviews, and app success.',
     achievements: [
       'Analyzed 10,800 app records with 12 key features',
       'Conducted in-depth analysis of app ratings, reviews, and genres',
@@ -204,7 +204,7 @@ export const projects: ProjectRecord[] = [
     category: 'Data Science',
     technologies: ['Microsoft Excel', 'Tableau', 'Data Visualization', 'Statistical Analysis'],
     description:
-      'Comprehensive analysis of UPI and digital payment systems adoption and performance in India.',
+      "Analysis of UPI and digital payment adoption across India: 5+ platforms compared through 8 interactive Tableau dashboards tracking regional growth patterns.",
     achievements: [
       'Analyzed digital payment trends across multiple platforms',
       'Created interactive dashboards for stakeholder insights',

@@ -117,7 +117,7 @@ export default function Projects() {
           sectionNumber="04"
           title={
             <>
-              Nine projects. <span className="headline-gradient">Ranging from production ML to published research.</span>
+              Nine projects. <span className="headline-gradient">Ranging from production ML to research.</span>
             </>
           }
           description="Full-stack AI systems, data science pipelines, and academic research — each one built to learn something real."
@@ -149,10 +149,17 @@ export default function Projects() {
 
         {featuredProject ? (
           <AnimatedSection className="mb-8" variant="fadeUp">
-            <button
-              type="button"
+            <div
+              role="button"
+              tabIndex={0}
               onClick={() => setSelectedProject(featuredProject)}
-              className="group w-full text-left"
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setSelectedProject(featuredProject);
+                }
+              }}
+              className="group w-full cursor-pointer text-left"
             >
               <TiltCard>
                 <div className="glass-outline overflow-hidden rounded-[2rem] border border-border/70 bg-surface/75 shadow-glow">
@@ -227,7 +234,7 @@ export default function Projects() {
                   </div>
                 </div>
               </TiltCard>
-            </button>
+            </div>
           </AnimatedSection>
         ) : null}
 

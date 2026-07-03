@@ -1,19 +1,9 @@
-import {
-  AnimatePresence,
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   ChevronDown,
-  Code2,
   ExternalLink,
   Github,
-  GraduationCap,
   Linkedin,
   Mail,
   MapPin,
@@ -39,14 +29,14 @@ const LazyHeroBackground = lazy(() => import('./HeroBackground'));
 const rolePhrases = [
   'production ML systems',
   'multi-agent AI',
-  'research that publishes',
+  'research that ships',
   'things that actually ship',
 ];
 
 const spotlightStats = [
-  { value: 3, suffix: '+', label: 'Internships' },
+  { value: 4, suffix: '', label: 'Internships' },
   { value: 9, suffix: '+', label: 'Projects built' },
-  { value: 5, suffix: '', label: 'Certifications' },
+  { value: 6, suffix: '', label: 'Certifications' },
 ];
 
 const achievementFlow = ['10,430 teams', '476 ideas', '187 prototypes', '39 finalists', 'Runner-Up'];
@@ -79,19 +69,7 @@ export default function Hero() {
   const heroPrimaryRef = useRef<HTMLSpanElement | null>(null);
   const heroSecondaryStrokeRef = useRef<HTMLSpanElement | null>(null);
   const heroSecondaryFillRef = useRef<HTMLSpanElement | null>(null);
-  const floatSignal = useMotionValue(0);
-  const iconOneY = useSpring(useTransform(floatSignal, [-1, 1], [-14, 12]), { stiffness: 120, damping: 18 });
-  const iconTwoY = useSpring(useTransform(floatSignal, [-1, 1], [10, -16]), { stiffness: 120, damping: 18 });
-  const iconOneRotate = useTransform(floatSignal, [-1, 1], [-4, 5]);
-  const iconTwoRotate = useTransform(floatSignal, [-1, 1], [5, -5]);
-
   useBodyScrollLock(showAchievement && isMobile);
-
-  useAnimationFrame((time) => {
-    if (!reduceMotion) {
-      floatSignal.set(Math.sin(time / 900));
-    }
-  });
 
   useEffect(() => {
     if (!showDesktopScene || reduceMotion) {
@@ -237,7 +215,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-8 pt-24 sm:pt-20 sm:px-6 lg:px-8"
+      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-8 pt-24 sm:pt-20 sm:short:pt-16 sm:px-6 lg:px-8"
     >
       <div className="aurora-layer opacity-70" />
       <Suspense fallback={null}>
@@ -256,20 +234,6 @@ export default function Hero() {
               visible: { transition: reduceMotion ? { duration: 0 } : { staggerChildren: 0.08 } },
             }}
           >
-            <motion.span
-              className="eyebrow"
-              variants={{
-                hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
-                visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.45 } },
-              }}
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-success opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-              </span>
-              <span>Available {'\u00b7'} Jun 2026 {'\u00b7'} Bangalore</span>
-            </motion.span>
-
             <motion.button
               ref={badgeButtonRef}
               type="button"
@@ -289,7 +253,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-6 space-y-5"
+            className="mt-6 space-y-5 short:mt-4 short:space-y-4"
             initial="hidden"
             animate="visible"
             variants={{
@@ -297,7 +261,7 @@ export default function Hero() {
               visible: { transition: reduceMotion ? { duration: 0 } : { staggerChildren: 0.12 } },
             }}
           >
-            <h1 className="max-w-4xl text-balance text-5xl font-extrabold leading-[0.95] tracking-[-0.02em] text-foreground sm:text-6xl md:text-7xl xl:text-[5.75rem]">
+            <h1 className="max-w-4xl text-balance text-5xl font-extrabold leading-[0.95] tracking-[-0.02em] text-foreground sm:text-6xl md:text-7xl xl:text-[5.75rem] xl:short:text-7xl">
               <span ref={heroPrimaryRef} className="inline-block pr-3 sm:pr-4">
                 Gaveesha
               </span>
@@ -336,10 +300,10 @@ export default function Hero() {
                 visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.65 } },
               }}
             >
-              I&apos;ve shipped anomaly detection at Tata Trent, NLP automation at Hitachi Energy,
-              and published research in multi-modal learning {'\u2014'} all while finishing a Data
-              Science degree. My team also placed second at SuperHack 2025, beating 10,430+ teams
-              globally. I&apos;m graduating June 2026 and actively looking for what&apos;s next.
+              I&apos;m building autonomous AI agents at Bold AI. I&apos;ve shipped anomaly detection
+              at Tata Trent, NLP automation at Hitachi Energy, and authored two research papers
+              along the way. My team placed second at SuperHack 2025, beating 10,430+ teams
+              globally. Graduated June 2026 {'\u2014'} available now.
             </motion.p>
 
             <motion.div
@@ -365,7 +329,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-8 flex flex-wrap items-center gap-3 short:mt-6"
             initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.35 }}
@@ -409,7 +373,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-6 flex flex-wrap items-center gap-5 border-t border-border/50 pt-5"
+            className="mt-6 flex flex-wrap items-center gap-5 border-t border-border/50 pt-5 short:mt-4 short:pt-4"
             initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.5 }}
@@ -450,14 +414,30 @@ export default function Hero() {
                   alt="Portrait of Gaveesha G S"
                   width={288}
                   height={384}
-                  fetchPriority="high"
+                  {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
                   loading="eager"
                   decoding="async"
                   className={`h-[24rem] w-[18rem] object-cover transition duration-700 ${
-                    isDark ? 'saturate-[0.92]' : 'saturate-100'
+                    isDark ? 'saturate-[0.88] brightness-[0.96]' : 'saturate-100'
                   } group-hover:saturate-100 sm:h-[28rem] sm:w-[21rem]`}
                 />
               </picture>
+              {isDark ? (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-accent-strong/15 to-bg/35 mix-blend-multiply"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        'radial-gradient(115% 95% at 50% 35%, transparent 55%, rgb(var(--bg) / 0.45) 100%)',
+                    }}
+                  />
+                </>
+              ) : null}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-5 pb-5 pt-12">
                 <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-accent-soft">
                   SuperHack 2025 {'\u00b7'} Runner-Up
@@ -467,21 +447,6 @@ export default function Hero() {
                 </p>
               </div>
             </div>
-
-            <motion.div
-              className={`absolute -right-5 top-10 hidden items-center gap-2 rounded-full border border-border/70 bg-surface/82 px-4 py-3 text-sm font-semibold text-foreground shadow-glow backdrop-blur-xl sm:inline-flex ${isDark ? '' : 'shadow-soft'}`}
-              style={{ y: iconOneY, rotate: iconOneRotate }}
-            >
-              <GraduationCap size={18} />
-              <span>Research</span>
-            </motion.div>
-            <motion.div
-              className="absolute -left-5 bottom-20 hidden items-center gap-2 rounded-full border border-border/70 bg-surface/82 px-4 py-3 text-sm font-semibold text-foreground shadow-soft backdrop-blur-xl sm:inline-flex"
-              style={{ y: iconTwoY, rotate: iconTwoRotate }}
-            >
-              <Code2 size={17} />
-              <span>Builder</span>
-            </motion.div>
           </div>
         </motion.div>
       </div>

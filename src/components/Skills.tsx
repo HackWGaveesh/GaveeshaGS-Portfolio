@@ -67,7 +67,7 @@ const categoryOrder = Object.keys(skillCategories) as Array<keyof typeof skillCa
 const coreStrengths = [
   {
     title: 'Production ML systems',
-    body: 'Shipped anomaly detection at Tata Trent (99% accuracy) and time-series forecasting at Hitachi Energy — both live in production with real business consequences, not demos.',
+    body: 'Shipped anomaly detection at Tata Trent (98% accuracy) and NLP automation at Hitachi Energy — both live in production with real business consequences, not demos.',
   },
   {
     title: 'Python & data at scale',
@@ -79,7 +79,7 @@ const coreStrengths = [
   },
   {
     title: 'Research that ships',
-    body: 'Two published papers (multi-modal learning, reinforcement learning) alongside 9+ working prototypes. I write about problems worth solving, then build them.',
+    body: 'Two authored papers (multi-modal learning, reinforcement learning) alongside 9+ working prototypes. I write about problems worth solving, then build them.',
   },
 ];
 
@@ -102,7 +102,7 @@ export default function Skills() {
               <span className="headline-gradient"> and the judgment to use each one right.</span>
             </>
           }
-          description="Built through real codebases at Hitachi and Tata, not just coursework."
+          description="Built through real codebases at Bold AI, Hitachi, and Tata, not just coursework."
         />
 
         <div className="grid gap-8 xl:grid-cols-[0.92fr_1.08fr]">
@@ -183,7 +183,7 @@ export default function Skills() {
                             {skill.level}%
                           </span>
                         </div>
-                        <p className={`mt-2 max-w-xs text-xs leading-6 ${isDark ? 'text-slate-200/75' : 'text-slate-600/80'}`}>
+                        <p className={`mt-2 max-w-xs text-xs leading-6 ${isDark ? 'text-slate-200/75' : 'text-muted/90'}`}>
                           {skill.description}
                         </p>
                         <div className={`mt-3 h-1 w-full overflow-hidden rounded-full ${isDark ? 'bg-white/10' : 'bg-black/10'}`}>
@@ -204,9 +204,9 @@ export default function Skills() {
         </div>
         <AnimatedSection className="mt-6 text-center">
           <p className="text-sm text-muted">
-            Python and SQL used daily at Hitachi Energy and Tata Trent. PyTorch used in published
-            research and the SuperHack 2025 prototype. Everything else built through projects that
-            are in this portfolio.
+            Python and SQL used daily at Bold AI, Hitachi Energy, and Tata Trent. PyTorch used in
+            two research papers and the SuperHack 2025 prototype. Everything else built through
+            projects that are in this portfolio.
           </p>
         </AnimatedSection>
       </div>

@@ -13,15 +13,14 @@ const educationData = [
     degree: 'B.Tech in Computer Science Engineering (Data Science)',
     duration: 'Aug 2022 - Jun 2026',
     location: 'Bangalore, Karnataka',
-    grade: 'CGPA: 8.13',
+    grade: 'CGPA: 8.25',
     certificate: 'https://drive.google.com/file/d/1-db7voF_O1STYTijGVd-xurl8asl1Nou/view?usp=sharing',
     highlights: [
       'Specialization in Data Science and AI',
       'Strong foundation in Machine Learning algorithms',
       'Hands-on experience with Python, R, and SQL',
-      'Active participation in coding competitions',
     ],
-    current: true,
+    current: false,
   },
   {
     institution: 'Jawahar Navodaya Vidyalaya',
@@ -31,9 +30,7 @@ const educationData = [
     grade: 'Percentage: 86.8%',
     certificate: 'https://drive.google.com/file/d/1l2_nuMH4q4byB7-DaKh8-wRpNTiBBUPH/view?usp=drive_link',
     highlights: [
-      'Science stream with Mathematics',
       'Strong performance in Physics and Mathematics',
-      'Leadership roles in school activities',
       'Merit-based scholarship recipient',
     ],
     current: false,
@@ -46,9 +43,7 @@ const educationData = [
     grade: 'Percentage: 94.2%',
     certificate: 'https://drive.google.com/file/d/17niGNPM6W91Wf6-Ix6euPZ3WXCSIJHm0/view?usp=drive_link',
     highlights: [
-      'Excellent academic performance',
       'Strong foundation in Science and Mathematics',
-      'Active in extracurricular activities',
       'School topper in multiple subjects',
     ],
     current: false,
@@ -128,11 +123,11 @@ export default function Education() {
           sectionNumber="02"
           title={
             <>
-              CGPA 8.13. Funded by scholarships
+              CGPA 8.25. Funded by scholarships
               <span className="headline-gradient"> from age 10.</span>
             </>
           }
-          description="B.Tech Computer Science (Data Science) at Vidyashilp University. Started on JNV scholarship."
+          description="B.Tech Computer Science (Data Science) at Vidyashilp University, completed June 2026. Started on JNV scholarship."
         />
 
         <div className="relative">
@@ -242,7 +237,7 @@ export default function Education() {
           <TiltCard>
             <div className="panel-strong p-7 text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Academic Record</p>
-              <h3 className="mt-4 text-3xl font-bold text-foreground">94.2% in Class X. 86.8% in Class XII. 8.13 CGPA in B.Tech.</h3>
+              <h3 className="mt-4 text-3xl font-bold text-foreground">94.2% in Class X. 86.8% in Class XII. 8.25 CGPA in B.Tech.</h3>
               <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted">
                 The numbers were consistent before the internships, before the hackathon. The scholarships followed.
               </p>

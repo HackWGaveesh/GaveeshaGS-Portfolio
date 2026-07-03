@@ -11,7 +11,7 @@ const journey = [
     label: 'Academics',
     tone: 'from-accent to-accent-soft',
     text:
-      "I'm a final-year B.Tech student specializing in Data Science at Vidyashilp University, with a CGPA of 8.13. My journey started at Jawahar Navodaya Vidyalaya, where I built a strong foundation in science and mathematics before diving into the world of AI.",
+      "B.Tech in Data Science at Vidyashilp University, graduated June 2026 with a CGPA of 8.25. The foundation came earlier: science and mathematics at Jawahar Navodaya Vidyalaya, on a merit scholarship.",
   },
   {
     icon: Briefcase,
@@ -19,10 +19,11 @@ const journey = [
     tone: 'from-accent-secondary to-accent-soft',
     text: (
       <>
-        I&apos;ve interned at <span className="about-emphasis">Hitachi Energy</span> (anomaly
-        detection, time-series forecasting) and <span className="about-emphasis">Tata&apos;s Trent Limited</span> (retail analytics, ML pipelines) - two experiences that taught me
-        how ML actually works in production, not just in notebooks. At Jalaposhan Foundation, I
-        applied NLP-based workflow automation to community research challenges.
+        Currently building autonomous AI agents at <span className="about-emphasis">Bold AI</span>.
+        Before that: anomaly detection on retail sales at{' '}
+        <span className="about-emphasis">Tata Trent</span>, NLP automation at{' '}
+        <span className="about-emphasis">Hitachi Energy</span>, and field research at Jalaposhan
+        Foundation. That&apos;s where I learned how ML works in production, not just in notebooks.
       </>
     ),
   },
@@ -32,12 +33,11 @@ const journey = [
     tone: 'from-warning to-accent',
     text: (
       <>
-        I&apos;ve published research on <span className="about-emphasis">multi-modal learning</span>{' '}
-        and <span className="about-emphasis">reinforcement learning</span> {'\u2014'} two papers
-        that came from genuine curiosity about problems at the edge of what ML can do. I also
-        hold five Google and Microsoft certifications. And yes, my team placed as Global Runner-Up
-        at SuperHack 2025 {'\u2014'} beating 10,430+ teams in a $100K AI hackathon. That one was
-        the most fun week of my life.
+        I&apos;ve authored two research papers {'\u2014'} on{' '}
+        <span className="about-emphasis">multi-modal learning</span> and{' '}
+        <span className="about-emphasis">reinforcement learning</span> {'\u2014'} and hold six
+        Google and Microsoft certifications. My team placed Global Runner-Up at SuperHack 2025,
+        beating 10,430+ teams in a $100K AI hackathon.
       </>
     ),
   },
@@ -48,21 +48,21 @@ const highlights = [
     icon: Target,
     title: 'Production over notebooks',
     description:
-      "At Hitachi Energy and Tata Trent I shipped systems that ran with real consequences — not demos. That experience changes how you think about writing code.",
+      "Systems at Bold AI, Hitachi Energy, and Tata Trent that ran with real consequences — not demos. That changes how you write code.",
     span: 'lg:col-span-2',
   },
   {
     icon: Lightbulb,
-    title: 'Research that publishes',
+    title: 'Research that ships',
     description:
-      'Published work on multi-modal learning and reinforcement learning — problems I found interesting enough to write about.',
+      'Two authored papers on multi-modal learning and reinforcement learning — problems I found interesting enough to write about.',
     span: 'lg:col-span-1',
   },
   {
     icon: Heart,
     title: 'Comfortable under pressure',
     description:
-      'Production deadlines at Hitachi and Tata taught me that ML systems need to work reliably, not just in notebooks. SuperHack 2025 confirmed it: 72 hours, 10,430 teams, a working prototype that placed second globally.',
+      'SuperHack 2025: 72 hours, 10,430 teams, a working prototype that placed second globally. Production deadlines at Hitachi and Tata built that muscle.',
     span: 'lg:col-span-1',
   },
 ];
@@ -71,7 +71,7 @@ const focusAreas = [
   'Multi-agent AI systems for enterprise automation',
   'Time-series forecasting and anomaly detection at scale',
   'Fine-tuning LLMs for domain-specific production tasks',
-  'Completing my B.Tech and finding the right first role',
+  'Landing the right first full-time role',
 ];
 
 export default function About() {
@@ -87,11 +87,11 @@ export default function About() {
           sectionNumber="01"
           title={
             <>
-              Final year. Three internships.
-              <span className="headline-gradient"> One global hackathon win.</span>
+              Graduated. Four internships.
+              <span className="headline-gradient"> One global runner-up finish.</span>
             </>
           }
-          description="Shipped at Hitachi Energy, Tata Trent, and a $100K competition. Here's the story."
+          description="Now at Bold AI. Shipped at Hitachi Energy, Tata Trent, and a $100K competition. Here's the story."
         />
 
         <div className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
@@ -100,13 +100,13 @@ export default function About() {
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">My Journey</p>
-                <h3 className="mt-3 text-3xl font-bold text-foreground">I&apos;m 21. Production ML at two companies. Published research. Then a global hackathon. Here&apos;s the full story.</h3>
+                <h3 className="mt-3 text-3xl font-bold text-foreground">Production ML at three companies. Two research papers. Then a global hackathon. Here&apos;s the full story.</h3>
               </div>
             </div>
 
             <p className="mt-5 text-base leading-7 text-muted/90">
               I decided early I&apos;d rather ship imperfect code in production than perfect code in a notebook.
-              Three internships, two papers, and a global hackathon later{'\u00a0\u2014\u00a0'}still the right call.
+              Four internships, two papers, and a global hackathon later{'\u00a0\u2014\u00a0'}still the right call.
             </p>
 
             <div className="relative mt-8 space-y-6 pl-6">
@@ -174,7 +174,7 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-3xl font-bold">
-                      <CountUpValue value={3} suffix="+" />
+                      <CountUpValue value={4} />
                     </p>
                     <p className="mt-2 text-sm text-white/80">Internships</p>
                   </div>
@@ -186,7 +186,7 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-3xl font-bold">
-                      <CountUpValue value={5} />
+                      <CountUpValue value={6} />
                     </p>
                     <p className="mt-2 text-sm text-white/80">Certifications</p>
                   </div>

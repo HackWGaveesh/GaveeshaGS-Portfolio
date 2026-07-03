@@ -17,8 +17,8 @@
     --text-fluid-5xl: clamp(3rem, 1.8rem + 5.6vw, 4.5rem);
     --text-fluid-6xl: clamp(3.75rem, 2rem + 8vw, 6rem);
 
-    --bg: 245 242 235;
-    --bg-elevated: 252 249 244;
+    --bg: 240 246 242;
+    --bg-elevated: 250 253 251;
     --surface: 255 255 255;
     --surface-strong: 242 250 246;
     --surface-glass: 255 255 255;

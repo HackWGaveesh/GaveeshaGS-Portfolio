@@ -24,7 +24,7 @@ const supportingAchievements = [
     year: '2020-2026',
     type: 'Academic Excellence',
     description:
-      'Awarded for outstanding academic performance and potential in technology and innovation. This prestigious scholarship recognizes students who demonstrate exceptional promise in their field of study.',
+      'Awarded for outstanding academic performance and potential in technology and innovation.',
     impact: 'Recognition for academic excellence and innovation potential',
     icon: Star,
   },
@@ -34,7 +34,7 @@ const supportingAchievements = [
     year: '2022-2026',
     type: 'Full Academic Scholarship',
     description:
-      'Awarded a complete scholarship covering tuition fees for the entire duration of B.Tech program based on exceptional academic merit and entrance examination performance.',
+      'Full tuition covered for the entire B.Tech, awarded on academic merit and entrance exam performance.',
     impact: 'Full financial support for undergraduate education',
     icon: GraduationCap,
   },
@@ -44,7 +44,7 @@ const supportingAchievements = [
     year: '2015-2022',
     type: 'Merit-Based Scholarship',
     description:
-      "Received full scholarship for secondary and higher secondary education at one of India's premier residential schools, awarded based on national-level entrance examination and sustained academic excellence.",
+      "Full scholarship for seven years at one of India's premier residential schools, earned through a national-level entrance exam.",
     impact: '7 years of quality education with full financial support',
     icon: Trophy,
   },

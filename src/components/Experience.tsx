@@ -9,7 +9,27 @@ import TiltCard from './TiltCard';
 
 const experiences = [
   {
-    company: 'Trent Limited',
+    company: 'Bold AI',
+    position: 'AI/ML Software Development Intern',
+    duration: 'Dec 2025 - Present',
+    location: 'Bangalore (Remote)',
+    type: 'Internship',
+    certificate: '',
+    achievements: [
+      'Built TrainingBot, a Slack-native platform of 10 autonomous Google ADK agents on Vertex AI Agent Engine, deployed to production',
+      'Automated the full AI-training client lifecycle: lead research, outreach, workshop prep, executive readouts, upsell detection, and 12-month nurture',
+      'Shipped human-approval gates on every client-facing send, keeping autonomous outreach accountable',
+      'Developing Nexus, an AI orchestration platform with multi-agent systems and NLP-driven workflows for calendar management, project tracking, and real-time inference pipelines',
+    ],
+    skills: ['Google ADK', 'Vertex AI Agent Engine', 'Multi-Agent Systems', 'NLP', 'Slack Platform', 'Python'],
+    metrics: [
+      { value: '10', label: 'Autonomous agents' },
+      { value: '2', label: 'AI platforms' },
+    ],
+    accent: 'violet',
+  },
+  {
+    company: 'Tata Trent',
     position: 'Data Analytics Intern',
     duration: 'May 2025 - July 2025',
     location: 'Mumbai, Maharashtra',
@@ -17,13 +37,13 @@ const experiences = [
     certificate: 'https://drive.google.com/file/d/1o7a42uZtMBlD9t8P8pIgETx6pMLb_zdj/view?usp=sharing',
     achievements: [
       'Implemented Statistical and Machine Learning techniques for anomaly detection in sales data (Zudio & WestSide)',
-      'Developed Random Forest model achieving 99% accuracy',
+      'Developed Random Forest model achieving 98% accuracy',
       'Identified and mitigated invalid transactions representing 6% of total invoice value',
       'Improved data integrity and reduced financial discrepancies',
     ],
     skills: ['Machine Learning', 'Random Forest', 'Anomaly Detection', 'Statistical Analysis', 'Python', 'Data Integrity'],
     metrics: [
-      { value: '99%', label: 'Model accuracy' },
+      { value: '98%', label: 'Model accuracy' },
       { value: '6%', label: 'Invoice value flagged' },
     ],
     accent: 'blue',
@@ -181,11 +201,11 @@ export default function Experience() {
           sectionNumber="03"
           title={
             <>
-              Three real companies.
+              Four real companies.
               <span className="headline-gradient"> Each one shipped something.</span>
             </>
           }
-          description="99% accuracy at Tata. 30% faster workflows at Hitachi. Community research at Jalaposhan."
+          description="Agents in production at Bold AI. 98% accuracy at Tata. 30% faster workflows at Hitachi."
         />
 
         <div className="relative">
@@ -310,15 +330,17 @@ export default function Experience() {
                         ))}
                       </div>
 
-                        <a
-                          href={experience.certificate}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold ${isDark ? 'text-white' : 'text-foreground'}`}
-                        >
-                          <span>View certificate</span>
-                          <ExternalLink size={14} />
-                        </a>
+                        {experience.certificate && (
+                          <a
+                            href={experience.certificate}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold ${isDark ? 'text-white' : 'text-foreground'}`}
+                          >
+                            <span>View certificate</span>
+                            <ExternalLink size={14} />
+                          </a>
+                        )}
                       </div>
                     </TiltCard>
                   </AnimatedSection>
@@ -331,9 +353,9 @@ export default function Experience() {
         <AnimatedSection className="mt-12">
           <div className="grid gap-4 rounded-[2rem] border border-border/70 bg-surface/70 p-7 shadow-panel sm:grid-cols-3">
             {[
-              ['3+', 'Internships completed'],
+              ['4', 'Internships completed'],
               ['400+', 'People impacted'],
-              ['99%', 'Model accuracy achieved'],
+              ['98%', 'Model accuracy achieved'],
             ].map(([value, label], index) => (
               <div key={label} className="rounded-[1.5rem] bg-bg/40 px-5 py-5 text-center">
                 <p
